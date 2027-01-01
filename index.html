@@ -1525,7 +1525,7 @@
   </header>
 
   <main>
-    <section id="tab-meal" class="tab-panel active">
+    <section id="tab-meal" class="tab-panel">
       <div class="part-year-banner">
         <span class="year-text">2026년 · 식단</span>
         <span class="part-sub">아침 · 점심 · 저녁 기록</span>
@@ -1616,7 +1616,7 @@
       </div>
     </section>
 
-    <section id="tab-calendar" class="tab-panel">
+    <section id="tab-calendar" class="tab-panel active">
       <div class="part-year-banner">
         <span class="year-text" id="calYearBanner">2026년 · 달력</span>
         <span class="part-sub">부위별 운동 캘린더</span>
@@ -1857,29 +1857,29 @@
   </div>
 
   <nav class="tab-bar">
-    <button type="button" class="tab-btn active" data-tab="meal" onclick="switchTab('meal', this)">
-      <span class="icon">🍱</span><span>식단</span>
+    <button type="button" class="tab-btn active" data-tab="calendar" onclick="switchTab('calendar', this)">
+      <span class="icon">📅</span><span>달력</span>
     </button>
     <button type="button" class="tab-btn" data-tab="workout" onclick="switchTab('workout', this)">
       <span class="icon">💪</span><span>운동</span>
     </button>
-    <button type="button" class="tab-btn" data-tab="summary" onclick="switchTab('summary', this)">
-      <span class="icon">📊</span><span>요약</span>
-    </button>
-    <button type="button" class="tab-btn" data-tab="calendar" onclick="switchTab('calendar', this)">
-      <span class="icon">📅</span><span>달력</span>
-    </button>
     <button type="button" class="tab-btn" data-tab="compare" onclick="switchTab('compare', this)">
       <span class="icon">📈</span><span>비교</span>
     </button>
-    <button type="button" class="tab-btn" data-tab="guide" onclick="switchTab('guide', this)">
-      <span class="icon">🧭</span><span>가이드</span>
-    </button>
     <button type="button" class="tab-btn" data-tab="routine" onclick="switchTab('routine', this)">
-      <span class="icon">📋</span><span>나의루틴</span>
+      <span class="icon">📋</span><span>루틴</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="meal" onclick="switchTab('meal', this)">
+      <span class="icon">🍱</span><span>식단</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="summary" onclick="switchTab('summary', this)">
+      <span class="icon">📊</span><span>요약</span>
     </button>
     <button type="button" class="tab-btn" data-tab="protein" onclick="switchTab('protein', this)">
       <span class="icon">🧮</span><span>단백질</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="guide" onclick="switchTab('guide', this)">
+      <span class="icon">🧭</span><span>가이드</span>
     </button>
   </nav>
 
