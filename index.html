@@ -81,7 +81,7 @@
     }
     .week-strip {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(8, minmax(0, 1fr));
       gap: 4px;
       flex: 1;
     }
@@ -380,7 +380,7 @@
     .cal-nav-group { display: flex; gap: 6px; }
     .cal-dow-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(8, minmax(0, 1fr));
       gap: 4px;
       margin-bottom: 6px;
       text-align: center;
@@ -392,7 +392,7 @@
     .cal-dow-grid .sat { color: #2563eb; }
     .cal-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(8, minmax(0, 1fr));
       gap: 4px;
     }
     .cal-cell {
@@ -704,7 +704,7 @@
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(8, minmax(0, 1fr));
       padding: 8px 0 max(8px, env(safe-area-inset-bottom));
       z-index: 20;
     }
@@ -1093,6 +1093,30 @@
     .acc-group.open .acc-body {
       display: block;
     }
+
+    /* 나의 운동 루틴 전용 스타일 */
+    .routine-note-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: #1e293b;
+      white-space: pre-wrap;
+      word-break: keep-all;
+      font-family: inherit;
+    }
+    .routine-meta-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #047857;
+      background: rgba(16, 185, 129, 0.12);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
 </style>
 </head>
 <body>
@@ -1310,6 +1334,20 @@
       </div>
     </section>
 
+    <section id="tab-routine" class="tab-panel">
+      <div class="part-year-banner">
+        <span class="year-text">나의 운동 루틴</span>
+        <span class="part-sub">개인 루틴 메모장 원문 (7개)</span>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span>저장된 루틴 목록</span>
+          <span class="badge done">7개</span>
+        </div>
+        <div id="routineContainer"></div>
+      </div>
+    </section>
+
     <section id="tab-protein" class="tab-panel">
       <div class="part-year-banner">
         <span class="year-text">2026년 · 단백질계산기</span>
@@ -1404,8 +1442,11 @@
     <button type="button" class="tab-btn" data-tab="guide" onclick="switchTab('guide', this)">
       <span class="icon">🧭</span><span>가이드</span>
     </button>
+    <button type="button" class="tab-btn" data-tab="routine" onclick="switchTab('routine', this)">
+      <span class="icon">📋</span><span>나의루틴</span>
+    </button>
     <button type="button" class="tab-btn" data-tab="protein" onclick="switchTab('protein', this)">
-      <span class="icon">🧮</span><span>단백질계산기</span>
+      <span class="icon">🧮</span><span>단백질</span>
     </button>
   </nav>
 
@@ -2057,6 +2098,7 @@
       renderSummaryOnly(db);
       renderCalendar(db);
       renderCompare(db);
+      renderRoutines();
     }
 
     function updateCardioField(key, field, value) {
@@ -2681,6 +2723,298 @@
         const chip = e.target.closest(".guide-chip");
         if (chip) openGuideModal(chip.dataset.cat, chip.dataset.name);
       });
+    }
+
+
+    const MY_ROUTINES = [
+      {
+        title: "가슴·어깨 루틴",
+        emoji: "🏋️",
+        badge: "17세트",
+        body: `선행운동: 가슴플라이 저중량 고반복 1세트 (40kg 30개) / 삼두 푸쉬다운 저중량 고반복 1세트
+
+1. 벤치 프레스
+- 1세트: 5~7회 가능한 무게 (스트랭스) → 100kg × 5
+- 2세트: 1세트의 90% 무게 (스트랭스) → 90kg × 10
+- 3세트: 1세트의 70% 무게 (스트랭스) → 70kg × 20
+- 4세트: 1세트의 50% 무게 (스트랭스) → 50kg × 20
+! 중량이 낮아질수록 속도는 빠르게
+
+2. 스미스 머신 벤치 프레스 (인클라인)
+- 5세트: 6~8회 가능한 무게 (스트랭스) → 70kg × 7
+- 6세트: 12회 정도 가능한 무게 (이완3, 수축1) → 55kg × 12
+- 7세트 (드랍세트):
+  · 7-1: 5세트의 80% 무게 (스트랭스) → 55kg × 5
+  · 7-2: 5세트의 30% 무게 (이완3, 수축1) → 25kg × 30
+
+3. 숄더프레스 (스미스 머신)
+- 8세트: 평소 30회 가능할 것 같은 무게 (이완3, 수축1) → 10kg × 30
+- 9세트: 6~10회 가능 무게 (스트랭스) → 60kg × 7
+- 10세트: 9세트 70% 무게 (스트랭스) → 40kg × 16
+- 11세트 (드랍세트):
+  · 11-1: 10세트 무게 (이완3, 수축1) → 10kg × 17/10/10
+  · 11-2: 10세트 무게 15% 타이머 3분 재고 수행 (실패지점까지, 손 내리지 말고 10초 휴식 후 3분 반복 2번) → 5kg 힘들 때까지
+
+4. 덤벨 숄더 프레스 (각도 70~80도)
+- 12세트: 10~12회 가능 무게 (이완3, 수축1) → 25kg × 9
+- 13세트 (드랍세트):
+  · 13-1: 12세트 동일 → 25kg × 5
+  · 13-2: 12세트 60% 무게 → 12kg × 15
+  · 13-3: 12세트 20% (스트랭스처럼 빠르게 밀기) → 5kg × 30`
+      },
+      {
+        title: "등 루틴",
+        emoji: "🔙",
+        badge: "19세트",
+        body: `1. 바벨로우 (상부타겟 · 오버그립)
+- 1세트: 20회 가능 무게 10회만 하고 내리기 (무릎 아래) → 40kg × 20
+- 2세트: 8~10회 가능 무게 (스트랭스) - 무릎 위까지 → 80kg × 7
+- 3세트: 2세트와 동일하게 수행 (무릎 아래까지 통제) → 80kg × 7
+- 4세트: 2세트의 70% 무게 - 무릎 위까지 → 55kg × 18
+- 5세트: 4세트와 동일하게 수행 (무릎 아래까지) → 55kg × 11
+- 6세트 (드랍세트):
+  · 6-1: 2세트의 60% 무게 (무릎 위) → 45kg × 13
+  · 6-2: 2세트의 30% 무게 (무릎 아래) → 25kg × 13
+
+2. 롱풀 (시티드 로우) - 광배타깃
+- 7세트: 12~15회 가능한 무게 (스트랭스) → 55kg × 12
+- 8세트: 7세트보다 무게 살짝 올려서 수행 (스트랭스) → 60kg × 8
+- 9세트 (드랍세트):
+  · 9-1: 7세트와 동일하게 → 55kg × 10
+  · 9-2: 7세트의 70% 무게 (스트랭스) → 40kg × 15
+  · 9-3: 7세트의 30% 무게 (스트랭스) → 20kg × 20
+
+3. 원암 덤벨 로우 - 광배타깃
+- 10세트: 12~15회 가능 무게 (이완3, 수축1) → 30kg × 10
+- 11세트: 10세트와 동일하게 수행 → 30kg × 10
+- 12세트 (드랍세트):
+  · 12-1: 10세트 동일하게 수행 → 30kg × 10
+  · 12-2: 무게 절반으로 낮춰서 수행 (이완3, 수축1) → 15kg × 20
+
+4. 랫풀다운 (광배) - 패러럴 추천
+- 13세트: 8~12회 가능 무게 (스트랭스) → 50kg × 12
+- 14세트 (드랍세트):
+  · 14-1: 13세트 80% 무게 (스트랭스) → 40kg × 20
+  · 14-2: 13세트 50% 무게 (자극) → 25kg × 40`
+      },
+      {
+        title: "하체·어깨 근비대 루틴",
+        emoji: "🦵",
+        badge: "28세트",
+        body: `1. 레그익스텐션 (쉬는 시간: 1분)
+- 1세트: 20회 가능 무게 (수축구간 1~2초 정지) → 25kg × 20
+- 2세트: 15회 가능 무게 (3의 배수에서 수축 3초 정지) → 35kg × 15
+- 3세트: 2세트와 동일 → 35kg × 15
+- 4세트: 12회 가능 무게 후 절반 무게 드랍세트 → 50kg × 12
+
+2. 레그컬 (쉬는 시간: 1분 30초)
+- 5세트: 20회 가능 무게 → 25kg × 20
+- 6세트: 15회 가능 무게 → 35kg × 15
+- 7세트: 12회 가능 무게 후 절반 무게 드랍세트 → 40kg × 12
+
+3. 데드리프트 (선행: 아웃타이 고반복 1세트 / 쉬는 시간 자유)
+- 8세트: 5~6회 가능 무게 (터치앤고, 스트랭스) → 130kg × 5
+- 9세트: 8세트 70% 무게 (스탑앤고, 스트랭스) → 90kg × 6/5
+- 10세트: 9세트 동일, 터치앤고 (스트랭스) → 90kg × 15
+- 11세트: 8세트 50~60% 무게 (스탑앤고) → 80kg × 10
+
+4. 힙쓰러스트 (의자 4칸반 / 쉬는 시간: 1분)
+- 12세트: 20회 가능 무게 → 50kg × 20
+- 13세트: 10회 가능 무게 (스트랭스) → 75kg × 10
+- 14세트: 13세트 70% 무게 (스트랭스) → 55kg × 22
+- 15세트: 13세트 50% 무게 → 40kg × 30
+
+5. 사이드 레터럴 레이즈 (쉬는 시간: 1분)
+- 16세트: 12kg × 14
+- 17세트: 3,5,8,10,12kg × 30.30.20.15.10.12.15.20.25
+- 18세트: 12kg × 10
+
+6. 프론트 레이즈 (반동 x / 쉬는 시간: 1분 / 3~4세트)
+- 19세트: 8kg × 20
+- 20세트: 10kg × 15
+- 21세트: 12kg × 10
+
+7. 덤벨 숄더 프레스 (쉬는 시간: 1분 30초)
+- 22세트: 20회 가능 무게 (이완3, 수축1) → 20kg × 20
+- 23세트: 15회 가능 무게 (이완3, 수축1) → 25kg × 15
+- 24세트: 12회 가능 무게 (이완3, 수축1) → 30kg × 12
+
+8. 케이블 사레레 (쉬는 시간: 1분)
+- 25세트: 15~20회 가능 무게 → 10kg × 15
+- 26세트: 25세트 동일 → 10kg × 15
+- 27세트: 10~12회 가능 무게 → 15kg × 10
+- 28세트(드랍): 절반 무게 → 5kg × 15`
+      },
+      {
+        title: "이두 덤벨 도감 루틴",
+        emoji: "💪",
+        badge: "11세트",
+        body: `등하는 날 마무리 이두 또는 팔하는 날 따로 진행
+
+1. 원암 덤벨 프리처 컬 (인클라인 벤치에 고정, 반대손 강제보조)
+- 1세트: 30회 가능 무게 (이완3, 수축1) 15회만 → 4kg × 15
+- 2세트: 6~8회 가능 무게 (스트랭스) → 14kg × 6
+- 3세트: 2세트 동일 + 강제보조 5회 → 14kg × 5/3
+- 4세트: 2세트 80% + 강제보조 5회 + 절반 무게(이완3, 수축1) 실패지점 + 강제보조 3회 → 10/5kg × 12/5, 10/3
+- 5세트 (드랍세트):
+  · 5-1: 2세트 70% + 강제보조 5회 → 8kg × 7/5
+  · 5-2: 2세트 25% 고반복 실패지점 마무리 → 3kg × 20
+
+2. 스탠딩 덤벨 컬 (양손 교대 3개씩 → 실패 근처 2개, 1개)
+- 6세트: 한 팔당 15회 가능 무게 → 10kg × 15
+- 7세트: 한 팔당 12회 가능 무게 → 12kg × 12
+- 8세트: 한 팔당 8회 가능 무게 → 14kg × 8
+
+3. 바벨 컬 (반동 허용 · 이완 시 엄청 천천히 버티기)
+- 9세트: 반동쳐서 4~6회 가능 무게 → 40kg × 5
+- 10세트: 9세트 동일 또는 90% 무게 → 35kg × 9
+- 11세트 (드랍세트):
+  · 11-1: 9세트 80% 무게 → 30kg × 7
+  · 11-2: 9세트 60% 무게 → 25kg × 10
+  · 11-3: 9세트 20% 무게 → 8kg × 40
+
+팁: 프리처컬 스트렝스 기록 주차별 갱신이 핵심! 강제반복은 수축만 보조하고 이완은 혼자 끝까지 버티기.`
+      },
+      {
+        title: "삼두 덤벨 도감 루틴",
+        emoji: "🔥",
+        badge: "12세트",
+        body: `1. 덤벨 오버헤드 익스텐션
+- 1세트: 6~8회 가능 무게 (스트랭스) → 20kg × 8
+- 2세트: 1세트 동일 → 20kg × 10
+- 3세트: 1세트 90% 무게 → 18kg × 15
+- 4세트: 1세트 70% 무게 → 16kg × 15
+- 5세트: 1세트 60% 무게 (이완3, 수축1) → 12kg × 17
+- 6세트 (드랍세트):
+  · 6-1: 5세트 무게 → 12kg × 12
+  · 6-2: 5세트 절반 무게 (이완3, 수축1) → 12kg × 7
+
+2. 클로즈 그립 벤치 & 덤벨 킥백 (스미스)
+(킥백은 4kg 내외로 자극 유지, 10회 이상 실패지점 근접)
+- 7세트: 8~12회 가능 무게 (스트랭스) + 킥백 → 50/4kg × 8/15
+- 8세트: 7세트 80% (이완3, 수축1) + 킥백 → 40/4kg × 13/15
+- 9세트: 7세트 50% (이완3, 수축1) + 킥백 → 25kg × 20/15
+
+3. 케이블 오버헤드 익스텐션 & 푸쉬다운 (컴파운드 또는 분리)
+- 10세트: 8~10회 가능 무게 (스트랭스) + 푸쉬다운 → 50/35kg × 6/8
+- 11세트: 10세트 동일 → 50/36kg × 6/8
+- 12세트 (드랍세트):
+  · 12-1: 8~10회 가능 무게 (오버헤드 익스텐션) → 40kg × 8
+  · 12-2: 12-1 60% 무게 (오버헤드 익스텐션) → 25kg × 18
+  · 12-3: 12-1 20% 무게 (푸쉬다운, 수축 2초 정지) → 20kg × 18`
+      },
+      {
+        title: "등·가슴 근비대 트레이닝",
+        emoji: "⚡",
+        badge: "근비대",
+        body: `템포: 이완 2~3, 수축 1 (모든 세트)
+실패지점까지 RIR 3 허용 / 쉬는 시간 꼭 지키기!
+
+1. 암풀다운 (쉬는 시간: 40초)
+- 1세트: 20회 가능 무게 → 25kg × 20
+- 2세트: 15회 가능 무게 → 35kg × 15
+- 3세트: 12회 가능 무게 → 40kg × 12
+
+2. 원암 케이블 로우 (쉬는 시간: 1분)
+- 4세트: 15~20회 가능 무게 → 40kg × 20
+- 5세트: 12~15회 가능 무게 → 55kg × 15
+- 6세트: 8~10회 가능 무게 → 65kg × 10
+
+3. 랫풀다운 (광배타겟)
+- 7세트: 15회 가능 무게 → 50kg × 15
+- 8세트: 12회 가능 무게 → 60kg × 12
+- 9세트: 8~10회 가능 무게 → 65kg × 9
+- 10세트: 15~20회 가능 무게 → 45kg × 18
+
+4. 투암 케이블 로우 (상부타겟)
+- 11세트: 30회 가능 무게 (수축구간만, 견갑 빠르게 접기) → 35kg × 30
+- 12세트: 20회 가능 무게 (11세트 동일) → 50kg × 20
+- 13세트 (드랍세트):
+  · 13-1: 8~12회 가능 무게 (견갑 다 뽑아 최대이완) → 85kg × 12
+  · 13-2: 무게 절반 (견갑 다 뽑기) → 30kg × 45
+
+5. 플라이 (UP)
+- 1세트: 20회 → 40kg × 20
+- 2세트: 15회 → 45kg × 15
+- 3세트: 12회 → 50kg × 12
+
+6. 덤벨 프레스 (또는 머신 프레스)
+- 4세트: 15회 → 25kg × 15
+- 5세트: 12회 → 30kg × 12
+- 6세트: 10회 → 35kg × 12
+
+7. 딥스 (실패지점까지 3~5세트): 10 / 5 / 6 / 5 / 7회
+8. 푸쉬업 (실패지점까지 3~5세트): 20 / 20 / 15 / 10 / 10회`
+      },
+      {
+        title: "하체 루틴",
+        emoji: "🛡️",
+        badge: "13세트",
+        body: `규칙: 12회 성공할 때마다 5kg 증가! (모든 부위 세트)
+
+1. 스쿼트
+- 1세트: 4~6회 가능 무게 (스트랭스) → 130kg × 6
+- 2세트: 1세트와 동일 (스트랭스) → 130kg × 3
+- 3세트: 1세트 70% 무게 (스트랭스) → 90kg × 10/5
+- 4세트: 1세트 30% 무게 30~50회 (쉬면서 최소 30회!) → 60kg × 57
+
+2. 내로우 스쿼트 (스미스 머신)
+- 5세트: 20회 가능 무게 → 10kg × 20
+- 6세트: 15회 가능 무게 → 15kg × 15
+- 7세트: 10회 가능 무게 → 20kg × 10
+
+3. 불가리안 스플릿 스쿼트 (스미스)
+- 8세트: 10회 가능 무게 (스트랭스) → 15kg × 6
+- 9세트: 15회 가능 무게 후 덤벨 던지고 맨몸 실패지점 → 10kg × 6
+- 10세트: 이완3, 수축1 템포 15회 가능 무게 → 10kg × 6
+
+4. 레그프레스 (풀 가동범위!)
+- 11세트: 12회 가능 무게 (스트랭스) → 150kg × 8
+- 12세트: 11세트 70% 무게 → 100kg × 15
+- 13세트: 12세트와 동일 → 100kg × 10`
+      }
+    ];
+
+    const openRoutineIdx = new Set();
+    function toggleRoutineCard(idx) {
+      if (openRoutineIdx.has(idx)) openRoutineIdx.delete(idx);
+      else openRoutineIdx.add(idx);
+      const grp = document.querySelector(`.acc-group[data-acc-routine="${idx}"]`);
+      if (grp) grp.classList.toggle("open", openRoutineIdx.has(idx));
+    }
+    function setAllRoutines(expand) {
+      openRoutineIdx.clear();
+      document.querySelectorAll('.acc-group[data-acc-routine]').forEach(grp => {
+        const i = Number(grp.dataset.accRoutine);
+        if (expand) openRoutineIdx.add(i);
+        grp.classList.toggle("open", expand);
+      });
+    }
+    function renderRoutines() {
+      const container = document.getElementById("routineContainer");
+      if (!container) return;
+      container.innerHTML = `
+        <div class="acc-toolbar">
+          <button type="button" class="acc-tool-btn" onclick="setAllRoutines(true)">모두 펼치기</button>
+          <button type="button" class="acc-tool-btn" onclick="setAllRoutines(false)">모두 접기</button>
+        </div>
+      ` + MY_ROUTINES.map((r, i) => `
+        <div class="acc-group ${openRoutineIdx.has(i) ? "open" : ""}" data-acc-routine="${i}">
+          <button type="button" class="acc-header" onclick="toggleRoutineCard(${i})">
+            <span class="acc-title-wrap">
+              <span class="acc-emoji">${r.emoji}</span>
+              <span>${escapeHtml(r.title)}</span>
+            </span>
+            <span class="acc-right">
+              <span class="badge done">${escapeHtml(r.badge)}</span>
+              <span class="acc-chevron">▾</span>
+            </span>
+          </button>
+          <div class="acc-body">
+            <div class="routine-note-box">${escapeHtml(r.body)}</div>
+          </div>
+        </div>
+      `).join("");
     }
 
     function render() {
