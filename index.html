@@ -1,0 +1,2594 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Health Log" />
+  <meta name="theme-color" content="#10b981" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>Health Log</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --card: #ffffff;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-light: #ecfdf5;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px 10px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 6px;
+    }
+    header h1 { font-size: 16px; margin: 0; font-weight: 800; white-space: nowrap; }
+    .header-actions { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 9px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-btn.primary {
+      border-color: #a7f3d0;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    .week-nav { display: flex; align-items: center; gap: 5px; }
+    .week-arrow {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      width: 32px;
+      height: 44px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      flex: 1;
+    }
+    .day-pill {
+      border: 1px solid transparent;
+      background: #f9fafb;
+      border-radius: 11px;
+      padding: 5px 2px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .day-pill .dow { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .day-pill .num { font-size: 13px; font-weight: 800; color: var(--text); }
+    .day-pill .dot { width: 5px; height: 5px; border-radius: 999px; background: transparent; }
+    .day-pill.has-data .dot { background: var(--primary); }
+    .day-pill.active { background: var(--primary); border-color: var(--primary-dark); }
+    .day-pill.active .dow, .day-pill.active .num { color: #fff; }
+    .day-pill.active.has-data .dot { background: #d1fae5; }
+
+    main { max-width: 580px; margin: 0 auto; padding: 14px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .part-year-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 8px 13px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .part-year-banner .part-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .save-status { font-size: 12px; color: var(--primary-dark); font-weight: 700; }
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .summary-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .summary-box {
+      background: var(--primary-light);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .summary-box.warn { background: #fef2f2; }
+    .summary-box.warn .value { color: var(--danger); }
+    .summary-box .label { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .summary-box .value { font-size: 19px; font-weight: 800; color: var(--primary-dark); margin-top: 4px; }
+
+    .slot-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .slot-btn {
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .slot-btn.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .helper-note {
+      font-size: 12px;
+      color: var(--muted);
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 8px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+    }
+    .btn:active { opacity: 0.85; }
+    .btn-complete {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      background: var(--primary-dark);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(5,150,105,0.25);
+      margin-top: 6px;
+    }
+
+    .meal-section { margin-bottom: 12px; }
+    .meal-section:last-child { margin-bottom: 0; }
+    .meal-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #f3f4f6;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .meal-section-sub { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .meal-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .meal-item:last-child { border-bottom: none; }
+    .meal-name { font-size: 14px; font-weight: 700; }
+    .meal-meta { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+    .del-btn {
+      border: none;
+      background: #fee2e2;
+      color: var(--danger);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .workout-group { margin-bottom: 16px; }
+    .workout-group-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: var(--muted);
+    }
+    .badge.done { background: #d1fae5; color: #047857; }
+    .badge.up { background: #dbeafe; color: #1d4ed8; }
+    .badge.down { background: #fee2e2; color: #b91c1c; }
+    .exercise-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fafafa;
+    }
+    .exercise-card.checked {
+      background: var(--primary-light);
+      border-color: #6ee7b7;
+    }
+    .exercise-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .exercise-head input { width: 18px; height: 18px; accent-color: var(--primary); margin: 0; }
+    .exercise-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .set-rows-wrap { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .set-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 5px;
+      align-items: end;
+    }
+    .input-wrap label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .input-wrap input { margin-bottom: 0; padding: 8px; font-size: 13px; }
+    .row-del-btn {
+      border: 1px solid #fecaca;
+      background: #fee2e2;
+      color: var(--danger);
+      border-radius: 8px;
+      padding: 0 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      height: 36px;
+    }
+    .add-set-btn {
+      margin-top: 8px;
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px dashed var(--primary);
+      background: #fff;
+      color: var(--primary-dark);
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .report-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14px;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+    .week-summary-item {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 2px;
+      font-size: 13px;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+    .week-summary-item:last-child { border-bottom: none; }
+    .week-summary-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+    .empty { text-align: center; color: var(--muted); font-size: 12px; padding: 8px 0; }
+
+    /* 달력 탭 스타일 */
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .cal-month-title { font-size: 16px; font-weight: 800; }
+    .cal-nav-group { display: flex; gap: 6px; }
+    .cal-dow-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .cal-dow-grid .sun { color: var(--danger); }
+    .cal-dow-grid .sat { color: #2563eb; }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .cal-cell {
+      min-height: 68px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      padding: 4px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 2px;
+      cursor: pointer;
+      font-family: inherit;
+      overflow: hidden;
+    }
+    .cal-cell.empty-cell {
+      border-color: transparent;
+      background: transparent;
+      cursor: default;
+    }
+    .cal-cell.worked {
+      background: var(--primary-light);
+      border-color: #34d399;
+    }
+    .cal-cell.selected {
+      outline: 2px solid var(--primary-dark);
+      outline-offset: -1px;
+    }
+    .cal-day-num { font-size: 12px; font-weight: 800; color: var(--text); }
+    .cal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2px;
+      width: 100%;
+    }
+    .cal-tag {
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1.15;
+      padding: 1px 4px;
+      border-radius: 5px;
+      background: var(--primary);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .cal-picker-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .cal-part-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cal-part-btn {
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cal-part-btn.active {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #fff;
+    }
+    .cal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn-outline {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* 비교 탭 스타일 */
+    .compare-filter-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .compare-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fafafa;
+    }
+    .compare-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .compare-ex-name { font-size: 14px; font-weight: 800; }
+    .compare-dates { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+    .compare-line {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+    }
+    .compare-line:last-child { margin-bottom: 0; }
+    .delta-up { color: #1d4ed8; font-weight: 800; }
+    .delta-down { color: #b91c1c; font-weight: 800; }
+    .delta-same { color: var(--muted); font-weight: 700; }
+    .history-item {
+      border-bottom: 1px solid var(--border);
+      padding: 9px 2px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .history-item:last-child { border-bottom: none; }
+
+    .guide-chip-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .guide-chip {
+      border: 1px solid #a7f3d0;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .guide-chip .x-btn {
+      border: none;
+      background: rgba(239,68,68,0.14);
+      color: var(--danger);
+      border-radius: 999px;
+      width: 18px;
+      height: 18px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 18px;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    /* 단백질 계산기 스타일 */
+    .protein-bar-wrap {
+      width: 100%;
+      height: 12px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+    .protein-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .protein-bar-fill.over { background: #2563eb; }
+    .protein-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.52);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .modal-head h2 { margin: 0; font-size: 17px; font-weight: 800; }
+    .close-btn {
+      border: none;
+      background: #f3f4f6;
+      border-radius: 999px;
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .anatomy-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .guide-visual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .guide-visual-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .guide-visual-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      display: block;
+    }
+    .guide-visual-caption {
+      font-size: 11px;
+      font-weight: 700;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+    .anatomy-box img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+    .guide-text {
+      font-size: 14px;
+      line-height: 1.65;
+      white-space: pre-line;
+      background: #f9fafb;
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(17, 24, 39, 0.92);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    nav.tab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+      z-index: 20;
+    }
+    .tab-btn {
+      border: none;
+      background: none;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 0 1px;
+      white-space: nowrap;
+    }
+    .tab-btn .icon { font-size: 16px; }
+    .tab-btn.active { color: var(--primary-dark); }
+  </style>
+  <style id="modern-polish">
+    :root {
+      --bg: #f3f7f5;
+      --card: #ffffff;
+      --primary: #10b981;
+      --primary-dark: #047857;
+      --primary-light: #e8fbf3;
+      --text: #111827;
+      --muted: #64748b;
+      --border: #e6ece9;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --shadow-glow: 0 6px 18px rgba(16, 185, 129, 0.28);
+    }
+
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      letter-spacing: -0.02em;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 100% 8%, rgba(52, 211, 153, 0.07) 0%, transparent 38%),
+        linear-gradient(180deg, #f2f7f4 0%, #f5f7f9 52%, #f1f5f3 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 100px;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+      padding: 13px 16px 11px;
+    }
+
+    header h1 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #0f172a;
+    }
+
+    .mini-btn {
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: rgba(255, 255, 255, 0.9);
+      color: #334155;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .mini-btn:active { transform: scale(0.95); }
+    .mini-btn.primary {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #047857;
+    }
+
+    .week-arrow {
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      background: rgba(255, 255, 255, 0.85);
+      color: #475569;
+      transition: transform 0.14s ease;
+    }
+    .week-arrow:active { transform: scale(0.94); }
+
+    .day-pill {
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: rgba(241, 245, 249, 0.65);
+      transition: transform 0.16s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .day-pill:active { transform: scale(0.94); }
+    .day-pill.active {
+      background: linear-gradient(145deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .part-year-banner {
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdf7 100%);
+      border: 1px solid rgba(16, 185, 129, 0.18);
+      border-left: 4px solid #10b981;
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      padding: 12px 15px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .part-year-banner .part-sub {
+      color: #64748b;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .card {
+      border-radius: 22px;
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      box-shadow: var(--shadow-sm);
+      padding: 18px 16px;
+      margin-bottom: 13px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #0f172a;
+    }
+
+    .summary-box {
+      background: linear-gradient(145deg, #ecfdf5 0%, #f4fdf8 100%);
+      border: 1px solid rgba(16, 185, 129, 0.16);
+      border-radius: 16px;
+      padding: 14px 12px;
+      transition: transform 0.15s ease;
+    }
+    .summary-box.warn {
+      background: linear-gradient(145deg, #fef2f2 0%, #fff7f7 100%);
+      border-color: rgba(239, 68, 68, 0.18);
+    }
+    .summary-box .label {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .summary-box .value {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: #047857;
+      margin-top: 5px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+      border-radius: 13px !important;
+      border: 1.5px solid #e2e8f0 !important;
+      background: #f8fafc !important;
+      font-family: inherit !important;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    textarea:focus,
+    select:focus {
+      outline: none !important;
+      background: #ffffff !important;
+      border-color: #10b981 !important;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14) !important;
+    }
+
+    .slot-btn {
+      border-radius: 14px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+    .slot-btn:active { transform: scale(0.96); }
+    .slot-btn.active {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border-color: #10b981;
+      color: #047857;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.16);
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border: none;
+      border-radius: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+    .btn:active {
+      transform: scale(0.975);
+      filter: brightness(0.96);
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.22);
+    }
+    .btn-outline {
+      border-radius: 14px;
+      border: 1.5px solid rgba(16, 185, 129, 0.35);
+      background: #f8fffb;
+      color: #047857;
+      font-weight: 700;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .btn-outline:active { transform: scale(0.97); background: #ecfdf5; }
+
+    .guide-chip {
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-weight: 700;
+      font-size: 12.5px;
+      background: linear-gradient(145deg, #f0fdf7 0%, #e6faf0 100%);
+      border: 1px solid rgba(16, 185, 129, 0.24);
+      color: #065f46;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.08);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .guide-chip:active {
+      transform: scale(0.95);
+      box-shadow: 0 1px 3px rgba(16, 185, 129, 0.12);
+    }
+
+    nav.tab-bar {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.10);
+      padding: 6px 4px;
+    }
+    .tab-btn {
+      border-radius: 14px;
+      padding: 5px 2px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748b;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease;
+    }
+    .tab-btn:active { transform: scale(0.92); }
+    .tab-btn.active {
+      color: #047857;
+      background: linear-gradient(145deg, #ecfdf5 0%, #d1fae5 100%);
+    }
+    .tab-btn .icon {
+      font-size: 17px;
+      transition: transform 0.16s ease;
+    }
+    .tab-btn.active .icon {
+      transform: translateY(-1px) scale(1.08);
+    }
+
+    .tab-panel.active {
+      animation: tabFadeIn 0.22s ease;
+    }
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-backdrop {
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      background: rgba(15, 23, 42, 0.42);
+    }
+    .modal-card {
+      border-radius: 24px;
+      box-shadow: 0 24px 56px rgba(15, 23, 42, 0.24);
+      animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.94) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .close-btn {
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .close-btn:active { transform: scale(0.9); background: #e2e8f0; }
+
+    .guide-visual-card {
+      border-radius: 16px;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      padding: 8px;
+    }
+    .guide-visual-caption {
+      font-weight: 800;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <h1 id="headerDateLabel">2026년 · 운동 · 식단 기록장</h1>
+      <div class="header-actions">
+        <button type="button" class="mini-btn" onclick="goToday()">오늘</button>
+        <button type="button" class="mini-btn primary" onclick="exportBackup()">백업</button>
+        <button type="button" class="mini-btn" onclick="document.getElementById('importFile').click()">불러오기</button>
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none;" onchange="importBackup(event)" />
+      </div>
+    </div>
+    <div class="week-nav">
+      <button type="button" class="week-arrow" onclick="shiftDay(-1)" aria-label="하루 전">‹</button>
+      <div class="week-strip" id="weekStrip"></div>
+      <button type="button" class="week-arrow" onclick="shiftDay(1)" aria-label="하루 다음">›</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="tab-meal" class="tab-panel active">
+      <div class="part-year-banner">
+        <span class="year-text">2026년 · 식단</span>
+        <span class="part-sub">아침 · 점심 · 저녁 기록</span>
+      </div>
+      <div class="card">
+        <div class="summary-grid">
+          <div class="summary-box">
+            <div class="label">선택일 총 단백질</div>
+            <div class="value"><span id="totalProtein">0</span>g</div>
+          </div>
+          <div class="summary-box">
+            <div class="label">선택일 총 칼로리</div>
+            <div class="value"><span id="totalCalories">0</span>kcal</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>식단 기록 추가</span>
+          <span class="save-status" id="saveStatus">자동 저장됨</span>
+        </div>
+        <div class="slot-tabs" id="slotTabs">
+          <button type="button" class="slot-btn active" data-slot="아침" onclick="selectSlot('아침')">🌅 아침</button>
+          <button type="button" class="slot-btn" data-slot="점심" onclick="selectSlot('점심')">☀️ 점심</button>
+          <button type="button" class="slot-btn" data-slot="저녁" onclick="selectSlot('저녁')">🌙 저녁</button>
+        </div>
+        <div class="helper-note">
+          먹은 메뉴와 양을 자유롭게 적으면 내장 영양 DB 기준으로 단백질·칼로리를 자동 계산합니다.<br />
+          예: <strong>닭다리살 200g 현미밥 200g 브로콜리 2개</strong> (선택: 직접 입력 시 override 가능)
+        </div>
+        <textarea id="mealTextInput" rows="2" placeholder="예: 닭다리살 200g 현미밥 200g 브로콜리 2개"></textarea>
+        <div class="form-row">
+          <input type="number" id="mealProteinOverride" placeholder="단백질 직접입력 (선택)" inputmode="decimal" />
+          <input type="number" id="mealCaloriesOverride" placeholder="칼로리 직접입력 (선택)" inputmode="decimal" />
+        </div>
+        <button type="button" class="btn" onclick="addMeal()">선택한 끼니에 저장하기</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">아침 · 점심 · 저녁 기록</div>
+        <div id="mealSections"></div>
+      </div>
+    </section>
+
+    <section id="tab-workout" class="tab-panel">
+      <div class="part-year-banner">
+        <span class="year-text">2026년 · 운동</span>
+        <span class="part-sub">근력 · 유산소 체크</span>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span>날짜별 운동 기록</span>
+          <span class="badge done" id="workoutTotalBadge">0개 완료</span>
+        </div>
+        <div id="workoutContainer"></div>
+        <button type="button" class="btn-complete" onclick="completeWorkout()">✅ 오늘 운동 완료 (저장 후 요약 보기)</button>
+      </div>
+    </section>
+
+    <section id="tab-summary" class="tab-panel">
+      <div class="part-year-banner">
+        <span class="year-text">2026년 · 요약</span>
+        <span class="part-sub">일간 · 주간 통합 리포트</span>
+      </div>
+      <div class="card">
+        <div class="card-title">선택일 통합 요약</div>
+        <div class="summary-grid">
+          <div class="summary-box">
+            <div class="label">섭취 칼로리 / 단백질</div>
+            <div class="value" style="font-size:16px;"><span id="sumMealKcal">0</span>kcal · <span id="sumMealPro">0</span>g</div>
+          </div>
+          <div class="summary-box">
+            <div class="label">유산소 소모 / 근력 볼륨</div>
+            <div class="value" style="font-size:16px;"><span id="sumCardioKcal">0</span>kcal · <span id="sumStrengthVol">0</span>kg</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">자동 정리 리포트</div>
+        <div class="report-box" id="dailyReportBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">이번 주 (월~일) 통합 기록</div>
+        <div id="weeklySummaryList"></div>
+      </div>
+    </section>
+
+    <section id="tab-calendar" class="tab-panel">
+      <div class="part-year-banner">
+        <span class="year-text" id="calYearBanner">2026년 · 달력</span>
+        <span class="part-sub">부위별 운동 캘린더</span>
+      </div>
+      <div class="card">
+        <div class="summary-grid">
+          <div class="summary-box">
+            <div class="label">이번 달 운동한 날</div>
+            <div class="value"><span id="calMonthWorkedDays">0</span>일</div>
+          </div>
+          <div class="summary-box">
+            <div class="label">선택일 운동 부위</div>
+            <div class="value" style="font-size:15px;" id="calSelectedParts">없음</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cal-header">
+          <div class="cal-month-title" id="calMonthTitle">2026년 12월</div>
+          <div class="cal-nav-group">
+            <button type="button" class="mini-btn" onclick="shiftCalendarMonth(-1)">‹ 이전달</button>
+            <button type="button" class="mini-btn primary" onclick="goCalendarToday()">이번달</button>
+            <button type="button" class="mini-btn" onclick="shiftCalendarMonth(1)">다음달 ›</button>
+          </div>
+        </div>
+
+        <div class="cal-dow-grid">
+          <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
+        </div>
+        <div class="cal-grid" id="calendarGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="cal-picker-head">
+          <span class="card-title" style="margin:0;" id="calPickerTitle">선택일 부위 체크</span>
+          <button type="button" class="mini-btn" onclick="clearCalendarParts(selectedDate)">비우기</button>
+        </div>
+        <div class="cal-part-grid" id="calPartPicker"></div>
+        <div class="cal-actions">
+          <button type="button" class="btn-outline" onclick="switchTab('workout')">선택일 상세 운동 기록으로 이동</button>
+          <button type="button" class="btn-outline" onclick="switchTab('compare')">직전 부위 비교 보기</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-compare" class="tab-panel">
+      <div class="part-year-banner">
+        <span class="year-text">2026년 · 비교</span>
+        <span class="part-sub">직전 동일 부위 증감 분석</span>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span>직전 동일 부위 비교</span>
+          <span class="badge done" id="compareBasisDate">-</span>
+        </div>
+        <div class="compare-filter-row">
+          <select id="compareCategorySelect" onchange="renderCompare(loadDB())">
+            <option value="ALL">전체 부위</option>
+            <option value="가슴 운동">가슴 운동</option>
+            <option value="등 운동">등 운동</option>
+            <option value="하체 운동">하체 운동</option>
+            <option value="어깨 운동">어깨 운동</option>
+            <option value="팔 · 복근">팔 · 복근</option>
+          </select>
+          <select id="compareExerciseSelect" onchange="renderCompare(loadDB())">
+            <option value="ALL">전체 종목</option>
+          </select>
+        </div>
+        <div id="compareCardsContainer"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">종목별 기록 변화 히스토리</div>
+        <div id="compareHistoryContainer"></div>
+      </div>
+    </section>
+
+    <section id="tab-guide" class="tab-panel">
+      <div class="part-year-banner">
+        <span class="year-text">2026년 · 가이드</span>
+        <span class="part-sub">부위별 자극·자세 메모</span>
+      </div>
+      <div class="card">
+        <div class="card-title">부위별 운동 추가하기</div>
+        <select id="guideCategorySelect">
+          <option value="하체 운동">하체 운동</option>
+          <option value="가슴 운동">가슴 운동</option>
+          <option value="등 운동">등 운동</option>
+          <option value="어깨 운동">어깨 운동</option>
+          <option value="팔 · 복근">팔 · 복근</option>
+          <option value="유산소">유산소</option>
+        </select>
+        <input type="text" id="guideExerciseName" placeholder="운동 이름 (예: 불가리안 스플릿 스쿼트)" />
+        <textarea id="guideExerciseHow" rows="2" placeholder="하는 방법 메모 (예: 한쪽 발을 뒤에 두고 골반을 수직으로 내림)"></textarea>
+        <button type="button" class="btn" onclick="addCustomGuideExercise()">부위별 운동 목록에 추가</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">부위별 운동 (누르면 자극 부위·방법 보기)</div>
+        <div id="guideContainer"></div>
+      </div>
+    </section>
+
+    <section id="tab-protein" class="tab-panel">
+      <div class="part-year-banner">
+        <span class="year-text">2026년 · 단백질계산기</span>
+        <span class="part-sub">체중별 목표 · 부족량 계산</span>
+      </div>
+      <div class="card" id="proteinCalcCard">
+        <div class="card-title">
+          <span>체중별 하루 단백질 섭취량 계산기</span>
+          <span class="badge done" id="proteinFactorBadge">1.8g/kg</span>
+        </div>
+        <div class="helper-note">
+          예: 체중 <strong>90kg</strong> 기준 일반 근력/리컴프(1.8g/kg) 시 하루 약 <strong>162g</strong>이 필요합니다. 아래에 식단을 적으면 목표 대비 얼마나 부족한지 바로 계산됩니다.
+        </div>
+        <div class="form-row">
+          <div class="input-wrap">
+            <label for="calcWeightInput">체중 (kg)</label>
+            <input type="number" id="calcWeightInput" value="90" min="20" max="250" step="0.5" inputmode="decimal" oninput="renderProteinCalculator()" />
+          </div>
+          <div class="input-wrap">
+            <label for="calcGoalSelect">목적 (체중 1kg당)</label>
+            <select id="calcGoalSelect" onchange="renderProteinCalculator()">
+              <option value="1.2">일반 유지 (1.2g/kg)</option>
+              <option value="1.6">체지방 감량·기초 (1.6g/kg)</option>
+              <option value="1.8" selected>근비대·리컴프 추천 (1.8g/kg)</option>
+              <option value="2.2">고강도 벌크·컷 (2.2g/kg)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="summary-grid-3">
+          <div class="summary-box">
+            <div class="label">목표 단백질</div>
+            <div class="value"><span id="calcTargetProtein">162</span>g</div>
+          </div>
+          <div class="summary-box">
+            <div class="label">입력 식단 섭취</div>
+            <div class="value"><span id="calcIntakeProtein">0</span>g</div>
+          </div>
+          <div class="summary-box" id="calcDeficitBox">
+            <div class="label" id="calcDeficitLabel">부족한 양</div>
+            <div class="value"><span id="calcDeficitProtein">162</span>g</div>
+          </div>
+        </div>
+
+        <div class="protein-bar-wrap">
+          <div class="protein-bar-fill" id="calcProteinBar"></div>
+        </div>
+        <div class="meal-meta" id="calcProteinStatusText" style="margin-bottom:10px;">달성률 0%</div>
+
+        <div class="input-wrap">
+          <label for="calcMealText">오늘 먹은 식단 적기 (자동 단백질 계산)</label>
+          <textarea id="calcMealText" rows="2" placeholder="예: 닭다리살 200g 현미밥 200g 계란 2개 바나나 1개" oninput="renderProteinCalculator()"></textarea>
+        </div>
+        <div class="protein-actions">
+          <button type="button" class="btn-outline" onclick="loadTodayMealsIntoCalculator()">선택일 식단 불러오기</button>
+          <button type="button" class="btn-outline" onclick="clearCalculatorMeal()">식단 칸 비우기</button>
+        </div>
+        <div class="report-box" id="calcMealBreakdown" style="font-size:13px;">식단을 입력하면 항목별 단백질 계산이 표시됩니다.</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="guideModal" onclick="closeGuideModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h2 id="modalTitle">운동명</h2>
+        <button type="button" class="close-btn" onclick="closeGuideModal()">✕</button>
+      </div>
+      <div class="anatomy-box" id="modalAnatomyBox"></div>
+      <div class="guide-text" id="modalGuideText"></div>
+    </div>
+  </div>
+
+  <nav class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="meal" onclick="switchTab('meal', this)">
+      <span class="icon">🍱</span><span>식단</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="workout" onclick="switchTab('workout', this)">
+      <span class="icon">💪</span><span>운동</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="summary" onclick="switchTab('summary', this)">
+      <span class="icon">📊</span><span>요약</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="calendar" onclick="switchTab('calendar', this)">
+      <span class="icon">📅</span><span>달력</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="compare" onclick="switchTab('compare', this)">
+      <span class="icon">📈</span><span>비교</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="guide" onclick="switchTab('guide', this)">
+      <span class="icon">🧭</span><span>가이드</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="protein" onclick="switchTab('protein', this)">
+      <span class="icon">🧮</span><span>단백질계산기</span>
+    </button>
+  </nav>
+
+  <script>
+    const MEAL_SLOTS = ["아침", "점심", "저녁"];
+    const CALENDAR_PARTS = ["하체", "가슴", "등", "어깨", "팔", "복근", "유산소"];
+    const DEFAULT_CATEGORIES = [
+      { title: "하체 운동", type: "strength", items: ["스쿼트", "레그 프레스", "레그 익스텐션", "레그 컬", "런지", "카프 레이즈"] },
+      { title: "가슴 운동", type: "strength", items: ["벤치 프레스", "인클라인 벤치", "덤벨 프레스", "체스트 프레스", "펙덱 플라이", "푸쉬업"] },
+      { title: "등 운동", type: "strength", items: ["렛풀다운", "시티드 로우", "바벨 로우", "원암 덤벨 로우", "풀업(턱걸이)", "데드리프트"] },
+      { title: "어깨 운동", type: "strength", items: ["밀리터리 프레스", "덤벨 숄더프레스", "사이드 레터럴 레이즈", "페이스 풀", "리어 델트 플라이"] },
+      { title: "팔 · 복근", type: "strength", items: ["바벨/덤벨 컬", "해머 컬", "트라이셉스 푸쉬다운", "딥스", "크런치", "플랭크"] },
+      { title: "유산소", type: "cardio", items: ["트레드밀(러닝/걷기)", "인클라인 걷기", "사이클", "천국의 계단"] }
+    ];
+
+    const ANATOMY_IMAGES = {
+      "하체 운동": { src: "anatomy_legs.png", label: "대퇴사두근 · 둔근 · 햄스트링" },
+      "가슴 운동": { src: "anatomy_chest.png", label: "대흉근 (가슴)" },
+      "등 운동": { src: "anatomy_back.png", label: "광배근 · 승모근 · 척추기립근" },
+      "어깨 운동": { src: "anatomy_shoulders.png", label: "전면·측면·후면 삼각근" },
+      "팔 · 복근": { src: "anatomy_arms_core.png", label: "이두·삼두근 · 복직근" },
+      "유산소": { src: "anatomy_cardio.png", label: "전신 · 심폐지구력 · 하체" }
+    };
+
+    const EXERCISE_ANATOMY = {
+      // 하체
+      "스쿼트": { src: "anatomy_legs.png", label: "대퇴사두근 · 둔근 · 햄스트링" },
+      "레그 프레스": { src: "anatomy_legs.png", label: "대퇴사두근 · 둔근" },
+      "런지": { src: "anatomy_legs.png", label: "대퇴사두근 · 둔근 · 햄스트링" },
+      "레그 익스텐션": { src: "anatomy_quads.png", label: "대퇴사두근 집중 (앞허벅지)" },
+      "레그 컬": { src: "anatomy_hamstrings.png", label: "햄스트링 · 둔근 (뒤허벅지)" },
+      "카프 레이즈": { src: "anatomy_calves.png", label: "비복근 · 가자미근 (종아리)" },
+      // 가슴
+      "벤치 프레스": { src: "anatomy_chest.png", label: "대흉근 전체 (가슴)" },
+      "덤벨 프레스": { src: "anatomy_chest.png", label: "대흉근 전체 (가슴)" },
+      "체스트 프레스": { src: "anatomy_chest.png", label: "대흉근 전체 (가슴)" },
+      "푸쉬업": { src: "anatomy_chest.png", label: "대흉근 전체 · 코어" },
+      "인클라인 벤치": { src: "anatomy_upper_chest.png", label: "상부 가슴 (쇄골부 대흉근) · 전면 삼각근" },
+      "펙덱 플라이": { src: "anatomy_inner_chest.png", label: "내측·중앙 가슴 (대흉근 수축)" },
+      // 등
+      "렛풀다운": { src: "anatomy_lats.png", label: "광배근 집중 (등 옆라인)" },
+      "풀업(턱걸이)": { src: "anatomy_lats.png", label: "광배근 집중 (등 넓이)" },
+      "원암 덤벨 로우": { src: "anatomy_lats.png", label: "광배근 하부 · 대원근" },
+      "시티드 로우": { src: "anatomy_upper_back.png", label: "등 상부 (승모근 중·하부 · 능형근)" },
+      "바벨 로우": { src: "anatomy_upper_back.png", label: "등 상부 (능형근 · 중부 승모근 · 광배)" },
+      "데드리프트": { src: "anatomy_posterior_chain.png", label: "척추기립근 · 둔근 · 햄스트링" },
+      // 어깨
+      "밀리터리 프레스": { src: "anatomy_front_delt.png", label: "전면 삼각근 · 상부 흉근" },
+      "덤벨 숄더프레스": { src: "anatomy_front_delt.png", label: "전면·측면 삼각근" },
+      "사이드 레터럴 레이즈": { src: "anatomy_side_delt.png", label: "측면 삼각근 집중 (어깨 넓이)" },
+      "페이스 풀": { src: "anatomy_rear_delt.png", label: "후면 삼각근 · 회전근개 · 중부 승모근" },
+      "리어 델트 플라이": { src: "anatomy_rear_delt.png", label: "후면 삼각근 집중" },
+      // 팔 · 복근
+      "바벨/덤벨 컬": { src: "anatomy_biceps.png", label: "이두근 집중 (상완이두근)" },
+      "해머 컬": { src: "anatomy_biceps.png", label: "상완근 · 이두근 · 전완근" },
+      "트라이셉스 푸쉬다운": { src: "anatomy_triceps.png", label: "삼두근 집중 (팔 뒤쪽)" },
+      "딥스": { src: "anatomy_triceps.png", label: "삼두근 · 하부 가슴" },
+      "크런치": { src: "anatomy_abs.png", label: "복직근 집중 (복근)" },
+      "플랭크": { src: "anatomy_abs.png", label: "복직근 · 복횡근 · 코어 전체" },
+      // 유산소
+      "트레드밀(러닝/걷기)": { src: "anatomy_cardio.png", label: "전신 · 심폐지구력 · 하체" },
+      "인클라인 걷기": { src: "anatomy_cardio.png", label: "심폐지구력 · 둔근 · 종아리" },
+      "사이클": { src: "anatomy_cardio.png", label: "심폐지구력 · 대퇴사두 · 종아리" },
+      "천국의 계단": { src: "anatomy_cardio.png", label: "심폐지구력 · 둔근 · 하체 전반" }
+    };
+
+    const GUIDE_DEFAULTS = {
+      "스쿼트": { target: "대퇴사두근 · 둔근 · 코어", how: "1. 어깨너비로 서고 발끝을 약간 바깥쪽으로 둡니다.\n2. 엉덩이를 뒤로 빼며 무릎이 발끝 방향을 향하도록 내려갑니다.\n3. 허벅지가 지면과 평행할 때 발바닥 전체로 밀어 올라옵니다." },
+      "레그 프레스": { target: "대퇴사두근 · 둔근", how: "1. 발판에 어깨너비로 발을 둡니다.\n2. 무릎이 가슴 쪽으로 오도록 천천히 내립니다.\n3. 무릎을 완전히 잠그지 말고 밀어냅니다." },
+      "벤치 프레스": { target: "대흉근 · 전면 삼각근 · 삼두근", how: "1. 날개뼈를 모으고 아치를 살짝 만듭니다.\n2. 바를 가슴 하단 선까지 컨트롤하며 내립니다.\n3. 가슴을 쥐어짜듯 밀어 올립니다." },
+      "렛풀다운": { target: "광배근 · 대원근 · 이두근", how: "1. 팔꿈치를 옆구리 쪽으로 당긴다는 느낌으로 바를 내립니다.\n2. 상체를 과하게 뒤로 젖히지 않습니다.\n3. 광배근 늘림을 느끼며 천천히 올립니다." },
+      "밀리터리 프레스": { target: "전면·측면 삼각근 · 상부 흉근", how: "1. 코어와 둔근에 힘을 주고 바를 쇄골 앞에 둡니다.\n2. 턱을 살짝 당긴 상태에서 머리 위로 수직 프레스합니다.\n3. 내려올 때 팔꿈치가 벌어지지 않게 제어합니다." },
+      "트레드밀(러닝/걷기)": { target: "심폐지구력 · 하체 전반", how: "1. 상체를 곧게 세우고 시선은 정면을 봅니다.\n2. 과도한 보폭을 피하고 가벼운 리듬으로 걷거나 뜁니다." }
+    };
+
+    const FOOD_DB = [
+      { keys: ["닭다리살", "닭다리"], unit: "g", base: 100, protein: 19.5, kcal: 175 },
+      { keys: ["닭가슴살"], unit: "g", base: 100, protein: 23.0, kcal: 110 },
+      { keys: ["닭안심"], unit: "g", base: 100, protein: 24.0, kcal: 115 },
+      { keys: ["돼지목살", "목살"], unit: "g", base: 100, protein: 19.0, kcal: 245 },
+      { keys: ["돼지앞다리", "앞다리"], unit: "g", base: 100, protein: 20.0, kcal: 210 },
+      { keys: ["삼겹살"], unit: "g", base: 100, protein: 16.5, kcal: 390 },
+      { keys: ["소고기", "우둔살", "채끝", "부채살", "안심"], unit: "g", base: 100, protein: 21.0, kcal: 220 },
+      { keys: ["연어"], unit: "g", base: 100, protein: 20.5, kcal: 208 },
+      { keys: ["고등어"], unit: "g", base: 100, protein: 19.0, kcal: 205 },
+      { keys: ["참치캔", "참치"], unit: "g", base: 100, protein: 24.0, kcal: 130 },
+      { keys: ["두부"], unit: "g", base: 100, protein: 8.5, kcal: 82 },
+      { keys: ["현미밥", "발아현미밥", "현미"], unit: "g", base: 100, protein: 2.8, kcal: 125 },
+      { keys: ["흰밥", "백미밥", "공기밥", "밥"], unit: "g", base: 100, protein: 2.5, kcal: 145 },
+      { keys: ["고구마"], unit: "g", base: 100, protein: 1.5, kcal: 130 },
+      { keys: ["오트밀"], unit: "g", base: 100, protein: 13.0, kcal: 370 },
+      { keys: ["브로콜리"], unit: "ea", base: 1, protein: 2.8, kcal: 34 },
+      { keys: ["양파"], unit: "g", base: 100, protein: 1.1, kcal: 40 },
+      { keys: ["애호박"], unit: "g", base: 100, protein: 1.2, kcal: 20 },
+      { keys: ["새송이버섯", "버섯"], unit: "g", base: 100, protein: 2.5, kcal: 28 },
+      { keys: ["김치"], unit: "g", base: 100, protein: 2.0, kcal: 32 },
+      { keys: ["상추", "샐러드", "채소", "야채"], unit: "g", base: 100, protein: 1.5, kcal: 22 },
+      { keys: ["계란", "달걀"], unit: "ea", base: 1, protein: 6.3, kcal: 72 },
+      { keys: ["계란흰자", "흰자"], unit: "ea", base: 1, protein: 3.6, kcal: 17 },
+      { keys: ["바나나"], unit: "ea", base: 1, protein: 1.3, kcal: 105 },
+      { keys: ["사과"], unit: "ea", base: 1, protein: 0.4, kcal: 95 },
+      { keys: ["그릭요거트", "요거트"], unit: "g", base: 100, protein: 9.0, kcal: 95 },
+      { keys: ["우유"], unit: "ml", base: 100, protein: 3.2, kcal: 65 },
+      { keys: ["프로틴", "단백질쉐이크", "쉐이크"], unit: "ea", base: 1, protein: 24.0, kcal: 125 },
+      { keys: ["아몬드"], unit: "g", base: 100, protein: 21.0, kcal: 580 },
+      { keys: ["식빵"], unit: "ea", base: 1, protein: 3.5, kcal: 110 }
+    ];
+
+    function matchFood(tokenName) {
+      const clean = tokenName.replace(/\s+/g, "");
+      for (const food of FOOD_DB) {
+        if (food.keys.some(k => clean.includes(k.replace(/\s+/g, "")))) return food;
+      }
+      return null;
+    }
+
+    function parseMealText(rawText) {
+      const normalized = rawText
+        .replace(/[,+/·\n]+/g, " ")
+        .replace(/그람|그램/g, "g")
+        .replace(/개입|조각|공기|스쿱|팩|캔|알|쪽/g, "ea")
+        .trim();
+
+      const pattern = /([가-힣a-zA-Z]+)\s*(\d+(?:\.\d+)?)\s*(g|ml|ea)?/gi;
+      const matched = [];
+      let m;
+
+      while ((m = pattern.exec(normalized)) !== null) {
+        const name = m[1];
+        const qty = Number(m[2]) || 0;
+        const unitRaw = (m[3] || "").toLowerCase();
+        const food = matchFood(name);
+        const unit = unitRaw || (food ? food.unit : "g");
+        let protein = 0, kcal = 0, estimated = false;
+
+        if (food) {
+          estimated = true;
+          if (food.unit === "g" && unit === "ea") {
+            const factor = (qty * 150) / 100;
+            protein = food.protein * factor;
+            kcal = food.kcal * factor;
+          } else if (food.unit === "ea" && unit === "g") {
+            const factor = qty / 100;
+            protein = food.protein * factor;
+            kcal = food.kcal * factor;
+          } else {
+            const factor = qty / food.base;
+            protein = food.protein * factor;
+            kcal = food.kcal * factor;
+          }
+        }
+        matched.push({
+          raw: `${name} ${qty}${unit === "ea" ? "개" : unit}`,
+          protein: Math.round(protein * 10) / 10,
+          kcal: Math.round(kcal),
+          estimated
+        });
+      }
+
+      if (matched.length === 0) {
+        normalized.split(/\s+/).filter(Boolean).forEach(tok => {
+          const food = matchFood(tok);
+          if (food) {
+            matched.push({
+              raw: `${tok} 1${food.unit === "g" ? "00g" : "인분"}`,
+              protein: Math.round(food.protein * 10) / 10,
+              kcal: Math.round(food.kcal),
+              estimated: true
+            });
+          } else {
+            matched.push({ raw: tok, protein: 0, kcal: 0, estimated: false });
+          }
+        });
+      }
+
+      const totalProtein = Math.round(matched.reduce((a, b) => a + b.protein, 0) * 10) / 10;
+      const totalKcal = Math.round(matched.reduce((a, b) => a + b.kcal, 0));
+      const breakdown = matched.map(x =>
+        x.estimated ? `${x.raw} (${x.protein}g, ${x.kcal}kcal)` : `${x.raw} (미등록)`
+      );
+      return { items: matched, totalProtein, totalKcal, breakdown };
+    }
+
+    const STORAGE_KEY = "my_fitness_tracker_v9";
+    const DOW_LABELS = ["일", "월", "화", "수", "목", "금", "토"];
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function toDateStr(dateObj) {
+      const offset = dateObj.getTimezoneOffset() * 60000;
+      return new Date(dateObj - offset).toISOString().slice(0, 10);
+    }
+    function parseDateStr(str) {
+      const [y, m, d] = str.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+    function getMonday(dateObj) {
+      const d = new Date(dateObj);
+      const day = d.getDay();
+      const diff = day === 0 ? -6 : 1 - day;
+      d.setDate(d.getDate() + diff);
+      return d;
+    }
+
+    const nowInit = new Date();
+    let selectedDate = toDateStr(nowInit);
+    let weekStartDate = getMonday(nowInit);
+    let calYear = nowInit.getFullYear();
+    let calMonth = nowInit.getMonth();
+    let selectedSlot = "아침";
+
+    function updateYearBanners() {
+      const selYear = parseDateStr(selectedDate).getFullYear();
+      const partLabels = {
+        "tab-meal": "식단",
+        "tab-workout": "운동",
+        "tab-summary": "요약",
+        "tab-calendar": "달력",
+        "tab-compare": "비교",
+        "tab-guide": "가이드",
+        "tab-protein": "단백질계산기"
+      };
+      Object.entries(partLabels).forEach(([id, label]) => {
+        const panel = document.getElementById(id);
+        if (!panel) return;
+        const yrEl = panel.querySelector(".part-year-banner .year-text");
+        if (!yrEl) return;
+        const yr = id === "tab-calendar" ? calYear : selYear;
+        yrEl.textContent = `${yr}년 · ${label}`;
+      });
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object" || !parsed.days || typeof parsed.days !== "object") {
+          return { days: {}, customGuides: {}, calendarParts: {} };
+        }
+        return {
+          days: parsed.days,
+          customGuides: parsed.customGuides && typeof parsed.customGuides === "object" ? parsed.customGuides : {},
+          calendarParts: parsed.calendarParts && typeof parsed.calendarParts === "object" ? parsed.calendarParts : {}
+        };
+      } catch {
+        return { days: {}, customGuides: {}, calendarParts: {} };
+      }
+    }
+
+    function saveDB(db) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      const el = document.getElementById("saveStatus");
+      if (el) {
+        const now = new Date();
+        el.textContent = `저장됨 ${now.getHours().toString().padStart(2,"0")}:${now.getMinutes().toString().padStart(2,"0")}`;
+      }
+    }
+
+    function getCategories(db) {
+      const custom = db.customGuides || {};
+      return DEFAULT_CATEGORIES.map(cat => {
+        const extra = (custom[cat.title] || []).map(g => g.name);
+        return { ...cat, items: [...new Set([...cat.items, ...extra])] };
+      });
+    }
+
+    function getDayData(db, dateStr) {
+      if (!db.days[dateStr]) {
+        db.days[dateStr] = { meals: { 아침: [], 점심: [], 저녁: [] }, workouts: {} };
+      }
+      MEAL_SLOTS.forEach(s => {
+        if (!Array.isArray(db.days[dateStr].meals[s])) db.days[dateStr].meals[s] = [];
+      });
+      if (!db.days[dateStr].workouts || Array.isArray(db.days[dateStr].workouts)) {
+        db.days[dateStr].workouts = {};
+      }
+      return db.days[dateStr];
+    }
+
+    function normalizeStrengthEntry(entry) {
+      if (!entry) return { checked: false, type: "strength", records: [{ weight: "", reps: "", sets: "" }] };
+      if (!Array.isArray(entry.records)) {
+        entry.records = [{ weight: entry.weight || "", reps: entry.reps || "", sets: entry.sets || "" }];
+      } else {
+        entry.records = entry.records.map(r => ({
+          weight: r.weight || "",
+          reps: r.reps || "",
+          sets: r.sets || ""
+        }));
+      }
+      if (entry.records.length === 0) entry.records = [{ weight: "", reps: "", sets: "" }];
+      entry.type = "strength";
+      return entry;
+    }
+
+    function getDayParts(db, dateStr) {
+      const manual = Array.isArray(db.calendarParts?.[dateStr]) ? db.calendarParts[dateStr] : [];
+      const set = new Set(manual);
+      const day = db.days[dateStr];
+      if (day && day.workouts) {
+        Object.entries(day.workouts).forEach(([key, raw]) => {
+          if (!raw || !raw.checked) return;
+          const catTitle = key.split(":")[0] || "";
+          if (catTitle.includes("하체")) set.add("하체");
+          else if (catTitle.includes("가슴")) set.add("가슴");
+          else if (catTitle.includes("등")) set.add("등");
+          else if (catTitle.includes("어깨")) set.add("어깨");
+          else if (catTitle.includes("팔")) { set.add("팔"); set.add("복근"); }
+          else if (catTitle.includes("유산소")) set.add("유산소");
+        });
+      }
+      return CALENDAR_PARTS.filter(p => set.has(p));
+    }
+
+    function renderProteinCalculator() {
+      const weightInput = document.getElementById("calcWeightInput");
+      const goalSelect = document.getElementById("calcGoalSelect");
+      const mealTextEl = document.getElementById("calcMealText");
+      if (!weightInput || !goalSelect || !mealTextEl) return;
+
+      const weight = Math.max(0, Number(weightInput.value) || 0);
+      const factor = Number(goalSelect.value) || 1.8;
+      const target = Math.round(weight * factor * 10) / 10;
+
+      const rawMeal = mealTextEl.value.trim();
+      const parsed = rawMeal ? parseMealText(rawMeal) : { totalProtein: 0, totalKcal: 0, breakdown: [] };
+      const intake = parsed.totalProtein;
+      const diff = Math.round((target - intake) * 10) / 10;
+      const pct = target > 0 ? Math.min(999, Math.round((intake / target) * 100)) : 0;
+
+      document.getElementById("proteinFactorBadge").textContent = `${factor}g/kg`;
+      document.getElementById("calcTargetProtein").textContent = target;
+      document.getElementById("calcIntakeProtein").textContent = intake;
+
+      const deficitBox = document.getElementById("calcDeficitBox");
+      const deficitLabel = document.getElementById("calcDeficitLabel");
+      const deficitVal = document.getElementById("calcDeficitProtein");
+      const bar = document.getElementById("calcProteinBar");
+      const statusText = document.getElementById("calcProteinStatusText");
+
+      if (diff > 0) {
+        deficitBox.classList.add("warn");
+        deficitLabel.textContent = "부족한 양";
+        deficitVal.textContent = diff;
+        bar.classList.remove("over");
+        bar.style.width = `${Math.min(100, pct)}%`;
+        statusText.textContent = `목표 대비 ${pct}% 달성 · ${diff}g 더 섭취 필요 (약 ${Math.ceil(diff / 20)}인분 기준)`;
+      } else {
+        const surplus = Math.abs(diff);
+        deficitBox.classList.remove("warn");
+        deficitLabel.textContent = "초과 섭취";
+        deficitVal.textContent = `+${surplus}`;
+        bar.classList.add("over");
+        bar.style.width = "100%";
+        statusText.textContent = `목표 달성! (${pct}% · ${surplus}g 초과)`;
+      }
+
+      const breakdownEl = document.getElementById("calcMealBreakdown");
+      if (!rawMeal) {
+        breakdownEl.textContent = "식단을 입력하면 항목별 단백질 계산이 표시됩니다.";
+      } else {
+        breakdownEl.textContent =
+          `예상 합계: 단백질 ${intake}g · ${parsed.totalKcal}kcal\n` +
+          `항목별: ${parsed.breakdown.join(" + ")}`;
+      }
+    }
+
+    function loadTodayMealsIntoCalculator() {
+      const db = loadDB();
+      const day = getDayData(db, selectedDate);
+      const allNames = [];
+      MEAL_SLOTS.forEach(slot => {
+        (day.meals[slot] || []).forEach(m => {
+          if (m?.name) allNames.push(m.name);
+        });
+      });
+      const el = document.getElementById("calcMealText");
+      if (!allNames.length) {
+        showToast(`${selectedDate}에 저장된 식단이 없습니다.`);
+        return;
+      }
+      el.value = allNames.join(" ");
+      renderProteinCalculator();
+      showToast(`${selectedDate} 식단을 불러왔습니다.`);
+    }
+
+    function clearCalculatorMeal() {
+      const el = document.getElementById("calcMealText");
+      if (el) el.value = "";
+      renderProteinCalculator();
+    }
+
+    function toggleCalendarPart(part) {
+      const db = loadDB();
+      if (!db.calendarParts) db.calendarParts = {};
+      const current = new Set(getDayParts(db, selectedDate));
+      if (current.has(part)) current.delete(part);
+      else current.add(part);
+      db.calendarParts[selectedDate] = CALENDAR_PARTS.filter(p => current.has(p));
+      saveDB(db);
+      render();
+    }
+
+    function clearCalendarParts(dateStr) {
+      const db = loadDB();
+      if (!db.calendarParts) db.calendarParts = {};
+      db.calendarParts[dateStr] = [];
+      saveDB(db);
+      render();
+      showToast(`${dateStr} 부위 체크 비움`);
+    }
+
+    function shiftDay(delta) {
+      const d = parseDateStr(selectedDate);
+      d.setDate(d.getDate() + delta);
+      selectedDate = toDateStr(d);
+      weekStartDate = getMonday(d);
+      calYear = d.getFullYear();
+      calMonth = d.getMonth();
+      render();
+    }
+
+    function goToday() {
+      const today = new Date();
+      selectedDate = toDateStr(today);
+      weekStartDate = getMonday(today);
+      calYear = today.getFullYear();
+      calMonth = today.getMonth();
+      render();
+    }
+
+    function selectDay(dateStr) {
+      selectedDate = dateStr;
+      const d = parseDateStr(dateStr);
+      weekStartDate = getMonday(d);
+      calYear = d.getFullYear();
+      calMonth = d.getMonth();
+      render();
+    }
+
+    function shiftCalendarMonth(delta) {
+      const d = new Date(calYear, calMonth + delta, 1);
+      calYear = d.getFullYear();
+      calMonth = d.getMonth();
+      renderCalendar(loadDB());
+    }
+
+    function goCalendarToday() {
+      const today = new Date();
+      calYear = today.getFullYear();
+      calMonth = today.getMonth();
+      renderCalendar(loadDB());
+    }
+
+    function selectSlot(slot) {
+      selectedSlot = slot;
+      document.querySelectorAll(".slot-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.slot === slot);
+      });
+    }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      const targetBtn = btn || document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+      if (targetBtn) targetBtn.classList.add("active");
+      updateYearBanners();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function addMeal() {
+      const rawText = document.getElementById("mealTextInput").value.trim();
+      if (!rawText) return showToast("먹은 메뉴와 양을 입력해주세요.");
+      const parsed = parseMealText(rawText);
+      const proOverride = document.getElementById("mealProteinOverride").value;
+      const kcalOverride = document.getElementById("mealCaloriesOverride").value;
+      const protein = proOverride !== "" ? (Number(proOverride) || 0) : parsed.totalProtein;
+      const calories = kcalOverride !== "" ? (Number(kcalOverride) || 0) : parsed.totalKcal;
+
+      const db = loadDB();
+      const day = getDayData(db, selectedDate);
+      day.meals[selectedSlot].push({
+        id: Date.now(),
+        name: rawText,
+        protein,
+        calories,
+        breakdown: parsed.breakdown
+      });
+      saveDB(db);
+      document.getElementById("mealTextInput").value = "";
+      document.getElementById("mealProteinOverride").value = "";
+      document.getElementById("mealCaloriesOverride").value = "";
+      render();
+      showToast(`${selectedSlot} 저장됨 (${protein}g · ${calories}kcal)`);
+    }
+
+    function deleteMeal(slot, id) {
+      const db = loadDB();
+      const day = getDayData(db, selectedDate);
+      day.meals[slot] = day.meals[slot].filter(m => m.id !== id);
+      saveDB(db);
+      render();
+    }
+
+    function toggleWorkoutCheck(key, type) {
+      const db = loadDB();
+      const day = getDayData(db, selectedDate);
+      if (type === "strength") {
+        const cur = normalizeStrengthEntry(day.workouts[key]);
+        cur.checked = !cur.checked;
+        day.workouts[key] = cur;
+      } else {
+        const cur = day.workouts[key] || { checked: false, km: "", kcal: "" };
+        cur.checked = !cur.checked;
+        cur.type = type;
+        day.workouts[key] = cur;
+      }
+      saveDB(db);
+      render();
+    }
+
+    function syncWorkoutCardUI(db, key) {
+      const day = getDayData(db, selectedDate);
+      const entry = day.workouts[key];
+      const card = document.querySelector(`.exercise-card[data-key="${CSS.escape(key)}"]`);
+      if (card) {
+        const isChecked = Boolean(entry && entry.checked);
+        card.classList.toggle("checked", isChecked);
+        const cb = card.querySelector('.exercise-head input[type="checkbox"]');
+        if (cb) cb.checked = isChecked;
+      }
+      const s = computeDaySummary(db, selectedDate);
+      const badge = document.getElementById("workoutTotalBadge");
+      if (badge) badge.textContent = `${s.workoutCnt}개 완료`;
+      renderWeekStrip(db);
+      renderSummaryOnly(db);
+      renderCalendar(db);
+      renderCompare(db);
+    }
+
+    function updateCardioField(key, field, value) {
+      const db = loadDB();
+      const day = getDayData(db, selectedDate);
+      const cur = day.workouts[key] || { checked: true, km: "", kcal: "", type: "cardio" };
+      cur[field] = value;
+      cur.type = "cardio";
+      if (value !== "") cur.checked = true;
+      day.workouts[key] = cur;
+      saveDB(db);
+      syncWorkoutCardUI(db, key);
+    }
+
+    function updateStrengthField(key, idx, field, value) {
+      const db = loadDB();
+      const day = getDayData(db, selectedDate);
+      const cur = normalizeStrengthEntry(day.workouts[key]);
+      if (!cur.records[idx]) cur.records[idx] = { weight: "", reps: "", sets: "" };
+      cur.records[idx][field] = value;
+      if (value !== "") cur.checked = true;
+      day.workouts[key] = cur;
+      saveDB(db);
+      syncWorkoutCardUI(db, key);
+    }
+
+    function addStrengthRow(key) {
+      const db = loadDB();
+      const day = getDayData(db, selectedDate);
+      const cur = normalizeStrengthEntry(day.workouts[key]);
+      cur.checked = true;
+      cur.records.push({ weight: "", reps: "", sets: "" });
+      day.workouts[key] = cur;
+      saveDB(db);
+      render();
+    }
+
+    function removeStrengthRow(key, idx) {
+      const db = loadDB();
+      const day = getDayData(db, selectedDate);
+      const cur = normalizeStrengthEntry(day.workouts[key]);
+      if (cur.records.length > 1) cur.records.splice(idx, 1);
+      else cur.records[0] = { weight: "", reps: "", sets: "" };
+      day.workouts[key] = cur;
+      saveDB(db);
+      render();
+    }
+
+    function completeWorkout() {
+      const db = loadDB();
+      const s = computeDaySummary(db, selectedDate);
+      saveDB(db);
+      render();
+      if (s.workoutCnt === 0) {
+        showToast("아직 체크하거나 입력한 운동이 없습니다.");
+        return;
+      }
+      showToast(`오늘 운동(${s.workoutCnt}개) 저장 완료`);
+      switchTab("summary");
+    }
+
+    function addCustomGuideExercise() {
+      const cat = document.getElementById("guideCategorySelect").value;
+      const name = document.getElementById("guideExerciseName").value.trim();
+      const how = document.getElementById("guideExerciseHow").value.trim();
+      if (!name) return showToast("운동 이름을 입력해주세요.");
+      const db = loadDB();
+      if (!db.customGuides) db.customGuides = {};
+      if (!db.customGuides[cat]) db.customGuides[cat] = [];
+      const itemObj = {
+        name,
+        target: cat.replace(" 운동", "") + " 중심 자극",
+        how: how || "자극 부위에 집중하며 반동을 줄이고 천천히 수행합니다."
+      };
+      const existingIdx = db.customGuides[cat].findIndex(g => g.name === name);
+      if (existingIdx >= 0) db.customGuides[cat][existingIdx] = itemObj;
+      else db.customGuides[cat].push(itemObj);
+      saveDB(db);
+      document.getElementById("guideExerciseName").value = "";
+      document.getElementById("guideExerciseHow").value = "";
+      render();
+      showToast("가이드 목록에 저장됨");
+    }
+
+    function deleteCustomGuideExercise(cat, name) {
+      const db = loadDB();
+      if (!db.customGuides?.[cat]) return;
+      db.customGuides[cat] = db.customGuides[cat].filter(g => g.name !== name);
+      saveDB(db);
+      render();
+      showToast("커스텀 운동 삭제됨");
+    }
+
+    const EXERCISE_POSES = {
+      // 하체
+      "스쿼트": "pose_squat.png",
+      "레그 프레스": "pose_leg_press.png",
+      "레그 익스텐션": "pose_leg_extension.png",
+      "레그 컬": "pose_leg_curl.png",
+      "런지": "pose_lunge.png",
+      "카프 레이즈": "pose_calf_raise.png",
+      // 가슴
+      "벤치 프레스": "pose_bench_press.png",
+      "인클라인 벤치": "pose_incline_bench.png",
+      "덤벨 프레스": "pose_dumbbell_press.png",
+      "체스트 프레스": "pose_chest_press.png",
+      "펙덱 플라이": "pose_pec_deck.png",
+      "푸쉬업": "pose_pushup.png",
+      // 등
+      "렛풀다운": "pose_lat_pulldown.png",
+      "시티드 로우": "pose_seated_row.png",
+      "바벨 로우": "pose_barbell_row.png",
+      "원암 덤벨 로우": "pose_one_arm_row.png",
+      "풀업(턱걸이)": "pose_pullup.png",
+      "데드리프트": "pose_deadlift.png",
+      // 어깨
+      "밀리터리 프레스": "pose_military_press.png",
+      "덤벨 숄더프레스": "pose_db_shoulder_press.png",
+      "사이드 레터럴 레이즈": "pose_lateral_raise.png",
+      "페이스 풀": "pose_face_pull.png",
+      "리어 델트 플라이": "pose_rear_delt_fly.png",
+      // 팔 · 복근
+      "바벨/덤벨 컬": "pose_bicep_curl.png",
+      "해머 컬": "pose_hammer_curl.png",
+      "트라이셉스 푸쉬다운": "pose_tricep_pushdown.png",
+      "딥스": "pose_dips.png",
+      "크런치": "pose_crunch.png",
+      "플랭크": "pose_plank.png",
+      // 유산소
+      "트레드밀(러닝/걷기)": "pose_treadmill.png",
+      "인클라인 걷기": "pose_incline_walk.png",
+      "사이클": "pose_cycle.png",
+      "천국의 계단": "pose_stairmaster.png"
+    };
+
+    function buildAnatomyView(catTitle, name) {
+      const item = EXERCISE_ANATOMY[name] || ANATOMY_IMAGES[catTitle] || ANATOMY_IMAGES["하체 운동"];
+      const poseSrc = EXERCISE_POSES[name];
+      if (poseSrc) {
+        return `
+          <div class="guide-visual-grid">
+            <div class="guide-visual-card">
+              <img src="${escapeHtml(item.src)}" alt="${escapeHtml(name || catTitle)} 자극 부위 해부도" />
+              <div class="guide-visual-caption">자극 근육</div>
+            </div>
+            <div class="guide-visual-card">
+              <img src="${escapeHtml(poseSrc)}" alt="${escapeHtml(name)} 운동 자세" />
+              <div class="guide-visual-caption">운동 자세</div>
+            </div>
+          </div>
+          <div style="margin-top:8px;font-size:13px;font-weight:800;color:#059669;">
+            자극 부위: ${escapeHtml(item.label)}
+          </div>
+        `;
+      }
+      return `
+        <img src="${escapeHtml(item.src)}" alt="${escapeHtml(name || catTitle)} 자극 부위 해부도"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <div style="display:none;font-size:12px;color:#6b7280;padding:12px;">
+          이미지(${escapeHtml(item.src)})를 HTML과 같은 폴더에 저장하면 표시됩니다.
+        </div>
+        <div style="margin-top:8px;font-size:13px;font-weight:800;color:#059669;">
+          자극 부위: ${escapeHtml(item.label)}
+        </div>
+      `;
+    }
+
+    function openGuideModal(catTitle, name) {
+      const db = loadDB();
+      const customList = db.customGuides?.[catTitle] || [];
+      const customItem = customList.find(g => g.name === name);
+      const baseItem = GUIDE_DEFAULTS[name];
+
+      const target = customItem?.target || baseItem?.target || EXERCISE_ANATOMY[name]?.label || `${catTitle.replace(" 운동", "")} 중심`;
+      const how = customItem?.how || baseItem?.how ||
+        "1. 시작 자세에서 코어에 힘을 주고 균형을 잡습니다.\n2. 목표 부위의 긴장을 유지하며 천천히 내리고 밀어 올립니다.\n3. 호흡을 멈추지 않고 정해진 횟수를 반복합니다.";
+
+      document.getElementById("modalTitle").textContent = `${name} (${catTitle})`;
+      document.getElementById("modalAnatomyBox").innerHTML = buildAnatomyView(catTitle, name);
+      document.getElementById("modalGuideText").textContent = `[주요 자극 부위]\n${target}\n\n[하는 방법]\n${how}`;
+      document.getElementById("guideModal").classList.add("open");
+    }
+
+    function closeGuideModal(ev) {
+      if (ev && ev.target !== ev.currentTarget) return;
+      document.getElementById("guideModal").classList.remove("open");
+    }
+
+    function exportBackup() {
+      const data = localStorage.getItem(STORAGE_KEY) || '{"days":{},"customGuides":{},"calendarParts":{}}';
+      const blob = new Blob([data], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `운동식단기록_${toDateStr(new Date())}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("백업 JSON 다운로드 완료");
+    }
+
+    function importBackup(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || typeof parsed !== "object" || !parsed.days || typeof parsed.days !== "object" || Array.isArray(parsed.days)) {
+            throw new Error("형식 오류");
+          }
+          const sanitized = {
+            days: parsed.days,
+            customGuides: parsed.customGuides && typeof parsed.customGuides === "object" && !Array.isArray(parsed.customGuides)
+              ? parsed.customGuides : {},
+            calendarParts: parsed.calendarParts && typeof parsed.calendarParts === "object" && !Array.isArray(parsed.calendarParts)
+              ? parsed.calendarParts : {}
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitized));
+          render();
+          showToast("기록을 불러왔습니다.");
+        } catch {
+          showToast("올바른 백업 JSON 파일이 아닙니다.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function computeDaySummary(db, dateStr) {
+      const categories = getCategories(db);
+      const day = getDayData(db, dateStr);
+      let mealKcal = 0, mealPro = 0;
+      MEAL_SLOTS.forEach(slot => {
+        (day.meals[slot] || []).forEach(m => {
+          mealKcal += Number(m.calories) || 0;
+          mealPro += Number(m.protein) || 0;
+        });
+      });
+
+      const strengthByGroup = {};
+      const cardioList = [];
+      let cardioKcal = 0, strengthVolume = 0, workoutCnt = 0;
+
+      categories.forEach(cat => {
+        cat.items.forEach(item => {
+          const key = `${cat.title}:${item}`;
+          const raw = day.workouts[key];
+          if (!raw || !raw.checked) return;
+          workoutCnt += 1;
+          if (cat.type === "cardio") {
+            const km = raw.km ? `${raw.km}km` : "";
+            const kcal = Number(raw.kcal) || 0;
+            cardioKcal += kcal;
+            const detail = [km, kcal ? `${kcal}kcal` : ""].filter(Boolean).join(", ");
+            cardioList.push(detail ? `${item}(${detail})` : item);
+          } else {
+            const w = normalizeStrengthEntry(raw);
+            const parts = w.records
+              .map(r => {
+                const kg = Number(r.weight) || 0;
+                const reps = Number(r.reps) || 0;
+                const sets = Number(r.sets) || 0;
+                strengthVolume += kg * reps * sets;
+                return [r.weight ? `${r.weight}kg` : "", r.reps ? `${r.reps}회` : "", r.sets ? `${r.sets}세트` : ""].filter(Boolean).join("·");
+              })
+              .filter(Boolean);
+            if (!strengthByGroup[cat.title]) strengthByGroup[cat.title] = [];
+            strengthByGroup[cat.title].push(parts.length ? `${item} [${parts.join(", ")}]` : item);
+          }
+        });
+      });
+
+      return { mealKcal, mealPro, cardioKcal, strengthVolume: Math.round(strengthVolume), workoutCnt, strengthByGroup, cardioList };
+    }
+
+    function getStrengthSessions(db, key) {
+      const dates = Object.keys(db.days || {}).sort();
+      const sessions = [];
+      dates.forEach(ds => {
+        const raw = db.days[ds]?.workouts?.[key];
+        if (!raw || !raw.checked) return;
+        const w = normalizeStrengthEntry(raw);
+        const rows = w.records
+          .map(r => ({
+            weight: Number(r.weight) || 0,
+            reps: Number(r.reps) || 0,
+            sets: Number(r.sets) || 0
+          }))
+          .filter(r => r.weight > 0 || r.reps > 0 || r.sets > 0);
+        if (rows.length === 0) return;
+        const vol = rows.reduce((acc, r) => acc + r.weight * r.reps * (r.sets || 1), 0);
+        sessions.push({ date: ds, rows, vol: Math.round(vol) });
+      });
+      return sessions;
+    }
+
+    function formatRowsText(rows) {
+      return rows.map(r => `${r.weight}kg ${r.reps}회${r.sets > 1 ? ` ${r.sets}세트` : ""}`).join(" / ");
+    }
+
+    function compareRowSets(prevRows, curRows) {
+      const maxLen = Math.max(prevRows.length, curRows.length);
+      const msgs = [];
+      for (let i = 0; i < maxLen; i++) {
+        const p = prevRows[i];
+        const c = curRows[i];
+        if (p && c) {
+          const wDiff = c.weight - p.weight;
+          const rDiff = c.reps - p.reps;
+          if (wDiff === 0 && rDiff === 0) {
+            msgs.push(`${c.weight}kg ${c.reps}회 (동일)`);
+          } else {
+            const parts = [];
+            if (wDiff !== 0) parts.push(`중량 ${wDiff > 0 ? "+" : ""}${wDiff}kg`);
+            if (rDiff !== 0) parts.push(`횟수 ${rDiff > 0 ? "+" : ""}${rDiff}회`);
+            msgs.push(`${p.weight}kg ${p.reps}회 → ${c.weight}kg ${c.reps}회 (${parts.join(", ")})`);
+          }
+        } else if (c && !p) {
+          msgs.push(`추가: ${c.weight}kg ${c.reps}회`);
+        } else if (p && !c) {
+          msgs.push(`감소: ${p.weight}kg ${p.reps}회 삭제`);
+        }
+      }
+      return msgs.join(" · ");
+    }
+
+    function renderCompare(db) {
+      const categories = getCategories(db).filter(c => c.type === "strength");
+      const catSelect = document.getElementById("compareCategorySelect");
+      const exSelect = document.getElementById("compareExerciseSelect");
+      const selectedCat = catSelect ? catSelect.value : "ALL";
+      const prevEx = exSelect ? exSelect.value : "ALL";
+
+      const candidateItems = [];
+      categories.forEach(cat => {
+        if (selectedCat !== "ALL" && cat.title !== selectedCat) return;
+        cat.items.forEach(name => candidateItems.push({ cat: cat.title, name, key: `${cat.title}:${name}` }));
+      });
+
+      if (exSelect) {
+        exSelect.innerHTML = `<option value="ALL">전체 종목</option>` +
+          candidateItems.map(x => `<option value="${escapeHtml(x.key)}">${escapeHtml(x.name)}</option>`).join("");
+        exSelect.value = candidateItems.some(x => x.key === prevEx) ? prevEx : "ALL";
+      }
+      const selectedEx = exSelect ? exSelect.value : "ALL";
+
+      const filtered = candidateItems.filter(x => selectedEx === "ALL" || x.key === selectedEx);
+      const cards = [];
+      const historyRows = [];
+
+      filtered.forEach(item => {
+        const sessions = getStrengthSessions(db, item.key);
+        if (sessions.length === 0) return;
+
+        const upToSelected = sessions.filter(s => s.date <= selectedDate);
+        const curSession = upToSelected.length ? upToSelected[upToSelected.length - 1] : sessions[sessions.length - 1];
+        const curIdx = sessions.findIndex(s => s.date === curSession.date);
+        const prevSession = curIdx > 0 ? sessions[curIdx - 1] : null;
+
+        let badgeHtml = `<span class="badge">첫 기록</span>`;
+        let diffLine = `<div class="compare-line">기록: ${escapeHtml(formatRowsText(curSession.rows))} (볼륨 ${curSession.vol.toLocaleString()}kg)</div>`;
+
+        if (prevSession) {
+          const volDiff = curSession.vol - prevSession.vol;
+          const badgeClass = volDiff > 0 ? "up" : volDiff < 0 ? "down" : "";
+          const badgeText = volDiff > 0 ? `볼륨 +${volDiff.toLocaleString()}kg` : volDiff < 0 ? `볼륨 ${volDiff.toLocaleString()}kg` : "볼륨 동일";
+          badgeHtml = `<span class="badge ${badgeClass}">${badgeText}</span>`;
+          diffLine =
+            `<div class="compare-line">이전(${prevSession.date}): ${escapeHtml(formatRowsText(prevSession.rows))}</div>` +
+            `<div class="compare-line">최근(${curSession.date}): ${escapeHtml(formatRowsText(curSession.rows))}</div>` +
+            `<div class="compare-line"><span class="${volDiff > 0 ? "delta-up" : volDiff < 0 ? "delta-down" : "delta-same"}">변화: ${escapeHtml(compareRowSets(prevSession.rows, curSession.rows))}</span></div>`;
+        }
+
+        cards.push(`
+          <div class="compare-card">
+            <div class="compare-card-head">
+              <span class="compare-ex-name">${escapeHtml(item.name)} <span style="font-size:12px;color:var(--muted);">(${escapeHtml(item.cat.replace(" 운동", ""))})</span></span>
+              ${badgeHtml}
+            </div>
+            <div class="compare-dates">기준일: ${curSession.date}${prevSession ? ` vs 직전: ${prevSession.date}` : ""}</div>
+            ${diffLine}
+          </div>
+        `);
+
+        for (let i = sessions.length - 1; i >= 0; i--) {
+          const s = sessions[i];
+          const p = i > 0 ? sessions[i - 1] : null;
+          const deltaTxt = p ? compareRowSets(p.rows, s.rows) : "최초 기록";
+          historyRows.push({
+            date: s.date,
+            name: item.name,
+            cat: item.cat.replace(" 운동", ""),
+            summary: formatRowsText(s.rows),
+            deltaTxt
+          });
+        }
+      });
+
+      document.getElementById("compareBasisDate").textContent = `기준 ${selectedDate}`;
+      document.getElementById("compareCardsContainer").innerHTML = cards.length
+        ? cards.join("")
+        : `<div class="empty">비교할 근력 운동 기록이 아직 없습니다. 운동 탭에서 중량·개수·세트를 입력해보세요.</div>`;
+
+      historyRows.sort((a, b) => b.date.localeCompare(a.date));
+      document.getElementById("compareHistoryContainer").innerHTML = historyRows.length
+        ? historyRows.slice(0, 20).map(h => `
+            <div class="history-item">
+              <div style="display:flex;justify-content:space-between;font-weight:800;">
+                <span>${escapeHtml(h.date)} · ${escapeHtml(h.name)}</span>
+                <span style="color:var(--muted);font-size:12px;">${escapeHtml(h.cat)}</span>
+              </div>
+              <div style="color:var(--muted);">${escapeHtml(h.summary)}</div>
+              <div style="font-size:12px;color:var(--primary-dark);font-weight:700;">${escapeHtml(h.deltaTxt)}</div>
+            </div>
+          `).join("")
+        : `<div class="empty">히스토리가 없습니다.</div>`;
+    }
+
+    function renderWeekStrip(db) {
+      const strip = document.getElementById("weekStrip");
+      let html = "";
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(weekStartDate);
+        d.setDate(weekStartDate.getDate() + i);
+        const ds = toDateStr(d);
+        const s = computeDaySummary(db, ds);
+        const hasData = s.mealKcal > 0 || s.workoutCnt > 0 || getDayParts(db, ds).length > 0;
+        const isActive = ds === selectedDate;
+        html += `
+          <button type="button" class="day-pill ${isActive ? "active" : ""} ${hasData ? "has-data" : ""}" onclick="selectDay('${ds}')">
+            <span class="dow">${DOW_LABELS[d.getDay()]}</span>
+            <span class="num">${d.getDate()}</span>
+            <span class="dot"></span>
+          </button>
+        `;
+      }
+      strip.innerHTML = html;
+      const selDate = parseDateStr(selectedDate);
+      document.getElementById("headerDateLabel").textContent =
+        `${selDate.getFullYear()}년 ${selDate.getMonth() + 1}월 ${selDate.getDate()}일 (${DOW_LABELS[selDate.getDay()]})`;
+    }
+
+    function renderSummaryOnly(db) {
+      const selDate = parseDateStr(selectedDate);
+      const dowName = `${DOW_LABELS[selDate.getDay()]}요일`;
+      const s = computeDaySummary(db, selectedDate);
+
+      document.getElementById("sumMealKcal").textContent = Math.round(s.mealKcal);
+      document.getElementById("sumMealPro").textContent = Math.round(s.mealPro * 10) / 10;
+      document.getElementById("sumCardioKcal").textContent = Math.round(s.cardioKcal);
+      document.getElementById("sumStrengthVol").textContent = s.strengthVolume.toLocaleString();
+
+      const groupParts = Object.entries(s.strengthByGroup).map(
+        ([g, arr]) => `${g.replace(" 운동", "")}(${arr.join(", ")})`
+      );
+      const workoutLine = groupParts.length ? `근력: ${groupParts.join(" / ")}` : "근력 기록 없음";
+      const cardioLine = s.cardioList.length ? `유산소: ${s.cardioList.join(", ")}` : "유산소 기록 없음";
+
+      let weekKcalSum = 0, weekProSum = 0, activeDays = 0;
+      let weeklyHtml = "";
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(weekStartDate);
+        d.setDate(weekStartDate.getDate() + i);
+        const ds = toDateStr(d);
+        const ws = computeDaySummary(db, ds);
+        if (ws.mealKcal > 0 || ws.workoutCnt > 0) activeDays += 1;
+        weekKcalSum += ws.mealKcal;
+        weekProSum += ws.mealPro;
+
+        const wGroups = Object.entries(ws.strengthByGroup).map(
+          ([g, arr]) => `${g.replace(" 운동", "")} ${arr.length}종목`
+        );
+        const wText = [
+          wGroups.length ? wGroups.join(", ") : "",
+          ws.strengthVolume > 0 ? `볼륨 ${ws.strengthVolume.toLocaleString()}kg` : "",
+          ws.cardioList.length ? `유산소 ${ws.cardioKcal}kcal` : ""
+        ].filter(Boolean).join(" · ") || "기록 없음";
+
+        weeklyHtml += `
+          <div class="week-summary-item" onclick="selectDay('${ds}')">
+            <div class="week-summary-head">
+              <span>${DOW_LABELS[d.getDay()]}요일 (${d.getMonth() + 1}/${d.getDate()})</span>
+              <span>${Math.round(ws.mealKcal)}kcal · 단백질 ${Math.round(ws.mealPro * 10) / 10}g</span>
+            </div>
+            <div style="color:var(--muted);">${escapeHtml(wText)}</div>
+          </div>
+        `;
+      }
+
+      const avgKcal = activeDays ? Math.round(weekKcalSum / activeDays) : 0;
+      const avgPro = activeDays ? Math.round((weekProSum / activeDays) * 10) / 10 : 0;
+
+      document.getElementById("dailyReportBox").textContent =
+        `${selDate.getFullYear()}년 ${dowName} (${selectedDate})\n` +
+        `• 식단: 총 ${Math.round(s.mealKcal)}kcal · 단백질 ${Math.round(s.mealPro * 10) / 10}g\n` +
+        `• 운동: ${workoutLine} (총 볼륨 ${s.strengthVolume.toLocaleString()}kg)\n` +
+        `• ${cardioLine}\n` +
+        `• 주간 기록일(${activeDays}일) 평균: ${avgKcal}kcal · 단백질 ${avgPro}g`;
+
+      document.getElementById("weeklySummaryList").innerHTML = weeklyHtml;
+    }
+
+    function renderCalendar(db) {
+      document.getElementById("calMonthTitle").textContent = `${calYear}년 ${calMonth + 1}월`;
+      updateYearBanners();
+      const firstDay = new Date(calYear, calMonth, 1);
+      const lastDate = new Date(calYear, calMonth + 1, 0).getDate();
+      const startDow = firstDay.getDay();
+
+      let workedCount = 0;
+      let html = "";
+      for (let i = 0; i < startDow; i++) {
+        html += `<div class="cal-cell empty-cell"></div>`;
+      }
+      for (let dayNum = 1; dayNum <= lastDate; dayNum++) {
+        const ds = toDateStr(new Date(calYear, calMonth, dayNum));
+        const parts = getDayParts(db, ds);
+        const worked = parts.length > 0;
+        if (worked) workedCount += 1;
+        const isSelected = ds === selectedDate;
+        const tagsHtml = parts.slice(0, 3).map(p => `<span class="cal-tag">${escapeHtml(p)}</span>`).join("")
+          + (parts.length > 3 ? `<span class="cal-tag">+${parts.length - 3}</span>` : "");
+        html += `
+          <button type="button" class="cal-cell ${worked ? "worked" : ""} ${isSelected ? "selected" : ""}" onclick="selectDay('${ds}')">
+            <span class="cal-day-num">${dayNum}</span>
+            <div class="cal-tags">${tagsHtml}</div>
+          </button>
+        `;
+      }
+      document.getElementById("calendarGrid").innerHTML = html;
+      document.getElementById("calMonthWorkedDays").textContent = workedCount;
+
+      const selectedParts = getDayParts(db, selectedDate);
+      document.getElementById("calSelectedParts").textContent = selectedParts.length ? selectedParts.join(" · ") : "없음";
+      document.getElementById("calPickerTitle").textContent = `${selectedDate} 부위 체크`;
+
+      document.getElementById("calPartPicker").innerHTML = CALENDAR_PARTS.map(part => {
+        const active = selectedParts.includes(part);
+        return `
+          <button type="button" class="cal-part-btn ${active ? "active" : ""}" onclick="toggleCalendarPart('${part}')">
+            ${active ? "✓ " : ""}${part}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function bindGuideEvents() {
+      const container = document.getElementById("guideContainer");
+      if (!container || container.dataset.bound) return;
+      container.dataset.bound = "1";
+      container.addEventListener("click", (e) => {
+        const xBtn = e.target.closest(".x-btn");
+        if (xBtn) {
+          e.stopPropagation();
+          const chip = xBtn.closest(".guide-chip");
+          if (chip) deleteCustomGuideExercise(chip.dataset.cat, chip.dataset.name);
+          return;
+        }
+        const chip = e.target.closest(".guide-chip");
+        if (chip) openGuideModal(chip.dataset.cat, chip.dataset.name);
+      });
+    }
+
+    function render() {
+      const db = loadDB();
+      const categories = getCategories(db);
+      renderWeekStrip(db);
+      updateYearBanners();
+      const day = getDayData(db, selectedDate);
+
+      let sumP = 0, sumC = 0;
+      const icons = { 아침: "🌅", 점심: "☀️", 저녁: "🌙" };
+      document.getElementById("mealSections").innerHTML = MEAL_SLOTS.map(slot => {
+        const list = day.meals[slot] || [];
+        const slotP = list.reduce((acc, m) => acc + (Number(m.protein) || 0), 0);
+        const slotC = list.reduce((acc, m) => acc + (Number(m.calories) || 0), 0);
+        sumP += slotP;
+        sumC += slotC;
+        const itemsHtml = list.length === 0
+          ? `<div class="empty">기록된 ${slot} 식단이 없습니다.</div>`
+          : list.map(m => {
+              const detailLine = Array.isArray(m.breakdown) && m.breakdown.length
+                ? `<div class="meal-meta">${escapeHtml(m.breakdown.join(" + "))}</div>`
+                : "";
+              return `
+                <div class="meal-item">
+                  <div>
+                    <div class="meal-name">${escapeHtml(m.name)}</div>
+                    <div class="meal-meta">합계: 단백질 ${Number(m.protein) || 0}g · ${Number(m.calories) || 0}kcal</div>
+                    ${detailLine}
+                  </div>
+                  <button type="button" class="del-btn" onclick="deleteMeal('${slot}', ${Number(m.id)})">삭제</button>
+                </div>
+              `;
+            }).join("");
+        return `
+          <div class="meal-section">
+            <div class="meal-section-head">
+              <span>${icons[slot]} ${slot}</span>
+              <span class="meal-section-sub">${Math.round(slotP * 10) / 10}g · ${Math.round(slotC)}kcal</span>
+            </div>
+            ${itemsHtml}
+          </div>
+        `;
+      }).join("");
+      document.getElementById("totalProtein").textContent = Math.round(sumP * 10) / 10;
+      document.getElementById("totalCalories").textContent = Math.round(sumC);
+
+      const s = computeDaySummary(db, selectedDate);
+      document.getElementById("workoutTotalBadge").textContent = `${s.workoutCnt}개 완료`;
+      document.getElementById("workoutContainer").innerHTML = categories.map(cat => {
+        const doneCount = cat.items.filter(item => day.workouts[`${cat.title}:${item}`]?.checked).length;
+        return `
+          <div class="workout-group">
+            <div class="workout-group-title">
+              <span>${escapeHtml(cat.title)}</span>
+              <span class="badge ${doneCount > 0 ? "done" : ""}">${doneCount}/${cat.items.length}</span>
+            </div>
+            ${cat.items.map(item => {
+              const key = `${cat.title}:${item}`;
+              const safeKey = escapeHtml(key);
+              if (cat.type === "cardio") {
+                const w = day.workouts[key] || { checked: false, km: "", kcal: "" };
+                return `
+                  <div class="exercise-card ${w.checked ? "checked" : ""}" data-key="${safeKey}">
+                    <label class="exercise-head">
+                      <input type="checkbox" ${w.checked ? "checked" : ""} onchange="toggleWorkoutCheck('${safeKey}', 'cardio')" />
+                      <span>${escapeHtml(item)}</span>
+                    </label>
+                    <div class="exercise-inputs">
+                      <div class="input-wrap">
+                        <label>거리 (km)</label>
+                        <input type="number" step="0.1" inputmode="decimal" value="${escapeHtml(w.km || "")}" placeholder="예: 3.5"
+                          oninput="updateCardioField('${safeKey}', 'km', this.value)" />
+                      </div>
+                      <div class="input-wrap">
+                        <label>소모 칼로리 (kcal)</label>
+                        <input type="number" inputmode="numeric" value="${escapeHtml(w.kcal || "")}" placeholder="예: 220"
+                          oninput="updateCardioField('${safeKey}', 'kcal', this.value)" />
+                      </div>
+                    </div>
+                  </div>
+                `;
+              } else {
+                const w = normalizeStrengthEntry(day.workouts[key]);
+                return `
+                  <div class="exercise-card ${w.checked ? "checked" : ""}" data-key="${safeKey}">
+                    <label class="exercise-head">
+                      <input type="checkbox" ${w.checked ? "checked" : ""} onchange="toggleWorkoutCheck('${safeKey}', 'strength')" />
+                      <span>${escapeHtml(item)}</span>
+                    </label>
+                    <div class="set-rows-wrap">
+                      ${w.records.map((rec, idx) => `
+                        <div class="set-row">
+                          <div class="input-wrap">
+                            <label>${idx + 1}번 중량(kg)</label>
+                            <input type="number" step="0.5" inputmode="decimal" value="${escapeHtml(rec.weight || "")}" placeholder="60"
+                              oninput="updateStrengthField('${safeKey}', ${idx}, 'weight', this.value)" />
+                          </div>
+                          <div class="input-wrap">
+                            <label>개수(회)</label>
+                            <input type="number" inputmode="numeric" value="${escapeHtml(rec.reps || "")}" placeholder="10"
+                              oninput="updateStrengthField('${safeKey}', ${idx}, 'reps', this.value)" />
+                          </div>
+                          <div class="input-wrap">
+                            <label>세트 수</label>
+                            <input type="number" inputmode="numeric" value="${escapeHtml(rec.sets || "")}" placeholder="3"
+                              oninput="updateStrengthField('${safeKey}', ${idx}, 'sets', this.value)" />
+                          </div>
+                          <button type="button" class="row-del-btn" onclick="removeStrengthRow('${safeKey}', ${idx})" title="삭제">삭제</button>
+                        </div>
+                      `).join("")}
+                    </div>
+                    <button type="button" class="add-set-btn" onclick="addStrengthRow('${safeKey}')">+ 중량·개수·세트 추가하기</button>
+                  </div>
+                `;
+              }
+            }).join("")}
+          </div>
+        `;
+      }).join("");
+
+      renderSummaryOnly(db);
+      renderCalendar(db);
+      renderCompare(db);
+
+      const customMap = db.customGuides || {};
+      document.getElementById("guideContainer").innerHTML = categories.map(cat => {
+        const customNames = new Set((customMap[cat.title] || []).map(g => g.name));
+        return `
+          <div class="workout-group">
+            <div class="workout-group-title"><span>${escapeHtml(cat.title)}</span></div>
+            <div class="guide-chip-list">
+              ${cat.items.map(name => {
+                const isCustom = customNames.has(name);
+                return `
+                  <button type="button" class="guide-chip" data-cat="${escapeHtml(cat.title)}" data-name="${escapeHtml(name)}">
+                    <span>${escapeHtml(name)}</span>
+                    ${isCustom ? `<span class="x-btn" title="삭제">×</span>` : ""}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+      bindGuideEvents();
+      renderProteinCalculator();
+    }
+
+    render();
+  </script>
+</body>
+</html>
