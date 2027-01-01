@@ -1118,6 +1118,393 @@
       margin-bottom: 8px;
     }
 </style>
+  <style id="routine-builder-style">
+    /* ===== ⭐ 나만의 루틴 빌더 ===== */
+    .r-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .r-sub-note {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.55;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+    .r-new-btn {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 14px;
+      margin-bottom: 13px;
+    }
+    .cr-empty {
+      text-align: center;
+      padding: 22px 14px;
+      background: linear-gradient(145deg, #f0fdf7 0%, #f8fffb 100%);
+      border: 1.5px dashed rgba(16, 185, 129, 0.38);
+      border-radius: 16px;
+      word-break: keep-all;
+    }
+    .cr-empty-icon { font-size: 28px; margin-bottom: 6px; line-height: 1; }
+    .cr-empty-title { font-weight: 800; font-size: 14px; color: #0f172a; margin-bottom: 4px; }
+    .cr-empty-sub { font-size: 12px; color: #64748b; line-height: 1.6; }
+    .cr-group .acc-header { align-items: center; }
+    .cr-title-text { word-break: keep-all; }
+    .cr-memo-line {
+      font-size: 12.5px;
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 9px;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .cr-ex-list { display: flex; flex-direction: column; gap: 7px; }
+    .cr-ex-item {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 13px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.12s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .cr-ex-item:active {
+      transform: scale(0.985);
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.12);
+    }
+    .cr-ex-top { display: flex; align-items: center; gap: 8px; }
+    .cr-ex-idx {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cr-ex-name { font-size: 13.5px; font-weight: 800; color: #0f172a; flex: 1; min-width: 0; word-break: keep-all; }
+    .cr-ex-go { flex-shrink: 0; font-size: 11px; font-weight: 700; color: #059669; }
+    .cr-ex-meta { font-size: 12px; font-weight: 700; color: #047857; padding-left: 28px; }
+    .cr-ex-meta.muted { color: #94a3b8; font-weight: 600; }
+    .cr-ex-memo { font-size: 11.5px; color: #64748b; padding-left: 28px; line-height: 1.45; word-break: break-word; }
+    .cr-no-ex { font-size: 12.5px; color: #94a3b8; padding: 10px 4px; }
+    .cr-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 11px; }
+    .cr-edit-btn, .cr-del-btn {
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .cr-edit-btn { border: 1.5px solid rgba(16, 185, 129, 0.35); background: #f0fdf7; color: #047857; }
+    .cr-del-btn { border: 1.5px solid rgba(239, 68, 68, 0.28); background: #fff7f7; color: #dc2626; }
+    .cr-edit-btn:active, .cr-del-btn:active { transform: scale(0.97); }
+
+    /* 루틴 빌더 모달 */
+    #routineBuilderModal { z-index: 55; }
+    .rb-modal-card { max-width: 560px; padding: 16px 14px 14px; }
+    .rb-name-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
+    .rb-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .rb-field label { font-size: 11px; font-weight: 700; color: #64748b; }
+    .rb-field input { width: 100%; padding: 9px 11px; font-size: 13px; color: #0f172a; min-width: 0; }
+    .rb-section-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #047857;
+      letter-spacing: -0.01em;
+      margin: 13px 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rb-count-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #047857;
+      background: rgba(16, 185, 129, 0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .rb-count-muted { font-size: 10.5px; font-weight: 700; color: #94a3b8; }
+    .rb-items { display: flex; flex-direction: column; gap: 8px; }
+    .rb-items-empty {
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 13px;
+      padding: 14px 10px;
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+    .rb-item {
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      background: linear-gradient(145deg, #f8fffb 0%, #ffffff 100%);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.06);
+    }
+    .rb-item-top { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .rb-item-idx {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rb-item-name { flex: 1; min-width: 0; font-size: 13px; font-weight: 800; color: #0f172a; word-break: keep-all; }
+    .rb-icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 0;
+    }
+    .rb-icon-btn:active { transform: scale(0.94); }
+    .rb-icon-btn:disabled { opacity: 0.32; }
+    .rb-icon-btn.del { border-color: rgba(239, 68, 68, 0.25); color: #dc2626; background: #fff7f7; }
+    .rb-item-inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .rb-item-inputs .rb-field.memo { grid-column: 1 / -1; }
+    .rb-item-inputs input { padding: 8px 6px; font-size: 12.5px; text-align: center; }
+    .rb-item-inputs .rb-field.memo input { text-align: left; padding: 8px 10px; }
+    .rb-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .rb-tab {
+      border-radius: 999px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.12s ease, background 0.14s ease;
+    }
+    .rb-tab:active { transform: scale(0.95); }
+    .rb-tab.active {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border-color: #10b981;
+      color: #047857;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.14);
+    }
+    .rb-search {
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 13px !important;
+      margin-bottom: 8px;
+      border-radius: 13px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      font-family: inherit;
+      color: #0f172a;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .rb-search:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
+    }
+    .rb-ex-list {
+      max-height: 240px;
+      overflow-y: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 13px;
+      background: #f8fafc;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .rb-ex-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+      border: 0;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 9px 10px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      flex-shrink: 0;
+    }
+    .rb-ex-row:active { background: #ecfdf5; }
+    .rb-ex-row-name { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 700; color: #0f172a; word-break: keep-all; }
+    .rb-ex-row-added {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffffff;
+      background: #10b981;
+      border-radius: 999px;
+      padding: 1px 6px;
+    }
+    .rb-ex-row-cat {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748b;
+      background: #f1f5f9;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .rb-ex-row-add { flex-shrink: 0; font-size: 11px; font-weight: 800; color: #059669; }
+    .rb-empty-search { text-align: center; font-size: 12px; color: #94a3b8; padding: 18px 8px; line-height: 1.6; word-break: keep-all; }
+    .rb-footer {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 8px;
+      margin: 14px -14px -14px;
+      padding: 10px 14px 14px;
+      position: sticky;
+      bottom: -14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 28%);
+    }
+    .rb-footer .btn-outline, .rb-footer .btn { padding: 13px 10px; font-size: 14px; }
+
+    /* 삭제 확인 모달 (confirm() 대신 사용) */
+    #confirmModal { z-index: 70; }
+    .confirm-card { max-width: 340px; text-align: center; padding: 22px 18px 18px; }
+    .confirm-icon { font-size: 30px; line-height: 1; margin-bottom: 8px; }
+    .confirm-card h2 { margin: 0 0 8px; font-size: 16px; font-weight: 800; color: #0f172a; }
+    .confirm-message {
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.6;
+      margin: 0 0 16px;
+      white-space: pre-line;
+      word-break: keep-all;
+    }
+    .confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .confirm-actions button { padding: 12px 10px; font-size: 13.5px; border-radius: 13px; }
+    .btn.danger {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.28);
+      color: #ffffff;
+    }
+    .btn.danger:active { box-shadow: 0 2px 10px rgba(239, 68, 68, 0.22); }
+
+    /* 가이드 모달 → 내 루틴에 담기 */
+    .guide-add-btn { width: 100%; margin-top: 12px; padding: 13px 14px; font-size: 14px; color: #ffffff; }
+    .guide-add-done {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #047857;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: center;
+      word-break: keep-all;
+    }
+    .guide-add-done:empty { display: none; }
+    .guide-add-panel {
+      margin-top: 12px;
+      border: 1.5px solid rgba(16, 185, 129, 0.3);
+      border-radius: 16px;
+      background: linear-gradient(160deg, #f0fdf7 0%, #ffffff 55%);
+      padding: 12px;
+    }
+    .ga-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .ga-title { font-size: 13px; font-weight: 800; color: #065f46; word-break: keep-all; }
+    .ga-close {
+      border: 0;
+      background: #e2e8f0;
+      color: #475569;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+    }
+    .ga-section-label { font-size: 11px; font-weight: 800; color: #64748b; margin: 9px 0 5px; }
+    .ga-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ga-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 999px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      padding: 7px 11px;
+      cursor: pointer;
+      max-width: 100%;
+      text-align: left;
+    }
+    .ga-chip.active {
+      border-color: #10b981;
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      color: #047857;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.16);
+    }
+    .ga-chip-new { border-style: dashed; border-color: rgba(16, 185, 129, 0.55); color: #047857; }
+    .ga-chip-count { font-size: 10px; font-weight: 700; color: #64748b; }
+    .ga-chip.active .ga-chip-count { color: #047857; }
+    .ga-input-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .ga-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .ga-field-full { grid-column: 1 / -1; }
+    .ga-field label { font-size: 10.5px; font-weight: 700; color: #64748b; }
+    .ga-field input { width: 100%; padding: 8px 6px; font-size: 12.5px; text-align: center; min-width: 0; }
+    .ga-field-full input { text-align: left; padding: 9px 10px; }
+    .ga-req { color: #ef4444; }
+    .ga-actions { display: grid; grid-template-columns: 1fr 2fr; gap: 7px; margin-top: 11px; }
+    .ga-actions button { padding: 11px 8px; font-size: 13px; border-radius: 12px; }
+    .ga-actions .btn { color: #ffffff; }
+
+    @media (max-width: 360px) {
+      .rb-item-inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+      .rb-item-inputs input { font-size: 12px; padding: 7px 4px; }
+      .ga-input-grid { gap: 4px; }
+      .ga-field input { font-size: 12px; padding: 7px 4px; }
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -1337,14 +1724,16 @@
     <section id="tab-routine" class="tab-panel">
       <div class="part-year-banner">
         <span class="year-text">나의 운동 루틴</span>
-        <span class="part-sub">개인 루틴 메모장 원문 (7개)</span>
+        <span class="part-sub">나만의 루틴 빌더 · 81종 운동 가이드 연동</span>
       </div>
       <div class="card">
-        <div class="card-title">
-          <span>저장된 루틴 목록</span>
-          <span class="badge done">7개</span>
+        <div class="card-title r-title-row">
+          <span>⭐ 나만의 루틴</span>
+          <span class="badge done" id="customRoutineCountBadge">0개</span>
         </div>
-        <div id="routineContainer"></div>
+        <div class="r-sub-note">81종 운동에서 종목을 골라 무게·횟수·세트·메모까지 나만의 루틴으로 저장해 보세요. 카드 안의 운동을 누르면 자극 부위와 자세 가이드가 바로 열립니다.</div>
+        <button type="button" class="btn r-new-btn" id="newRoutineBtn" onclick="openRoutineBuilder()">+ 새 루틴 만들기</button>
+        <div id="customRoutineContainer"></div>
       </div>
     </section>
 
@@ -1420,6 +1809,50 @@
       </div>
       <div class="anatomy-box" id="modalAnatomyBox"></div>
       <div class="guide-text" id="modalGuideText"></div>
+      <div class="guide-add-done" id="guideAddDone"></div>
+      <button type="button" class="btn guide-add-btn" id="guideAddBtn" onclick="openGuideAddPanel()">+ 내 루틴에 담기</button>
+      <div class="guide-add-panel" id="guideAddPanel" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="routineBuilderModal" onclick="closeRoutineBuilder(event)">
+    <div class="modal-card rb-modal-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h2 id="routineBuilderTitle">⭐ 새 루틴 만들기</h2>
+        <button type="button" class="close-btn" onclick="closeRoutineBuilder()">✕</button>
+      </div>
+      <div class="rb-name-grid">
+        <div class="rb-field">
+          <label for="rbName">루틴 이름 <span class="ga-req">*</span></label>
+          <input type="text" id="rbName" maxlength="40" placeholder="예: 토요일 등 집중" autocomplete="off" oninput="onRoutineBuilderField('name', this.value)" />
+        </div>
+        <div class="rb-field">
+          <label for="rbMemo">한줄 메모 (선택)</label>
+          <input type="text" id="rbMemo" maxlength="80" placeholder="예: 등 두께 위주, 주 1회" autocomplete="off" oninput="onRoutineBuilderField('memo', this.value)" />
+        </div>
+      </div>
+      <div class="rb-section-label">📋 담은 운동 <span class="rb-count-badge" id="rbItemCount">0개</span></div>
+      <div class="rb-items" id="rbSelectedList"></div>
+      <div class="rb-section-label">🏋️ 운동 추가하기 <span class="rb-count-muted" id="rbCatalogCount"></span></div>
+      <div class="rb-tabs" id="rbPartTabs"></div>
+      <input type="search" class="rb-search" id="rbSearchInput" placeholder="운동 이름 검색 (예: 티바 로우)" autocomplete="off" oninput="onRoutineBuilderSearch(this.value)" />
+      <div class="rb-ex-list" id="rbExerciseList"></div>
+      <div class="rb-footer">
+        <button type="button" class="btn-outline" onclick="closeRoutineBuilder()">취소</button>
+        <button type="button" class="btn" id="rbSaveBtn" onclick="saveRoutineBuilder()">루틴 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal" onclick="closeConfirmModal(event)">
+    <div class="modal-card confirm-card" onclick="event.stopPropagation()">
+      <div class="confirm-icon" id="confirmIcon">🗑️</div>
+      <h2 id="confirmTitle">루틴 삭제</h2>
+      <p class="confirm-message" id="confirmMessage"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-outline" id="confirmCancelBtn" onclick="closeConfirmModal()">취소</button>
+        <button type="button" class="btn danger" id="confirmOkBtn" onclick="runConfirmAction()">삭제</button>
+      </div>
     </div>
   </div>
 
@@ -2385,16 +2818,32 @@
       document.getElementById("modalTitle").textContent = `${name} (${catTitle})`;
       document.getElementById("modalAnatomyBox").innerHTML = buildAnatomyView(catTitle, name);
       document.getElementById("modalGuideText").textContent = `[주요 자극 부위]\n${target}\n\n[하는 방법]\n${how}`;
+      guideModalContext = { cat: catTitle, name };
+      resetGuideAddUI();
       document.getElementById("guideModal").classList.add("open");
     }
 
     function closeGuideModal(ev) {
       if (ev && ev.target !== ev.currentTarget) return;
       document.getElementById("guideModal").classList.remove("open");
+      resetGuideAddUI();
+      guideModalContext = null;
     }
 
     function exportBackup() {
-      const data = localStorage.getItem(STORAGE_KEY) || '{"days":{},"customGuides":{},"calendarParts":{}}';
+      let base = {};
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) base = parsed;
+      } catch { base = {}; }
+      const payload = {
+        ...base,
+        days: base.days && typeof base.days === "object" && !Array.isArray(base.days) ? base.days : {},
+        customGuides: base.customGuides && typeof base.customGuides === "object" && !Array.isArray(base.customGuides) ? base.customGuides : {},
+        calendarParts: base.calendarParts && typeof base.calendarParts === "object" && !Array.isArray(base.calendarParts) ? base.calendarParts : {},
+        customRoutines: loadCustomRoutines()
+      };
+      const data = JSON.stringify(payload);
       const blob = new Blob([data], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -2423,8 +2872,13 @@
               ? parsed.calendarParts : {}
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitized));
+          const hasRoutines = Array.isArray(parsed.customRoutines);
+          if (hasRoutines) {
+            saveCustomRoutines(sanitizeCustomRoutines(parsed.customRoutines));
+            openCustomRoutineIds.clear();
+          }
           render();
-          showToast("기록을 불러왔습니다.");
+          showToast(hasRoutines ? "기록과 나만의 루틴을 불러왔습니다." : "기록을 불러왔습니다.");
         } catch {
           showToast("올바른 백업 JSON 파일이 아닙니다.");
         }
@@ -2813,295 +3267,698 @@
     }
 
 
-    const MY_ROUTINES = [
-      {
-        title: "가슴·어깨 루틴",
-        emoji: "🏋️",
-        badge: "17세트",
-        body: `선행운동: 가슴플라이 저중량 고반복 1세트 (40kg 30개) / 삼두 푸쉬다운 저중량 고반복 1세트
-
-1. 벤치 프레스
-- 1세트: 5~7회 가능한 무게 (스트랭스) → 100kg × 5
-- 2세트: 1세트의 90% 무게 (스트랭스) → 90kg × 10
-- 3세트: 1세트의 70% 무게 (스트랭스) → 70kg × 20
-- 4세트: 1세트의 50% 무게 (스트랭스) → 50kg × 20
-! 중량이 낮아질수록 속도는 빠르게
-
-2. 스미스 머신 벤치 프레스 (인클라인)
-- 5세트: 6~8회 가능한 무게 (스트랭스) → 70kg × 7
-- 6세트: 12회 정도 가능한 무게 (이완3, 수축1) → 55kg × 12
-- 7세트 (드랍세트):
-  · 7-1: 5세트의 80% 무게 (스트랭스) → 55kg × 5
-  · 7-2: 5세트의 30% 무게 (이완3, 수축1) → 25kg × 30
-
-3. 숄더프레스 (스미스 머신)
-- 8세트: 평소 30회 가능할 것 같은 무게 (이완3, 수축1) → 10kg × 30
-- 9세트: 6~10회 가능 무게 (스트랭스) → 60kg × 7
-- 10세트: 9세트 70% 무게 (스트랭스) → 40kg × 16
-- 11세트 (드랍세트):
-  · 11-1: 10세트 무게 (이완3, 수축1) → 10kg × 17/10/10
-  · 11-2: 10세트 무게 15% 타이머 3분 재고 수행 (실패지점까지, 손 내리지 말고 10초 휴식 후 3분 반복 2번) → 5kg 힘들 때까지
-
-4. 덤벨 숄더 프레스 (각도 70~80도)
-- 12세트: 10~12회 가능 무게 (이완3, 수축1) → 25kg × 9
-- 13세트 (드랍세트):
-  · 13-1: 12세트 동일 → 25kg × 5
-  · 13-2: 12세트 60% 무게 → 12kg × 15
-  · 13-3: 12세트 20% (스트랭스처럼 빠르게 밀기) → 5kg × 30`
-      },
-      {
-        title: "등 루틴",
-        emoji: "🔙",
-        badge: "19세트",
-        body: `1. 바벨로우 (상부타겟 · 오버그립)
-- 1세트: 20회 가능 무게 10회만 하고 내리기 (무릎 아래) → 40kg × 20
-- 2세트: 8~10회 가능 무게 (스트랭스) - 무릎 위까지 → 80kg × 7
-- 3세트: 2세트와 동일하게 수행 (무릎 아래까지 통제) → 80kg × 7
-- 4세트: 2세트의 70% 무게 - 무릎 위까지 → 55kg × 18
-- 5세트: 4세트와 동일하게 수행 (무릎 아래까지) → 55kg × 11
-- 6세트 (드랍세트):
-  · 6-1: 2세트의 60% 무게 (무릎 위) → 45kg × 13
-  · 6-2: 2세트의 30% 무게 (무릎 아래) → 25kg × 13
-
-2. 롱풀 (시티드 로우) - 광배타깃
-- 7세트: 12~15회 가능한 무게 (스트랭스) → 55kg × 12
-- 8세트: 7세트보다 무게 살짝 올려서 수행 (스트랭스) → 60kg × 8
-- 9세트 (드랍세트):
-  · 9-1: 7세트와 동일하게 → 55kg × 10
-  · 9-2: 7세트의 70% 무게 (스트랭스) → 40kg × 15
-  · 9-3: 7세트의 30% 무게 (스트랭스) → 20kg × 20
-
-3. 원암 덤벨 로우 - 광배타깃
-- 10세트: 12~15회 가능 무게 (이완3, 수축1) → 30kg × 10
-- 11세트: 10세트와 동일하게 수행 → 30kg × 10
-- 12세트 (드랍세트):
-  · 12-1: 10세트 동일하게 수행 → 30kg × 10
-  · 12-2: 무게 절반으로 낮춰서 수행 (이완3, 수축1) → 15kg × 20
-
-4. 랫풀다운 (광배) - 패러럴 추천
-- 13세트: 8~12회 가능 무게 (스트랭스) → 50kg × 12
-- 14세트 (드랍세트):
-  · 14-1: 13세트 80% 무게 (스트랭스) → 40kg × 20
-  · 14-2: 13세트 50% 무게 (자극) → 25kg × 40`
-      },
-      {
-        title: "하체·어깨 근비대 루틴",
-        emoji: "🦵",
-        badge: "28세트",
-        body: `1. 레그익스텐션 (쉬는 시간: 1분)
-- 1세트: 20회 가능 무게 (수축구간 1~2초 정지) → 25kg × 20
-- 2세트: 15회 가능 무게 (3의 배수에서 수축 3초 정지) → 35kg × 15
-- 3세트: 2세트와 동일 → 35kg × 15
-- 4세트: 12회 가능 무게 후 절반 무게 드랍세트 → 50kg × 12
-
-2. 레그컬 (쉬는 시간: 1분 30초)
-- 5세트: 20회 가능 무게 → 25kg × 20
-- 6세트: 15회 가능 무게 → 35kg × 15
-- 7세트: 12회 가능 무게 후 절반 무게 드랍세트 → 40kg × 12
-
-3. 데드리프트 (선행: 아웃타이 고반복 1세트 / 쉬는 시간 자유)
-- 8세트: 5~6회 가능 무게 (터치앤고, 스트랭스) → 130kg × 5
-- 9세트: 8세트 70% 무게 (스탑앤고, 스트랭스) → 90kg × 6/5
-- 10세트: 9세트 동일, 터치앤고 (스트랭스) → 90kg × 15
-- 11세트: 8세트 50~60% 무게 (스탑앤고) → 80kg × 10
-
-4. 힙쓰러스트 (의자 4칸반 / 쉬는 시간: 1분)
-- 12세트: 20회 가능 무게 → 50kg × 20
-- 13세트: 10회 가능 무게 (스트랭스) → 75kg × 10
-- 14세트: 13세트 70% 무게 (스트랭스) → 55kg × 22
-- 15세트: 13세트 50% 무게 → 40kg × 30
-
-5. 사이드 레터럴 레이즈 (쉬는 시간: 1분)
-- 16세트: 12kg × 14
-- 17세트: 3,5,8,10,12kg × 30.30.20.15.10.12.15.20.25
-- 18세트: 12kg × 10
-
-6. 프론트 레이즈 (반동 x / 쉬는 시간: 1분 / 3~4세트)
-- 19세트: 8kg × 20
-- 20세트: 10kg × 15
-- 21세트: 12kg × 10
-
-7. 덤벨 숄더 프레스 (쉬는 시간: 1분 30초)
-- 22세트: 20회 가능 무게 (이완3, 수축1) → 20kg × 20
-- 23세트: 15회 가능 무게 (이완3, 수축1) → 25kg × 15
-- 24세트: 12회 가능 무게 (이완3, 수축1) → 30kg × 12
-
-8. 케이블 사레레 (쉬는 시간: 1분)
-- 25세트: 15~20회 가능 무게 → 10kg × 15
-- 26세트: 25세트 동일 → 10kg × 15
-- 27세트: 10~12회 가능 무게 → 15kg × 10
-- 28세트(드랍): 절반 무게 → 5kg × 15`
-      },
-      {
-        title: "이두 덤벨 도감 루틴",
-        emoji: "💪",
-        badge: "11세트",
-        body: `등하는 날 마무리 이두 또는 팔하는 날 따로 진행
-
-1. 원암 덤벨 프리처 컬 (인클라인 벤치에 고정, 반대손 강제보조)
-- 1세트: 30회 가능 무게 (이완3, 수축1) 15회만 → 4kg × 15
-- 2세트: 6~8회 가능 무게 (스트랭스) → 14kg × 6
-- 3세트: 2세트 동일 + 강제보조 5회 → 14kg × 5/3
-- 4세트: 2세트 80% + 강제보조 5회 + 절반 무게(이완3, 수축1) 실패지점 + 강제보조 3회 → 10/5kg × 12/5, 10/3
-- 5세트 (드랍세트):
-  · 5-1: 2세트 70% + 강제보조 5회 → 8kg × 7/5
-  · 5-2: 2세트 25% 고반복 실패지점 마무리 → 3kg × 20
-
-2. 스탠딩 덤벨 컬 (양손 교대 3개씩 → 실패 근처 2개, 1개)
-- 6세트: 한 팔당 15회 가능 무게 → 10kg × 15
-- 7세트: 한 팔당 12회 가능 무게 → 12kg × 12
-- 8세트: 한 팔당 8회 가능 무게 → 14kg × 8
-
-3. 바벨 컬 (반동 허용 · 이완 시 엄청 천천히 버티기)
-- 9세트: 반동쳐서 4~6회 가능 무게 → 40kg × 5
-- 10세트: 9세트 동일 또는 90% 무게 → 35kg × 9
-- 11세트 (드랍세트):
-  · 11-1: 9세트 80% 무게 → 30kg × 7
-  · 11-2: 9세트 60% 무게 → 25kg × 10
-  · 11-3: 9세트 20% 무게 → 8kg × 40
-
-팁: 프리처컬 스트렝스 기록 주차별 갱신이 핵심! 강제반복은 수축만 보조하고 이완은 혼자 끝까지 버티기.`
-      },
-      {
-        title: "삼두 덤벨 도감 루틴",
-        emoji: "🔥",
-        badge: "12세트",
-        body: `1. 덤벨 오버헤드 익스텐션
-- 1세트: 6~8회 가능 무게 (스트랭스) → 20kg × 8
-- 2세트: 1세트 동일 → 20kg × 10
-- 3세트: 1세트 90% 무게 → 18kg × 15
-- 4세트: 1세트 70% 무게 → 16kg × 15
-- 5세트: 1세트 60% 무게 (이완3, 수축1) → 12kg × 17
-- 6세트 (드랍세트):
-  · 6-1: 5세트 무게 → 12kg × 12
-  · 6-2: 5세트 절반 무게 (이완3, 수축1) → 12kg × 7
-
-2. 클로즈 그립 벤치 & 덤벨 킥백 (스미스)
-(킥백은 4kg 내외로 자극 유지, 10회 이상 실패지점 근접)
-- 7세트: 8~12회 가능 무게 (스트랭스) + 킥백 → 50/4kg × 8/15
-- 8세트: 7세트 80% (이완3, 수축1) + 킥백 → 40/4kg × 13/15
-- 9세트: 7세트 50% (이완3, 수축1) + 킥백 → 25kg × 20/15
-
-3. 케이블 오버헤드 익스텐션 & 푸쉬다운 (컴파운드 또는 분리)
-- 10세트: 8~10회 가능 무게 (스트랭스) + 푸쉬다운 → 50/35kg × 6/8
-- 11세트: 10세트 동일 → 50/36kg × 6/8
-- 12세트 (드랍세트):
-  · 12-1: 8~10회 가능 무게 (오버헤드 익스텐션) → 40kg × 8
-  · 12-2: 12-1 60% 무게 (오버헤드 익스텐션) → 25kg × 18
-  · 12-3: 12-1 20% 무게 (푸쉬다운, 수축 2초 정지) → 20kg × 18`
-      },
-      {
-        title: "등·가슴 근비대 트레이닝",
-        emoji: "⚡",
-        badge: "근비대",
-        body: `템포: 이완 2~3, 수축 1 (모든 세트)
-실패지점까지 RIR 3 허용 / 쉬는 시간 꼭 지키기!
-
-1. 암풀다운 (쉬는 시간: 40초)
-- 1세트: 20회 가능 무게 → 25kg × 20
-- 2세트: 15회 가능 무게 → 35kg × 15
-- 3세트: 12회 가능 무게 → 40kg × 12
-
-2. 원암 케이블 로우 (쉬는 시간: 1분)
-- 4세트: 15~20회 가능 무게 → 40kg × 20
-- 5세트: 12~15회 가능 무게 → 55kg × 15
-- 6세트: 8~10회 가능 무게 → 65kg × 10
-
-3. 랫풀다운 (광배타겟)
-- 7세트: 15회 가능 무게 → 50kg × 15
-- 8세트: 12회 가능 무게 → 60kg × 12
-- 9세트: 8~10회 가능 무게 → 65kg × 9
-- 10세트: 15~20회 가능 무게 → 45kg × 18
-
-4. 투암 케이블 로우 (상부타겟)
-- 11세트: 30회 가능 무게 (수축구간만, 견갑 빠르게 접기) → 35kg × 30
-- 12세트: 20회 가능 무게 (11세트 동일) → 50kg × 20
-- 13세트 (드랍세트):
-  · 13-1: 8~12회 가능 무게 (견갑 다 뽑아 최대이완) → 85kg × 12
-  · 13-2: 무게 절반 (견갑 다 뽑기) → 30kg × 45
-
-5. 플라이 (UP)
-- 1세트: 20회 → 40kg × 20
-- 2세트: 15회 → 45kg × 15
-- 3세트: 12회 → 50kg × 12
-
-6. 덤벨 프레스 (또는 머신 프레스)
-- 4세트: 15회 → 25kg × 15
-- 5세트: 12회 → 30kg × 12
-- 6세트: 10회 → 35kg × 12
-
-7. 딥스 (실패지점까지 3~5세트): 10 / 5 / 6 / 5 / 7회
-8. 푸쉬업 (실패지점까지 3~5세트): 20 / 20 / 15 / 10 / 10회`
-      },
-      {
-        title: "하체 루틴",
-        emoji: "🛡️",
-        badge: "13세트",
-        body: `규칙: 12회 성공할 때마다 5kg 증가! (모든 부위 세트)
-
-1. 스쿼트
-- 1세트: 4~6회 가능 무게 (스트랭스) → 130kg × 6
-- 2세트: 1세트와 동일 (스트랭스) → 130kg × 3
-- 3세트: 1세트 70% 무게 (스트랭스) → 90kg × 10/5
-- 4세트: 1세트 30% 무게 30~50회 (쉬면서 최소 30회!) → 60kg × 57
-
-2. 내로우 스쿼트 (스미스 머신)
-- 5세트: 20회 가능 무게 → 10kg × 20
-- 6세트: 15회 가능 무게 → 15kg × 15
-- 7세트: 10회 가능 무게 → 20kg × 10
-
-3. 불가리안 스플릿 스쿼트 (스미스)
-- 8세트: 10회 가능 무게 (스트랭스) → 15kg × 6
-- 9세트: 15회 가능 무게 후 덤벨 던지고 맨몸 실패지점 → 10kg × 6
-- 10세트: 이완3, 수축1 템포 15회 가능 무게 → 10kg × 6
-
-4. 레그프레스 (풀 가동범위!)
-- 11세트: 12회 가능 무게 (스트랭스) → 150kg × 8
-- 12세트: 11세트 70% 무게 → 100kg × 15
-- 13세트: 12세트와 동일 → 100kg × 10`
-      }
+    /* ============================================================
+       ⭐ 나만의 루틴 빌더 (localStorage: hl_custom_routines_v1)
+       ============================================================ */
+    const CUSTOM_ROUTINES_KEY = "hl_custom_routines_v1";
+    const RB_PART_TABS = [
+      { label: "전체", cats: null },
+      { label: "하체", cats: ["하체 운동"] },
+      { label: "가슴", cats: ["가슴 운동"] },
+      { label: "등", cats: ["등 운동"] },
+      { label: "어깨", cats: ["어깨 운동"] },
+      { label: "팔·복근", cats: ["팔 · 복근"] },
+      { label: "유산소", cats: ["유산소"] }
     ];
+    const openCustomRoutineIds = new Set();
+    let routineBuilder = null;
+    let guideModalContext = null;
+    let guideAddState = null;
+    let pendingConfirmAction = null;
 
-    const openRoutineIdx = new Set();
-    function toggleRoutineCard(idx) {
-      if (openRoutineIdx.has(idx)) openRoutineIdx.delete(idx);
-      else openRoutineIdx.add(idx);
-      const grp = document.querySelector(`.acc-group[data-acc-routine="${idx}"]`);
-      if (grp) grp.classList.toggle("open", openRoutineIdx.has(idx));
-    }
-    function setAllRoutines(expand) {
-      openRoutineIdx.clear();
-      document.querySelectorAll('.acc-group[data-acc-routine]').forEach(grp => {
-        const i = Number(grp.dataset.accRoutine);
-        if (expand) openRoutineIdx.add(i);
-        grp.classList.toggle("open", expand);
+    function sanitizeCustomRoutines(raw) {
+      if (!Array.isArray(raw)) return [];
+      const seen = new Set();
+      const out = [];
+      raw.forEach((r, i) => {
+        if (!r || typeof r !== "object" || typeof r.name !== "string" || !r.name.trim()) return;
+        let id = typeof r.id === "string" && r.id.trim() ? r.id.trim() : `r_${Date.now().toString(36)}_${i}`;
+        while (seen.has(id)) id = `${id}_${i}`;
+        seen.add(id);
+        const exercises = Array.isArray(r.exercises)
+          ? r.exercises
+              .filter(e => e && typeof e === "object" && typeof e.name === "string" && e.name.trim())
+              .map(e => ({
+                name: e.name.trim(),
+                cat: typeof e.cat === "string" ? e.cat : "",
+                weight: e.weight == null ? "" : String(e.weight).trim(),
+                reps: e.reps == null ? "" : String(e.reps).trim(),
+                sets: e.sets == null ? "" : String(e.sets).trim(),
+                memo: typeof e.memo === "string" ? e.memo.trim().slice(0, 100) : ""
+              }))
+          : [];
+        out.push({
+          id,
+          name: r.name.trim().slice(0, 60),
+          memo: typeof r.memo === "string" ? r.memo.trim().slice(0, 120) : "",
+          exercises,
+          createdAt: typeof r.createdAt === "string" ? r.createdAt : "",
+          updatedAt: typeof r.updatedAt === "string" ? r.updatedAt : ""
+        });
       });
+      return out;
     }
-    function renderRoutines() {
-      const container = document.getElementById("routineContainer");
-      if (!container) return;
-      container.innerHTML = `
-        <div class="acc-toolbar">
-          <button type="button" class="acc-tool-btn" onclick="setAllRoutines(true)">모두 펼치기</button>
-          <button type="button" class="acc-tool-btn" onclick="setAllRoutines(false)">모두 접기</button>
-        </div>
-      ` + MY_ROUTINES.map((r, i) => `
-        <div class="acc-group ${openRoutineIdx.has(i) ? "open" : ""}" data-acc-routine="${i}">
-          <button type="button" class="acc-header" onclick="toggleRoutineCard(${i})">
+
+    function loadCustomRoutines() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_ROUTINES_KEY);
+        if (!raw) return [];
+        return sanitizeCustomRoutines(JSON.parse(raw));
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCustomRoutines(list) {
+      localStorage.setItem(CUSTOM_ROUTINES_KEY, JSON.stringify(Array.isArray(list) ? list : []));
+    }
+
+    function genRoutineId(existing) {
+      const list = Array.isArray(existing) ? existing : [];
+      let id;
+      do {
+        id = "r_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      } while (list.some(r => r && r.id === id));
+      return id;
+    }
+
+    function getExerciseCatalog() {
+      const db = loadDB();
+      const cats = getCategories(db);
+      const list = [];
+      cats.forEach(cat => {
+        cat.items.forEach(name => list.push({ name, cat: cat.title, type: cat.type }));
+      });
+      return list;
+    }
+
+    function findExerciseCategory(name) {
+      const hit = getExerciseCatalog().find(ex => ex.name === name);
+      return hit ? hit.cat : "";
+    }
+
+    function routineToastName(name) {
+      const n = String(name || "").trim();
+      return /루틴\s*$/.test(n) ? n : `${n} 루틴`;
+    }
+
+    function countRoutineSets(r) {
+      return (r.exercises || []).reduce((acc, e) => {
+        const n = Number(e.sets);
+        return acc + (Number.isFinite(n) && n > 0 ? n : 0);
+      }, 0);
+    }
+
+    /* ---------- 나의루틴 탭 렌더링 ---------- */
+    function renderCustomRoutineCard(r) {
+      const exs = r.exercises || [];
+      const totalSets = countRoutineSets(r);
+      const badgeText = totalSets > 0 ? `${exs.length}종목 · ${totalSets}세트` : `${exs.length}종목`;
+      const isOpen = openCustomRoutineIds.has(r.id);
+      const itemsHtml = exs.length
+        ? exs.map((e, idx) => {
+            const cat = e.cat || findExerciseCategory(e.name);
+            const parts = [];
+            if (e.weight) parts.push(`${escapeHtml(e.weight)}kg`);
+            if (e.reps) parts.push(`${escapeHtml(e.reps)}회`);
+            if (e.sets) parts.push(`${escapeHtml(e.sets)}세트`);
+            const meta = parts.length ? parts.join(" · ") : "무게·횟수·세트 미입력";
+            return `
+              <button type="button" class="cr-ex-item" data-cat="${escapeHtml(cat)}" data-name="${escapeHtml(e.name)}">
+                <span class="cr-ex-top">
+                  <span class="cr-ex-idx">${idx + 1}</span>
+                  <span class="cr-ex-name">${escapeHtml(e.name)}</span>
+                  <span class="cr-ex-go">자세 보기 ›</span>
+                </span>
+                <span class="cr-ex-meta ${parts.length ? "" : "muted"}">${meta}</span>
+                ${e.memo ? `<span class="cr-ex-memo">📝 ${escapeHtml(e.memo)}</span>` : ""}
+              </button>
+            `;
+          }).join("")
+        : `<div class="cr-no-ex">담긴 운동이 없습니다. 수정을 눌러 운동을 추가해 보세요.</div>`;
+      return `
+        <div class="acc-group cr-group ${isOpen ? "open" : ""}" data-acc-custom="${escapeHtml(r.id)}">
+          <button type="button" class="acc-header" data-cr-action="toggle" data-id="${escapeHtml(r.id)}">
             <span class="acc-title-wrap">
-              <span class="acc-emoji">${r.emoji}</span>
-              <span>${escapeHtml(r.title)}</span>
+              <span class="acc-emoji">⭐</span>
+              <span class="cr-title-text">${escapeHtml(r.name)}</span>
             </span>
             <span class="acc-right">
-              <span class="badge done">${escapeHtml(r.badge)}</span>
+              <span class="badge done">${escapeHtml(badgeText)}</span>
               <span class="acc-chevron">▾</span>
             </span>
           </button>
           <div class="acc-body">
-            <div class="routine-note-box">${escapeHtml(r.body)}</div>
+            ${r.memo ? `<div class="cr-memo-line">${escapeHtml(r.memo)}</div>` : ""}
+            <div class="cr-ex-list">${itemsHtml}</div>
+            <div class="cr-actions">
+              <button type="button" class="cr-edit-btn" data-cr-action="edit" data-id="${escapeHtml(r.id)}">✏️ 수정</button>
+              <button type="button" class="cr-del-btn" data-cr-action="delete" data-id="${escapeHtml(r.id)}">🗑️ 삭제</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleCustomRoutineCard(id) {
+      if (openCustomRoutineIds.has(id)) openCustomRoutineIds.delete(id);
+      else openCustomRoutineIds.add(id);
+      const grp = document.querySelector(`.acc-group[data-acc-custom="${CSS.escape(id)}"]`);
+      if (grp) grp.classList.toggle("open", openCustomRoutineIds.has(id));
+    }
+
+    function setAllCustomRoutines(expand) {
+      const routines = loadCustomRoutines();
+      openCustomRoutineIds.clear();
+      if (expand) routines.forEach(r => openCustomRoutineIds.add(r.id));
+      document.querySelectorAll(".acc-group[data-acc-custom]").forEach(grp => {
+        grp.classList.toggle("open", expand);
+      });
+    }
+
+    function bindCustomRoutineEvents() {
+      const container = document.getElementById("customRoutineContainer");
+      if (!container || container.dataset.bound) return;
+      container.dataset.bound = "1";
+      container.addEventListener("click", (e) => {
+        const actionEl = e.target.closest("[data-cr-action]");
+        if (actionEl) {
+          const action = actionEl.dataset.crAction;
+          const id = actionEl.dataset.id;
+          if (action === "toggle") toggleCustomRoutineCard(id);
+          else if (action === "edit") openRoutineBuilder(id);
+          else if (action === "delete") askDeleteCustomRoutine(id);
+          return;
+        }
+        const exItem = e.target.closest(".cr-ex-item");
+        if (exItem) openGuideModal(exItem.dataset.cat || findExerciseCategory(exItem.dataset.name), exItem.dataset.name);
+      });
+    }
+
+    function renderRoutines() {
+      bindCustomRoutineEvents();
+      bindGuideAddEvents();
+      const routines = loadCustomRoutines();
+      const countBadge = document.getElementById("customRoutineCountBadge");
+      if (countBadge) countBadge.textContent = `${routines.length}개`;
+      const container = document.getElementById("customRoutineContainer");
+      if (!container) return;
+      if (!routines.length) {
+        container.innerHTML = `
+          <div class="cr-empty">
+            <div class="cr-empty-icon">🏋️</div>
+            <div class="cr-empty-title">아직 만든 루틴이 없어요</div>
+            <div class="cr-empty-sub">+ 새 루틴 만들기를 누르거나 가이드에서 운동을 담아 보세요!</div>
+          </div>`;
+        return;
+      }
+      container.innerHTML = `
+        <div class="acc-toolbar">
+          <button type="button" class="acc-tool-btn" onclick="setAllCustomRoutines(true)">모두 펼치기</button>
+          <button type="button" class="acc-tool-btn" onclick="setAllCustomRoutines(false)">모두 접기</button>
+        </div>
+      ` + routines.map(r => renderCustomRoutineCard(r)).join("");
+    }
+
+    /* ---------- 루틴 빌더 모달 ---------- */
+    function bindRoutineBuilderEvents() {
+      const list = document.getElementById("rbExerciseList");
+      if (!list || list.dataset.bound) return;
+      list.dataset.bound = "1";
+      list.addEventListener("click", (e) => {
+        const row = e.target.closest(".rb-ex-row");
+        if (row) addRoutineBuilderExercise(row.dataset.name, row.dataset.cat);
+      });
+    }
+
+    function openRoutineBuilder(editId) {
+      const routines = loadCustomRoutines();
+      const editing = editId ? routines.find(r => r.id === editId) : null;
+      if (editId && !editing) {
+        showToast("루틴을 찾을 수 없어요.");
+        return;
+      }
+      routineBuilder = editing
+        ? { editingId: editing.id, name: editing.name, memo: editing.memo || "", items: (editing.exercises || []).map(e => ({ ...e })), part: "전체", query: "" }
+        : { editingId: null, name: "", memo: "", items: [], part: "전체", query: "" };
+      bindRoutineBuilderEvents();
+      const titleEl = document.getElementById("routineBuilderTitle");
+      if (titleEl) titleEl.textContent = editing ? "⭐ 루틴 수정" : "⭐ 새 루틴 만들기";
+      const saveBtn = document.getElementById("rbSaveBtn");
+      if (saveBtn) saveBtn.textContent = editing ? "수정 저장" : "루틴 저장";
+      const nameEl = document.getElementById("rbName");
+      const memoEl = document.getElementById("rbMemo");
+      const searchEl = document.getElementById("rbSearchInput");
+      if (nameEl) nameEl.value = routineBuilder.name;
+      if (memoEl) memoEl.value = routineBuilder.memo;
+      if (searchEl) searchEl.value = "";
+      renderRbSelectedList();
+      renderRbPartTabs();
+      renderRbExerciseList();
+      document.getElementById("routineBuilderModal").classList.add("open");
+      const card = document.querySelector("#routineBuilderModal .rb-modal-card");
+      if (card) card.scrollTop = 0;
+    }
+
+    function closeRoutineBuilder(ev) {
+      if (ev && ev.target !== ev.currentTarget) return;
+      document.getElementById("routineBuilderModal").classList.remove("open");
+      routineBuilder = null;
+    }
+
+    function onRoutineBuilderField(field, value) {
+      if (routineBuilder) routineBuilder[field] = value;
+    }
+
+    function onRoutineBuilderItemInput(idx, field, value) {
+      if (routineBuilder && routineBuilder.items[idx]) routineBuilder.items[idx][field] = value;
+    }
+
+    function onRoutineBuilderSearch(value) {
+      if (!routineBuilder) return;
+      routineBuilder.query = value;
+      renderRbExerciseList();
+    }
+
+    function setRoutineBuilderPart(label) {
+      if (!routineBuilder) return;
+      routineBuilder.part = label;
+      renderRbPartTabs();
+      renderRbExerciseList();
+    }
+
+    function addRoutineBuilderExercise(name, cat) {
+      if (!routineBuilder || !name) return;
+      routineBuilder.items.push({
+        name,
+        cat: cat || findExerciseCategory(name),
+        weight: "",
+        reps: "",
+        sets: "",
+        memo: ""
+      });
+      renderRbSelectedList();
+      renderRbExerciseList();
+      showToast(`'${name}' 담음 · 총 ${routineBuilder.items.length}종목`);
+    }
+
+    function removeRoutineBuilderItem(idx) {
+      if (!routineBuilder || !routineBuilder.items[idx]) return;
+      routineBuilder.items.splice(idx, 1);
+      renderRbSelectedList();
+      renderRbExerciseList();
+    }
+
+    function moveRoutineBuilderItem(idx, dir) {
+      if (!routineBuilder) return;
+      const target = idx + dir;
+      const items = routineBuilder.items;
+      if (target < 0 || target >= items.length) return;
+      [items[idx], items[target]] = [items[target], items[idx]];
+      renderRbSelectedList();
+    }
+
+    function renderRbSelectedList() {
+      const wrap = document.getElementById("rbSelectedList");
+      const countEl = document.getElementById("rbItemCount");
+      if (!wrap || !routineBuilder) return;
+      if (countEl) countEl.textContent = `${routineBuilder.items.length}개`;
+      if (!routineBuilder.items.length) {
+        wrap.innerHTML = `<div class="rb-items-empty">아직 담긴 운동이 없어요.<br/>아래 목록에서 운동을 누르면 여기에 담깁니다. (같은 운동을 여러 번 누르면 여러 개 담겨요)</div>`;
+        return;
+      }
+      wrap.innerHTML = routineBuilder.items.map((it, idx) => `
+        <div class="rb-item" data-idx="${idx}">
+          <div class="rb-item-top">
+            <span class="rb-item-idx">${idx + 1}</span>
+            <span class="rb-item-name">${escapeHtml(it.name)}</span>
+            <button type="button" class="rb-icon-btn" onclick="moveRoutineBuilderItem(${idx}, -1)" ${idx === 0 ? "disabled" : ""} aria-label="위로 이동" title="위로">▲</button>
+            <button type="button" class="rb-icon-btn" onclick="moveRoutineBuilderItem(${idx}, 1)" ${idx === routineBuilder.items.length - 1 ? "disabled" : ""} aria-label="아래로 이동" title="아래로">▼</button>
+            <button type="button" class="rb-icon-btn del" onclick="removeRoutineBuilderItem(${idx})" aria-label="삭제" title="삭제">×</button>
+          </div>
+          <div class="rb-item-inputs">
+            <div class="rb-field">
+              <label>무게(kg)</label>
+              <input type="number" step="0.5" inputmode="decimal" value="${escapeHtml(it.weight)}" placeholder="60" oninput="onRoutineBuilderItemInput(${idx}, 'weight', this.value)" />
+            </div>
+            <div class="rb-field">
+              <label>횟수</label>
+              <input type="number" inputmode="numeric" value="${escapeHtml(it.reps)}" placeholder="10" oninput="onRoutineBuilderItemInput(${idx}, 'reps', this.value)" />
+            </div>
+            <div class="rb-field">
+              <label>세트</label>
+              <input type="number" inputmode="numeric" value="${escapeHtml(it.sets)}" placeholder="4" oninput="onRoutineBuilderItemInput(${idx}, 'sets', this.value)" />
+            </div>
+            <div class="rb-field memo">
+              <label>메모 (선택)</label>
+              <input type="text" value="${escapeHtml(it.memo)}" placeholder="예: 가슴에 당겨 붙이기" maxlength="80" oninput="onRoutineBuilderItemInput(${idx}, 'memo', this.value)" />
+            </div>
           </div>
         </div>
       `).join("");
+    }
+
+    function renderRbPartTabs() {
+      const wrap = document.getElementById("rbPartTabs");
+      if (!wrap || !routineBuilder) return;
+      wrap.innerHTML = RB_PART_TABS.map(t => `
+        <button type="button" class="rb-tab ${routineBuilder.part === t.label ? "active" : ""}" onclick="setRoutineBuilderPart('${escapeHtml(t.label)}')">${escapeHtml(t.label)}</button>
+      `).join("");
+    }
+
+    function renderRbExerciseList() {
+      const wrap = document.getElementById("rbExerciseList");
+      if (!wrap || !routineBuilder) return;
+      const prevScroll = wrap.scrollTop;
+      const catalog = getExerciseCatalog();
+      const catalogCount = document.getElementById("rbCatalogCount");
+      if (catalogCount) catalogCount.textContent = `총 ${catalog.length}종`;
+      const tab = RB_PART_TABS.find(t => t.label === routineBuilder.part) || RB_PART_TABS[0];
+      const q = String(routineBuilder.query || "").trim().toLowerCase();
+      const counts = {};
+      routineBuilder.items.forEach(it => { counts[it.name] = (counts[it.name] || 0) + 1; });
+      const filtered = catalog.filter(ex => {
+        if (tab.cats && !tab.cats.includes(ex.cat)) return false;
+        if (q && !ex.name.toLowerCase().includes(q) && !ex.cat.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="rb-empty-search">검색 결과가 없어요.<br/>다른 부위 탭이나 검색어로 찾아보세요.</div>`;
+        return;
+      }
+      wrap.innerHTML = filtered.map(ex => `
+        <button type="button" class="rb-ex-row" data-name="${escapeHtml(ex.name)}" data-cat="${escapeHtml(ex.cat)}">
+          <span class="rb-ex-row-name">${escapeHtml(ex.name)}</span>
+          ${counts[ex.name] ? `<span class="rb-ex-row-added">${counts[ex.name]}</span>` : ""}
+          <span class="rb-ex-row-cat">${escapeHtml(ex.cat.replace(" 운동", ""))}</span>
+          <span class="rb-ex-row-add">＋ 담기</span>
+        </button>
+      `).join("");
+      wrap.scrollTop = prevScroll;
+    }
+
+    function saveRoutineBuilder() {
+      if (!routineBuilder) return;
+      const nameEl = document.getElementById("rbName");
+      const memoEl = document.getElementById("rbMemo");
+      const name = String(nameEl ? nameEl.value : routineBuilder.name || "").trim();
+      const memo = String(memoEl ? memoEl.value : routineBuilder.memo || "").trim();
+      if (!name) {
+        showToast("루틴 이름을 입력해 주세요.");
+        if (nameEl) nameEl.focus();
+        return;
+      }
+      const items = routineBuilder.items
+        .map(e => ({
+          name: String(e.name || "").trim(),
+          cat: e.cat || findExerciseCategory(e.name),
+          weight: String(e.weight || "").trim(),
+          reps: String(e.reps || "").trim(),
+          sets: String(e.sets || "").trim(),
+          memo: String(e.memo || "").trim().slice(0, 100)
+        }))
+        .filter(e => e.name);
+      if (!items.length) {
+        showToast("운동을 1개 이상 담아 주세요.");
+        return;
+      }
+      const routines = loadCustomRoutines();
+      const now = new Date().toISOString();
+      let target = null;
+      let isEdit = false;
+      if (routineBuilder.editingId) {
+        const idx = routines.findIndex(r => r.id === routineBuilder.editingId);
+        if (idx >= 0) {
+          target = { ...routines[idx], name: name.slice(0, 60), memo: memo.slice(0, 120), exercises: items, updatedAt: now };
+          routines[idx] = target;
+          isEdit = true;
+        }
+      }
+      if (!target) {
+        target = {
+          id: genRoutineId(routines),
+          name: name.slice(0, 60),
+          memo: memo.slice(0, 120),
+          exercises: items,
+          createdAt: now,
+          updatedAt: now
+        };
+        routines.push(target);
+      }
+      saveCustomRoutines(routines);
+      openCustomRoutineIds.add(target.id);
+      closeRoutineBuilder();
+      renderRoutines();
+      showToast(isEdit ? `'${target.name}' 루틴을 수정했어요.` : `'${target.name}' 루틴을 저장했어요!`);
+    }
+
+    /* ---------- 커스텀 확인 모달 (confirm() 대체) ---------- */
+    function openConfirmModal(opts) {
+      const o = opts || {};
+      const iconEl = document.getElementById("confirmIcon");
+      const titleEl = document.getElementById("confirmTitle");
+      const msgEl = document.getElementById("confirmMessage");
+      const okBtn = document.getElementById("confirmOkBtn");
+      const cancelBtn = document.getElementById("confirmCancelBtn");
+      if (!iconEl || !titleEl || !msgEl || !okBtn) return;
+      iconEl.textContent = o.icon || "🗑️";
+      titleEl.textContent = o.title || "확인";
+      msgEl.textContent = o.message || "";
+      okBtn.textContent = o.okText || "삭제";
+      okBtn.className = "btn " + (o.okClass || "danger");
+      if (cancelBtn) cancelBtn.textContent = o.cancelText || "취소";
+      pendingConfirmAction = typeof o.onOk === "function" ? o.onOk : null;
+      document.getElementById("confirmModal").classList.add("open");
+    }
+
+    function closeConfirmModal(ev) {
+      if (ev && ev.target !== ev.currentTarget) return;
+      const modal = document.getElementById("confirmModal");
+      if (modal) modal.classList.remove("open");
+      pendingConfirmAction = null;
+    }
+
+    function runConfirmAction() {
+      const fn = pendingConfirmAction;
+      const modal = document.getElementById("confirmModal");
+      if (modal) modal.classList.remove("open");
+      pendingConfirmAction = null;
+      if (fn) fn();
+    }
+
+    function askDeleteCustomRoutine(id) {
+      const routines = loadCustomRoutines();
+      const r = routines.find(x => x.id === id);
+      if (!r) {
+        showToast("이미 삭제된 루틴이에요.");
+        renderRoutines();
+        return;
+      }
+      const exCount = (r.exercises || []).length;
+      openConfirmModal({
+        icon: "🗑️",
+        title: "루틴 삭제",
+        message: `'${r.name}' 루틴(운동 ${exCount}종목)을 삭제할까요?\n삭제하면 되돌릴 수 없어요.`,
+        okText: "삭제",
+        cancelText: "취소",
+        onOk: () => {
+          const next = loadCustomRoutines().filter(x => x.id !== id);
+          saveCustomRoutines(next);
+          openCustomRoutineIds.delete(id);
+          renderRoutines();
+          showToast("루틴을 삭제했어요.");
+        }
+      });
+    }
+
+    /* ---------- 가이드 모달 → 내 루틴에 담기 ---------- */
+    function bindGuideAddEvents() {
+      const panel = document.getElementById("guideAddPanel");
+      if (!panel || panel.dataset.bound) return;
+      panel.dataset.bound = "1";
+      panel.addEventListener("click", (e) => {
+        const chip = e.target.closest(".ga-chip");
+        if (!chip) return;
+        if (chip.dataset.newRoutine === "1") selectGuideAddNewRoutine();
+        else if (chip.dataset.id) selectGuideAddRoutine(chip.dataset.id);
+      });
+    }
+
+    function resetGuideAddUI() {
+      guideAddState = null;
+      const panel = document.getElementById("guideAddPanel");
+      const btn = document.getElementById("guideAddBtn");
+      const done = document.getElementById("guideAddDone");
+      if (panel) {
+        panel.style.display = "none";
+        panel.innerHTML = "";
+      }
+      if (btn) btn.style.display = "";
+      if (done) done.textContent = "";
+    }
+
+    function closeGuideAddPanel() {
+      guideAddState = null;
+      const panel = document.getElementById("guideAddPanel");
+      const btn = document.getElementById("guideAddBtn");
+      if (panel) {
+        panel.style.display = "none";
+        panel.innerHTML = "";
+      }
+      if (btn) btn.style.display = "";
+    }
+
+    function openGuideAddPanel() {
+      if (!guideModalContext) return;
+      const routines = loadCustomRoutines();
+      const done = document.getElementById("guideAddDone");
+      if (done) done.textContent = "";
+      guideAddState = {
+        mode: routines.length ? "existing" : "new",
+        routineId: routines.length ? routines[routines.length - 1].id : "",
+        newName: "",
+        weight: "",
+        reps: "",
+        sets: "",
+        memo: ""
+      };
+      const panel = document.getElementById("guideAddPanel");
+      const btn = document.getElementById("guideAddBtn");
+      if (btn) btn.style.display = "none";
+      if (panel) panel.style.display = "block";
+      renderGuideAddPanel();
+    }
+
+    function selectGuideAddRoutine(id) {
+      if (!guideAddState) return;
+      guideAddState.mode = "existing";
+      guideAddState.routineId = id;
+      renderGuideAddPanel();
+    }
+
+    function selectGuideAddNewRoutine() {
+      if (!guideAddState) return;
+      guideAddState.mode = "new";
+      guideAddState.routineId = "";
+      renderGuideAddPanel();
+      const el = document.getElementById("gaNewName");
+      if (el) el.focus();
+    }
+
+    function onGuideAddInput(field, value) {
+      if (guideAddState) guideAddState[field] = value;
+    }
+
+    function renderGuideAddPanel() {
+      const panel = document.getElementById("guideAddPanel");
+      if (!panel || !guideAddState || !guideModalContext) return;
+      const routines = loadCustomRoutines();
+      const isNew = guideAddState.mode === "new";
+      const chips = routines.map(r => `
+        <button type="button" class="ga-chip ${!isNew && guideAddState.routineId === r.id ? "active" : ""}" data-id="${escapeHtml(r.id)}">
+          <span>${escapeHtml(r.name)}</span>
+          <span class="ga-chip-count">${(r.exercises || []).length}종목</span>
+        </button>
+      `).join("");
+      panel.innerHTML = `
+        <div class="ga-head">
+          <span class="ga-title">⭐ '${escapeHtml(guideModalContext.name)}'을(를) 어디에 담을까요?</span>
+          <button type="button" class="ga-close" onclick="closeGuideAddPanel()" aria-label="닫기">✕</button>
+        </div>
+        <div class="ga-section-label">루틴 선택</div>
+        <div class="ga-chip-row">
+          ${chips}
+          <button type="button" class="ga-chip ga-chip-new ${isNew ? "active" : ""}" data-new-routine="1">
+            <span>＋ 새 루틴으로 바로 만들기</span>
+          </button>
+        </div>
+        ${isNew ? `
+          <div class="ga-section-label">새 루틴 이름 <span class="ga-req">*</span></div>
+          <div class="ga-field ga-field-full">
+            <input type="text" id="gaNewName" maxlength="40" autocomplete="off" value="${escapeHtml(guideAddState.newName)}" placeholder="예: 토요일 등 집중" oninput="onGuideAddInput('newName', this.value)" />
+          </div>
+        ` : ""}
+        <div class="ga-section-label">운동 정보</div>
+        <div class="ga-input-grid">
+          <div class="ga-field">
+            <label for="gaWeight">무게(kg)</label>
+            <input type="number" step="0.5" inputmode="decimal" id="gaWeight" value="${escapeHtml(guideAddState.weight)}" placeholder="60" oninput="onGuideAddInput('weight', this.value)" />
+          </div>
+          <div class="ga-field">
+            <label for="gaReps">횟수</label>
+            <input type="number" inputmode="numeric" id="gaReps" value="${escapeHtml(guideAddState.reps)}" placeholder="10" oninput="onGuideAddInput('reps', this.value)" />
+          </div>
+          <div class="ga-field">
+            <label for="gaSets">세트</label>
+            <input type="number" inputmode="numeric" id="gaSets" value="${escapeHtml(guideAddState.sets)}" placeholder="4" oninput="onGuideAddInput('sets', this.value)" />
+          </div>
+          <div class="ga-field ga-field-full">
+            <label for="gaMemo">메모 (선택)</label>
+            <input type="text" id="gaMemo" maxlength="80" autocomplete="off" value="${escapeHtml(guideAddState.memo)}" placeholder="예: 가슴에 당겨 붙이기" oninput="onGuideAddInput('memo', this.value)" />
+          </div>
+        </div>
+        <div class="ga-actions">
+          <button type="button" class="btn-outline" onclick="closeGuideAddPanel()">취소</button>
+          <button type="button" class="btn" onclick="saveGuideAddToRoutine()">담기</button>
+        </div>
+      `;
+    }
+
+    function saveGuideAddToRoutine() {
+      if (!guideAddState || !guideModalContext) return;
+      const readVal = (id) => {
+        const el = document.getElementById(id);
+        return el ? el.value : "";
+      };
+      const weight = String(readVal("gaWeight")).trim();
+      const reps = String(readVal("gaReps")).trim();
+      const sets = String(readVal("gaSets")).trim();
+      const memo = String(readVal("gaMemo")).trim().slice(0, 100);
+      const routines = loadCustomRoutines();
+      const entry = {
+        name: guideModalContext.name,
+        cat: guideModalContext.cat || findExerciseCategory(guideModalContext.name),
+        weight,
+        reps,
+        sets,
+        memo
+      };
+      let target = null;
+      if (guideAddState.mode === "new") {
+        const newName = String(readVal("gaNewName")).trim();
+        if (!newName) {
+          showToast("새 루틴 이름을 입력해 주세요.");
+          const el = document.getElementById("gaNewName");
+          if (el) el.focus();
+          return;
+        }
+        const now = new Date().toISOString();
+        target = {
+          id: genRoutineId(routines),
+          name: newName.slice(0, 60),
+          memo: "",
+          exercises: [entry],
+          createdAt: now,
+          updatedAt: now
+        };
+        routines.push(target);
+      } else {
+        target = routines.find(r => r.id === guideAddState.routineId);
+        if (!target) {
+          showToast("루틴을 찾을 수 없어요. 다시 선택해 주세요.");
+          return;
+        }
+        if (!Array.isArray(target.exercises)) target.exercises = [];
+        target.exercises.push(entry);
+        target.updatedAt = new Date().toISOString();
+      }
+      saveCustomRoutines(routines);
+      openCustomRoutineIds.add(target.id);
+      renderRoutines();
+      const done = document.getElementById("guideAddDone");
+      if (done) done.textContent = `✅ ${routineToastName(target.name)}에 담았어요! (${(target.exercises || []).length}종목)`;
+      closeGuideAddPanel();
+      showToast(`${routineToastName(target.name)}에 담았어요!`);
     }
 
     function render() {
