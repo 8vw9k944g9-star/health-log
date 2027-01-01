@@ -1009,7 +1009,91 @@
       font-weight: 800;
       color: #475569;
     }
-  </style>
+  
+    /* 부위별 접기/펼치기 아코디언 */
+    .acc-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      margin: 0 0 10px;
+    }
+    .acc-tool-btn {
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      background: rgba(16, 185, 129, 0.08);
+      color: #047857;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .acc-group {
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      background: #ffffff;
+      margin-bottom: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .acc-group.open {
+      border-color: rgba(16, 185, 129, 0.48);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.11);
+    }
+    .acc-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 16px;
+      background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+      border: 0;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+    .acc-group.open .acc-header {
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.18);
+    }
+    .acc-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .acc-emoji {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+    .acc-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .acc-chevron {
+      display: inline-block;
+      font-size: 0.92rem;
+      color: #64748b;
+      transition: transform 0.2s ease;
+    }
+    .acc-group.open .acc-chevron {
+      transform: rotate(180deg);
+      color: #059669;
+    }
+    .acc-body {
+      display: none;
+      padding: 12px 12px 10px;
+      background: #ffffff;
+    }
+    .acc-group.open .acc-body {
+      display: block;
+    }
+</style>
 </head>
 <body>
   <header>
@@ -2424,6 +2508,50 @@
       }).join("");
     }
 
+
+    const PART_ICONS = {
+      "하체 운동": "🦵",
+      "가슴 운동": "🏋️",
+      "등 운동": "🔙",
+      "어깨 운동": "🛡️",
+      "팔 · 복근": "💪",
+      "유산소": "🏃"
+    };
+    const openWorkoutCats = new Set();
+    const openGuideCats = new Set();
+
+    function toggleWorkoutCat(catTitle) {
+      if (openWorkoutCats.has(catTitle)) openWorkoutCats.delete(catTitle);
+      else openWorkoutCats.add(catTitle);
+      const grp = document.querySelector(`.acc-group[data-acc-workout="${CSS.escape(catTitle)}"]`);
+      if (grp) grp.classList.toggle("open", openWorkoutCats.has(catTitle));
+    }
+
+    function toggleGuideCat(catTitle) {
+      if (openGuideCats.has(catTitle)) openGuideCats.delete(catTitle);
+      else openGuideCats.add(catTitle);
+      const grp = document.querySelector(`.acc-group[data-acc-guide="${CSS.escape(catTitle)}"]`);
+      if (grp) grp.classList.toggle("open", openGuideCats.has(catTitle));
+    }
+
+    function setAllWorkoutCats(expand) {
+      openWorkoutCats.clear();
+      document.querySelectorAll('.acc-group[data-acc-workout]').forEach(grp => {
+        const name = grp.dataset.accWorkout;
+        if (expand) openWorkoutCats.add(name);
+        grp.classList.toggle("open", expand);
+      });
+    }
+
+    function setAllGuideCats(expand) {
+      openGuideCats.clear();
+      document.querySelectorAll('.acc-group[data-acc-guide]').forEach(grp => {
+        const name = grp.dataset.accGuide;
+        if (expand) openGuideCats.add(name);
+        grp.classList.toggle("open", expand);
+      });
+    }
+
     function bindGuideEvents() {
       const container = document.getElementById("guideContainer");
       if (!container || container.dataset.bound) return;
@@ -2488,14 +2616,29 @@
 
       const s = computeDaySummary(db, selectedDate);
       document.getElementById("workoutTotalBadge").textContent = `${s.workoutCnt}개 완료`;
-      document.getElementById("workoutContainer").innerHTML = categories.map(cat => {
+      document.getElementById("workoutContainer").innerHTML = `
+        <div class="acc-toolbar">
+          <button type="button" class="acc-tool-btn" onclick="setAllWorkoutCats(true)">모두 펼치기</button>
+          <button type="button" class="acc-tool-btn" onclick="setAllWorkoutCats(false)">모두 접기</button>
+        </div>
+      ` + categories.map(cat => {
         const doneCount = cat.items.filter(item => day.workouts[`${cat.title}:${item}`]?.checked).length;
+        const isOpen = openWorkoutCats.has(cat.title);
+        const emoji = PART_ICONS[cat.title] || "🔥";
+        const safeCatJs = escapeHtml(cat.title).replace(/'/g, "&#39;");
         return `
-          <div class="workout-group">
-            <div class="workout-group-title">
-              <span>${escapeHtml(cat.title)}</span>
-              <span class="badge ${doneCount > 0 ? "done" : ""}">${doneCount}/${cat.items.length}</span>
-            </div>
+          <div class="acc-group ${isOpen ? "open" : ""}" data-acc-workout="${escapeHtml(cat.title)}">
+            <button type="button" class="acc-header" onclick="toggleWorkoutCat('${safeCatJs}')">
+              <span class="acc-title-wrap">
+                <span class="acc-emoji">${emoji}</span>
+                <span>${escapeHtml(cat.title)}</span>
+              </span>
+              <span class="acc-right">
+                <span class="badge ${doneCount > 0 ? "done" : ""}">${doneCount}/${cat.items.length}</span>
+                <span class="acc-chevron">▾</span>
+              </span>
+            </button>
+            <div class="acc-body">
             ${cat.items.map(item => {
               const key = `${cat.title}:${item}`;
               const safeKey = escapeHtml(key);
@@ -2556,6 +2699,7 @@
                 `;
               }
             }).join("")}
+            </div>
           </div>
         `;
       }).join("");
@@ -2565,11 +2709,29 @@
       renderCompare(db);
 
       const customMap = db.customGuides || {};
-      document.getElementById("guideContainer").innerHTML = categories.map(cat => {
+      document.getElementById("guideContainer").innerHTML = `
+        <div class="acc-toolbar">
+          <button type="button" class="acc-tool-btn" onclick="setAllGuideCats(true)">모두 펼치기</button>
+          <button type="button" class="acc-tool-btn" onclick="setAllGuideCats(false)">모두 접기</button>
+        </div>
+      ` + categories.map(cat => {
         const customNames = new Set((customMap[cat.title] || []).map(g => g.name));
+        const isOpen = openGuideCats.has(cat.title);
+        const emoji = PART_ICONS[cat.title] || "📘";
+        const safeCatJs = escapeHtml(cat.title).replace(/'/g, "&#39;");
         return `
-          <div class="workout-group">
-            <div class="workout-group-title"><span>${escapeHtml(cat.title)}</span></div>
+          <div class="acc-group ${isOpen ? "open" : ""}" data-acc-guide="${escapeHtml(cat.title)}">
+            <button type="button" class="acc-header" onclick="toggleGuideCat('${safeCatJs}')">
+              <span class="acc-title-wrap">
+                <span class="acc-emoji">${emoji}</span>
+                <span>${escapeHtml(cat.title)}</span>
+              </span>
+              <span class="acc-right">
+                <span class="badge">${cat.items.length}개</span>
+                <span class="acc-chevron">▾</span>
+              </span>
+            </button>
+            <div class="acc-body">
             <div class="guide-chip-list">
               ${cat.items.map(name => {
                 const isCustom = customNames.has(name);
@@ -2580,6 +2742,7 @@
                   </button>
                 `;
               }).join("")}
+            </div>
             </div>
           </div>
         `;
