@@ -2961,6 +2961,87 @@
     .acc-group.open .acc-chevron { color: #00d4ff !important; }
     .acc-body { background: transparent !important; }
 
+    /* ── 운동 탭 실시간 검색창 (블루 네온 블랙 3D) ── */
+    .workout-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      padding: 0 10px 0 12px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, rgba(15, 27, 52, 0.92) 0%, rgba(5, 10, 22, 0.96) 100%) !important;
+      border: 1.5px solid rgba(0, 212, 255, 0.32) !important;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.50), 0 0 16px rgba(0, 212, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 -2px 0 rgba(0, 0, 0, 0.35) !important;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .workout-search-box:focus-within {
+      border-color: #00d4ff !important;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 22px rgba(0, 212, 255, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -2px 0 rgba(0, 0, 0, 0.35) !important;
+    }
+    .workout-search-icon {
+      font-size: 0.95rem;
+      line-height: 1;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.55));
+    }
+    #workoutSearchInput {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 100%;
+      margin: 0 !important;
+      padding: 0 4px !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: #f0f6ff !important;
+      font-size: 0.92rem !important;
+      font-weight: 600;
+      outline: none !important;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    #workoutSearchInput:focus {
+      border: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+    #workoutSearchInput::placeholder { color: #6b83a8 !important; font-weight: 500; }
+    #workoutSearchInput::-webkit-search-cancel-button,
+    #workoutSearchInput::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+    .workout-search-clear {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 212, 255, 0.42) !important;
+      background: rgba(0, 212, 255, 0.12) !important;
+      color: #9fe8ff !important;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1;
+      padding: 0;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .workout-search-clear.show { display: inline-flex; }
+    .workout-search-clear:active { background: rgba(0, 212, 255, 0.26) !important; }
+    .workout-search-empty {
+      padding: 22px 12px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #8da4c8 !important;
+      border: 1px dashed rgba(56, 189, 248, 0.28);
+      border-radius: 14px;
+      background: rgba(6, 12, 26, 0.55);
+    }
+
     /* ── 나만의 루틴 ── */
     .r-sub-note { color: #8da4c8 !important; }
     .routine-note-box { background: rgba(6, 12, 26, 0.70) !important; border-color: rgba(56, 189, 248, 0.16) !important; color: #c7d7ee !important; }
@@ -3848,6 +3929,13 @@
         <div class="card-title">
           <span>날짜별 운동 기록</span>
           <span class="badge done" id="workoutTotalBadge">0개 완료</span>
+        </div>
+        <div class="workout-search-box" role="search">
+          <span class="workout-search-icon" aria-hidden="true">🔍</span>
+          <input id="workoutSearchInput" type="search" autocomplete="off" spellcheck="false"
+            placeholder="운동 검색 (예: 벤치, 스쿼트, 로우)" aria-label="운동 검색"
+            oninput="onWorkoutSearchInput(this.value)" />
+          <button type="button" id="workoutSearchClear" class="workout-search-clear" aria-label="검색어 지우기" onclick="clearWorkoutSearch()">×</button>
         </div>
         <div id="workoutContainer"></div>
         <button type="button" class="btn-complete" onclick="completeWorkout()">✅ 오늘 운동 완료</button>
@@ -5769,10 +5857,67 @@
     const openWorkoutCats = new Set();
     const openGuideCats = new Set();
 
+    /* ============================================================
+       🔍 운동 탭 실시간 검색 상태 (화면 필터 전용)
+       - 검색 중에는 openWorkoutCats를 건드리지 않아서
+         검색어를 지우면 원래 펼침 상태 그대로 복원됨
+       ============================================================ */
+    let workoutSearchQuery = "";
+    const WORKOUT_SEARCH_EMPTY_TEXT = {
+      ko: "검색 결과가 없어요.",
+      en: "No matching exercises.",
+      ja: "該当する種目がありません。",
+      zh: "没有匹配的动作。"
+    };
+
+    function normalizeWorkoutSearchText(text) {
+      return String(text == null ? "" : text).toLowerCase().replace(/\s+/g, "");
+    }
+
+    function isWorkoutSearchActive() {
+      return normalizeWorkoutSearchText(workoutSearchQuery).length > 0;
+    }
+
+    function getWorkoutSearchEmptyText() {
+      const lang = document.documentElement.getAttribute("data-hl-lang") || "ko";
+      return WORKOUT_SEARCH_EMPTY_TEXT[lang] || WORKOUT_SEARCH_EMPTY_TEXT.ko;
+    }
+
+    function updateWorkoutSearchClearBtn() {
+      const btn = document.getElementById("workoutSearchClear");
+      if (btn) btn.classList.toggle("show", String(workoutSearchQuery || "").length > 0);
+    }
+
+    function renderWorkoutSectionOnly() {
+      const db = loadDB();
+      const categories = getCategories(db);
+      const day = getDayData(db, selectedDate);
+      renderWorkoutList(db, categories, day);
+    }
+
+    function onWorkoutSearchInput(value) {
+      workoutSearchQuery = value || "";
+      updateWorkoutSearchClearBtn();
+      renderWorkoutSectionOnly();
+    }
+
+    function clearWorkoutSearch() {
+      workoutSearchQuery = "";
+      const input = document.getElementById("workoutSearchInput");
+      if (input) input.value = "";
+      updateWorkoutSearchClearBtn();
+      renderWorkoutSectionOnly();
+    }
+
     function toggleWorkoutCat(catTitle) {
+      const grp = document.querySelector(`.acc-group[data-acc-workout="${CSS.escape(catTitle)}"]`);
+      if (isWorkoutSearchActive()) {
+        // 검색 중에는 화면만 접기/펴기 (원래 openWorkoutCats 상태는 보존)
+        if (grp) grp.classList.toggle("open");
+        return;
+      }
       if (openWorkoutCats.has(catTitle)) openWorkoutCats.delete(catTitle);
       else openWorkoutCats.add(catTitle);
-      const grp = document.querySelector(`.acc-group[data-acc-workout="${CSS.escape(catTitle)}"]`);
       if (grp) grp.classList.toggle("open", openWorkoutCats.has(catTitle));
     }
 
@@ -5784,6 +5929,11 @@
     }
 
     function setAllWorkoutCats(expand) {
+      if (isWorkoutSearchActive()) {
+        // 검색 중에는 화면 표시만 접기/펴기 (원래 openWorkoutCats 상태는 보존 → 검색어 지우면 그대로 복원)
+        document.querySelectorAll('.acc-group[data-acc-workout]').forEach(grp => grp.classList.toggle("open", expand));
+        return;
+      }
       openWorkoutCats.clear();
       document.querySelectorAll('.acc-group[data-acc-workout]').forEach(grp => {
         const name = grp.dataset.accWorkout;
@@ -6892,80 +7042,37 @@
       showToast("기본 목표로 되돌렸어요");
     }
 
-    function render() {
-      const db = loadDB();
-      const categories = getCategories(db);
-      renderWeekStrip(db);
-      updateYearBanners();
-      const day = getDayData(db, selectedDate);
-
-      let sumP = 0, sumC = 0, sumCarb = 0, sumFat = 0;
-      const icons = { 아침: "🌅", 점심: "☀️", 저녁: "🌙" };
-      document.getElementById("mealSections").innerHTML = MEAL_SLOTS.map(slot => {
-        const list = day.meals[slot] || [];
-        let slotP = 0, slotC = 0, slotCarb = 0, slotFat = 0;
-        list.forEach(m => {
-          const mac = getMealMacros(m);
-          slotP += mac.protein;
-          slotC += mac.kcal;
-          slotCarb += mac.carbs;
-          slotFat += mac.fat;
-        });
-        sumP += slotP;
-        sumC += slotC;
-        sumCarb += slotCarb;
-        sumFat += slotFat;
-        const itemsHtml = list.length === 0
-          ? `<div class="empty">기록된 ${slot} 식단이 없습니다.</div>`
-          : list.map(m => {
-              const mac = getMealMacros(m);
-              const breakdown = getMealBreakdown(m);
-              const detailLine = breakdown.length
-                ? `<div class="meal-meta">${escapeHtml(breakdown.join(" + "))}</div>`
-                : "";
-              return `
-                <div class="meal-item">
-                  <div>
-                    <div class="meal-name">${escapeHtml(m.name)}</div>
-                    ${macroBadgesHtml(mac, { label: "합계" })}
-                    ${detailLine}
-                  </div>
-                  <button type="button" class="del-btn" onclick="deleteMeal('${slot}', ${Number(m.id)})">삭제</button>
-                </div>
-              `;
-            }).join("");
-        return `
-          <div class="meal-section">
-            <div class="meal-section-head">
-              <span>${icons[slot]} ${slot}</span>
-              <span class="macro-row inline compact">
-                <span class="mb carbs">탄 ${round1(slotCarb)}g</span>
-                <span class="mb protein">단 ${round1(slotP)}g</span>
-                <span class="mb fat">지 ${round1(slotFat)}g</span>
-                <span class="mb kcal">${Math.round(slotC)}kcal</span>
-              </span>
-            </div>
-            ${itemsHtml}
-          </div>
-        `;
-      }).join("");
-      document.getElementById("totalProtein").textContent = round1(sumP);
-      document.getElementById("totalCalories").textContent = Math.round(sumC);
-      const totalCarbsEl = document.getElementById("totalCarbs");
-      const totalFatEl = document.getElementById("totalFat");
-      if (totalCarbsEl) totalCarbsEl.textContent = round1(sumCarb);
-      if (totalFatEl) totalFatEl.textContent = round1(sumFat);
-
+    /* ============================================================
+       🔍 운동 탭 실시간 검색 (화면 표시만 필터 · db/기록/타이머 무변경)
+       ============================================================ */
+    function renderWorkoutList(db, categories, day) {
       const s = computeDaySummary(db, selectedDate);
-      document.getElementById("workoutTotalBadge").textContent = `${s.workoutCnt}개 완료`;
-      document.getElementById("workoutContainer").innerHTML = `
+      const badgeEl = document.getElementById("workoutTotalBadge");
+      if (badgeEl) badgeEl.textContent = `${s.workoutCnt}개 완료`;
+      const containerEl = document.getElementById("workoutContainer");
+      if (!containerEl) return;
+
+      /* 검색어가 있으면 화면에 보여 줄 부위/운동만 추림 (db·기록·타이머는 그대로) */
+      const searchQ = normalizeWorkoutSearchText(workoutSearchQuery);
+      const searching = searchQ.length > 0;
+      const visibleCats = searching
+        ? categories.map(cat => {
+            const titleHit = normalizeWorkoutSearchText(cat.title).includes(searchQ);
+            const matchedItems = titleHit
+              ? cat.items
+              : cat.items.filter(item => normalizeWorkoutSearchText(item).includes(searchQ));
+            return { ...cat, items: matchedItems };
+          }).filter(cat => cat.items.length > 0)
+        : categories;
+
+      const bodyHtml = `
         <div class="acc-toolbar">
           <button type="button" class="acc-tool-btn" onclick="setAllWorkoutCats(true)">모두 펼치기</button>
           <button type="button" class="acc-tool-btn" onclick="setAllWorkoutCats(false)">모두 접기</button>
         </div>
-      ` + categories.map(cat => {
+      ` + visibleCats.map(cat => {
         const doneCount = cat.items.filter(item => day.workouts[`${cat.title}:${item}`]?.checked).length;
-        const isOpen = openWorkoutCats.has(cat.title);
+        const isOpen = searching ? true : openWorkoutCats.has(cat.title);
         const emoji = PART_ICONS[cat.title] || "🔥";
         const safeCatJs = escapeHtml(cat.title).replace(/'/g, "&#39;");
         return `
@@ -7045,6 +7152,79 @@
           </div>
         `;
       }).join("");
+
+      const emptyHtml = (searching && visibleCats.length === 0)
+        ? `<div class="workout-search-empty">${escapeHtml(getWorkoutSearchEmptyText())}</div>`
+        : "";
+
+      containerEl.innerHTML = bodyHtml + emptyHtml;
+    }
+
+    function render() {
+      const db = loadDB();
+      const categories = getCategories(db);
+      renderWeekStrip(db);
+      updateYearBanners();
+      const day = getDayData(db, selectedDate);
+
+      let sumP = 0, sumC = 0, sumCarb = 0, sumFat = 0;
+      const icons = { 아침: "🌅", 점심: "☀️", 저녁: "🌙" };
+      document.getElementById("mealSections").innerHTML = MEAL_SLOTS.map(slot => {
+        const list = day.meals[slot] || [];
+        let slotP = 0, slotC = 0, slotCarb = 0, slotFat = 0;
+        list.forEach(m => {
+          const mac = getMealMacros(m);
+          slotP += mac.protein;
+          slotC += mac.kcal;
+          slotCarb += mac.carbs;
+          slotFat += mac.fat;
+        });
+        sumP += slotP;
+        sumC += slotC;
+        sumCarb += slotCarb;
+        sumFat += slotFat;
+        const itemsHtml = list.length === 0
+          ? `<div class="empty">기록된 ${slot} 식단이 없습니다.</div>`
+          : list.map(m => {
+              const mac = getMealMacros(m);
+              const breakdown = getMealBreakdown(m);
+              const detailLine = breakdown.length
+                ? `<div class="meal-meta">${escapeHtml(breakdown.join(" + "))}</div>`
+                : "";
+              return `
+                <div class="meal-item">
+                  <div>
+                    <div class="meal-name">${escapeHtml(m.name)}</div>
+                    ${macroBadgesHtml(mac, { label: "합계" })}
+                    ${detailLine}
+                  </div>
+                  <button type="button" class="del-btn" onclick="deleteMeal('${slot}', ${Number(m.id)})">삭제</button>
+                </div>
+              `;
+            }).join("");
+        return `
+          <div class="meal-section">
+            <div class="meal-section-head">
+              <span>${icons[slot]} ${slot}</span>
+              <span class="macro-row inline compact">
+                <span class="mb carbs">탄 ${round1(slotCarb)}g</span>
+                <span class="mb protein">단 ${round1(slotP)}g</span>
+                <span class="mb fat">지 ${round1(slotFat)}g</span>
+                <span class="mb kcal">${Math.round(slotC)}kcal</span>
+              </span>
+            </div>
+            ${itemsHtml}
+          </div>
+        `;
+      }).join("");
+      document.getElementById("totalProtein").textContent = round1(sumP);
+      document.getElementById("totalCalories").textContent = Math.round(sumC);
+      const totalCarbsEl = document.getElementById("totalCarbs");
+      const totalFatEl = document.getElementById("totalFat");
+      if (totalCarbsEl) totalCarbsEl.textContent = round1(sumCarb);
+      if (totalFatEl) totalFatEl.textContent = round1(sumFat);
+
+      renderWorkoutList(db, categories, day);
 
       renderSummaryOnly(db);
       renderCalendar(db);
@@ -8595,6 +8775,7 @@
 
     initRestTimer();
     render();
+    updateWorkoutSearchClearBtn();
     bindCoachEvents();
     coachInit();
     initCloudAuth();
@@ -8707,6 +8888,24 @@
         tabCoach: { ko: "뚜비코치", en: "Coach", ja: "コーチ", zh: "教练" },
         restIdle: { ko: "⏱️ 휴식", en: "⏱️ Rest", ja: "⏱️ 休憩", zh: "⏱️ 休息" },
         calRest: { ko: "휴식", en: "Rest", ja: "休養", zh: "休息" },
+        workoutSearchPlaceholder: {
+          ko: "운동 검색 (예: 벤치, 스쿼트, 로우)",
+          en: "Search exercises...",
+          ja: "種目を検索...",
+          zh: "搜索动作..."
+        },
+        workoutSearchClear: {
+          ko: "검색어 지우기",
+          en: "Clear search",
+          ja: "検索語を消去",
+          zh: "清除搜索"
+        },
+        workoutSearchEmpty: {
+          ko: "검색 결과가 없어요.",
+          en: "No matching exercises.",
+          ja: "該当する種目がありません。",
+          zh: "没有匹配的动作。"
+        },
         loadToWorkout: {
           ko: "▶ 오늘 운동으로 불러오기",
           en: "▶ Load to Workout",
@@ -8928,6 +9127,20 @@
         }
       }
 
+      /* ---------- 운동 탭 검색창 (placeholder · 빈 안내) ---------- */
+      function applyWorkoutSearchTexts(lang) {
+        var inp = $("workoutSearchInput");
+        if (inp) {
+          inp.placeholder = t("workoutSearchPlaceholder", lang);
+          inp.setAttribute("aria-label", t("workoutSearchPlaceholder", lang));
+        }
+        var clearBtn = $("workoutSearchClear");
+        if (clearBtn) clearBtn.setAttribute("aria-label", t("workoutSearchClear", lang));
+        document.querySelectorAll(".workout-search-empty").forEach(function (el) {
+          setText(el, t("workoutSearchEmpty", lang));
+        });
+      }
+
       /* ---------- 나의 루틴: '오늘 운동으로 불러오기' 버튼 라벨 ---------- */
       function applyRoutineTexts(lang) {
         document.querySelectorAll("#customRoutineContainer [data-i18n='loadToWorkout']").forEach(function (el) {
@@ -8948,6 +9161,7 @@
           applyCoachTexts(currentLang);
           applyRestFab(currentLang);
           applyCalendarTexts(currentLang);
+          applyWorkoutSearchTexts(currentLang);
           applyRoutineTexts(currentLang);
         } catch (e) {}
       }
@@ -8975,6 +9189,7 @@
       wrapGlobal("updateCloudUI", function () { applyChromeTexts(currentLang); });
       wrapGlobal("renderRestTimerUI", function () { applyRestFab(currentLang); });
       wrapGlobal("renderCalendar", function () { applyCalendarTexts(currentLang); });
+      wrapGlobal("renderWorkoutList", function () { applyWorkoutSearchTexts(currentLang); });
       wrapGlobal("renderRoutines", function () { applyRoutineTexts(currentLang); });
       wrapGlobal("renderCoachMessages", function () { applyCoachTexts(currentLang); });
       wrapGlobal("coachInit", function () { applyCoachTexts(currentLang); });
