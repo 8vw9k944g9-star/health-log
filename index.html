@@ -1562,6 +1562,264 @@
       .ga-field input { font-size: 12px; padding: 7px 4px; }
     }
   </style>
+  <style id="rest-timer-style">
+    /* ⏱️ 세트 간 휴식 타이머 — 플로팅 알약(#restTimerFab) + 확장 바(#restTimerPanel) */
+    :root { --tab-bar-height: 68px; }
+    body { padding-bottom: 150px; }
+    .toast { max-width: calc(100vw - 24px); white-space: normal; text-align: center; line-height: 1.35; }
+
+    #restTimerFab {
+      position: fixed;
+      bottom: calc(var(--tab-bar-height, 68px) + 14px);
+      right: 14px;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: linear-gradient(135deg, #34d399 0%, #10b981 45%, #059669 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.16s ease, opacity 0.2s ease, box-shadow 0.2s ease, padding 0.2s ease, background 0.2s ease;
+      font-variant-numeric: tabular-nums;
+    }
+    #restTimerFab:active { transform: scale(0.94); }
+    #restTimerFab .rt-fab-dot {
+      display: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #ffffff;
+      animation: rtDotPulse 1.3s ease-out infinite;
+      flex-shrink: 0;
+    }
+    #restTimerFab.running { padding: 0 17px 0 13px; font-size: 17px; letter-spacing: 0.02em; }
+    #restTimerFab.running .rt-fab-dot { display: inline-block; }
+    #restTimerFab.paused {
+      background: linear-gradient(135deg, #a3b8ae 0%, #8ba398 100%);
+      box-shadow: 0 6px 18px rgba(100, 116, 139, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    #restTimerFab.paused .rt-fab-dot { animation: none; opacity: 0.65; }
+    #restTimerFab.panel-open { opacity: 0; pointer-events: none; transform: translateY(10px) scale(0.9); }
+    #restTimerFab.finished { animation: rtFlash 0.72s ease-in-out 4; }
+    @keyframes rtDotPulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.75); opacity: 1; }
+      70% { box-shadow: 0 0 0 7px rgba(255, 255, 255, 0); opacity: 0.55; }
+      100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); opacity: 1; }
+    }
+    @keyframes rtFlash {
+      0%, 100% { transform: scale(1); box-shadow: 0 8px 22px rgba(16, 185, 129, 0.36); }
+      25%, 75% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(52, 211, 153, 0.28), 0 8px 28px rgba(16, 185, 129, 0.65); background: linear-gradient(135deg, #6ee7b7 0%, #34d399 45%, #10b981 100%); }
+      50% { transform: scale(1); }
+    }
+
+    #restTimerPanel {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--tab-bar-height, 68px) + 14px);
+      width: min(540px, calc(100% - 20px));
+      z-index: 46;
+      padding: 13px 14px 14px;
+      border-radius: 22px;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.9) 0%, rgba(236, 253, 245, 0.88) 48%, rgba(209, 250, 229, 0.86) 100%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      backdrop-filter: blur(24px) saturate(185%);
+      box-shadow: 0 18px 46px rgba(5, 150, 105, 0.26), 0 2px 8px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      font-family: inherit;
+      color: #064e3b;
+      transform: translate(-50%, 16px) scale(0.96);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, visibility 0.2s ease;
+    }
+    #restTimerPanel.open {
+      transform: translate(-50%, 0) scale(1);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .rt-head { display: flex; align-items: center; gap: 8px; }
+    .rt-title { font-size: 13px; font-weight: 800; color: #065f46; letter-spacing: -0.01em; }
+    .rt-status {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.13);
+      color: #047857;
+      white-space: nowrap;
+    }
+    .rt-status.running { background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; }
+    .rt-status.done { background: rgba(251, 191, 36, 0.24); color: #92400e; }
+    .rt-collapse {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      background: rgba(255, 255, 255, 0.72);
+      color: #047857;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 0;
+    }
+    .rt-collapse:active { transform: scale(0.92); }
+
+    .rt-time-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 4px 2px 9px; }
+    .rt-time {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: #047857;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 2px 12px rgba(16, 185, 129, 0.18);
+      transition: color 0.2s ease;
+    }
+    .rt-time.paused { color: #64748b; text-shadow: none; }
+    .rt-time.done { color: #d97706; text-shadow: 0 2px 12px rgba(245, 158, 11, 0.25); animation: rtTimeBlink 0.7s ease-in-out 4; }
+    @keyframes rtTimeBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.05); }
+    }
+    .rt-sub { font-size: 11px; font-weight: 700; color: #4b7a68; text-align: right; line-height: 1.45; }
+    .rt-sub strong { color: #047857; font-weight: 800; }
+
+    .rt-controls { display: grid; grid-template-columns: 1fr 1.55fr 1fr 1.05fr; gap: 6px; }
+    .rt-btn {
+      height: 40px;
+      border-radius: 13px;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      background: rgba(255, 255, 255, 0.78);
+      color: #047857;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      padding: 0 4px;
+      white-space: nowrap;
+      transition: transform 0.12s ease, background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .rt-btn:active { transform: scale(0.95); }
+    .rt-btn.primary {
+      border-color: transparent;
+      background: linear-gradient(135deg, #34d399 0%, #10b981 45%, #059669 100%);
+      color: #ffffff;
+      font-size: 13.5px;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.34);
+    }
+    .rt-btn.primary.pause {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.3);
+    }
+
+    .rt-progress {
+      position: relative;
+      height: 9px;
+      border-radius: 999px;
+      margin: 11px 0 12px;
+      background: rgba(16, 185, 129, 0.13);
+      overflow: hidden;
+      box-shadow: inset 0 1px 2px rgba(6, 95, 70, 0.12);
+    }
+    .rt-progress-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6ee7b7 0%, #34d399 35%, #10b981 70%, #059669 100%);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
+      transition: width 0.22s linear, background 0.2s ease;
+    }
+    .rt-progress-fill.done { background: linear-gradient(90deg, #fde68a, #f59e0b); box-shadow: 0 0 10px rgba(245, 158, 11, 0.4); }
+
+    .rt-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .rt-presets { display: flex; gap: 6px; flex: 1 1 auto; min-width: 0; }
+    .rt-preset {
+      flex: 1 1 0;
+      height: 34px;
+      padding: 0 4px;
+      border-radius: 11px;
+      border: 1px solid rgba(16, 185, 129, 0.24);
+      background: rgba(255, 255, 255, 0.72);
+      color: #065f46;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.12s ease, background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .rt-preset:active { transform: scale(0.95); }
+    .rt-preset.active {
+      border-color: transparent;
+      color: #ffffff;
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.32);
+    }
+    .rt-auto-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 11px;
+      border: 1px dashed rgba(16, 185, 129, 0.4);
+      background: rgba(255, 255, 255, 0.55);
+      color: #4b7a68;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .rt-auto-chip .rt-switch {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 18px;
+      border-radius: 999px;
+      padding: 0 5px;
+      background: #cbd5e1;
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      transition: background 0.16s ease;
+    }
+    .rt-auto-chip.on { border-style: solid; border-color: rgba(16, 185, 129, 0.35); background: rgba(236, 253, 245, 0.9); color: #047857; }
+    .rt-auto-chip.on .rt-switch { background: linear-gradient(135deg, #34d399, #059669); }
+
+    @media (max-width: 360px) {
+      .rt-time { font-size: 36px; }
+      .rt-btn { font-size: 11.5px; height: 38px; }
+      .rt-btn.primary { font-size: 12.5px; }
+      .rt-preset { font-size: 11px; }
+      .rt-auto-chip { font-size: 10px; padding: 0 8px; }
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -1952,6 +2210,42 @@
       <span class="icon">🧭</span><span>가이드</span>
     </button>
   </nav>
+
+  <!-- ⏱️ 세트 간 휴식 타이머: 미니 플로팅 알약 + 확장 바 -->
+  <button type="button" id="restTimerFab" aria-label="세트 간 휴식 타이머 열기" aria-expanded="false" aria-controls="restTimerPanel">
+    <span class="rt-fab-dot" aria-hidden="true"></span>
+    <span id="restTimerFabLabel">⏱️ 휴식</span>
+  </button>
+
+  <div id="restTimerPanel" role="dialog" aria-label="세트 간 휴식 타이머" aria-hidden="true">
+    <div class="rt-head">
+      <span class="rt-title">⏱️ 세트 간 휴식</span>
+      <span class="rt-status" id="restTimerStatus">준비됨</span>
+      <button type="button" class="rt-collapse" onclick="collapseRestTimer()" aria-label="타이머 접기" title="접기">—</button>
+    </div>
+    <div class="rt-time-row">
+      <div class="rt-time" id="restTimerDisplay">01:30</div>
+      <div class="rt-sub" id="restTimerSub">90초 휴식 · 시작을 누르세요</div>
+    </div>
+    <div class="rt-controls">
+      <button type="button" class="rt-btn" onclick="adjustRestTimer(-15)" aria-label="15초 줄이기">-15s</button>
+      <button type="button" class="rt-btn primary" id="restTimerToggleBtn" onclick="toggleRestTimer()">▶ 시작</button>
+      <button type="button" class="rt-btn" onclick="adjustRestTimer(15)" aria-label="15초 늘리기">+15s</button>
+      <button type="button" class="rt-btn" onclick="resetRestTimer()">초기화</button>
+    </div>
+    <div class="rt-progress" aria-hidden="true"><div class="rt-progress-fill" id="restTimerProgress"></div></div>
+    <div class="rt-foot">
+      <div class="rt-presets" id="restTimerPresets">
+        <button type="button" class="rt-preset" data-sec="60" onclick="setRestPreset(60)">60초</button>
+        <button type="button" class="rt-preset" data-sec="90" onclick="setRestPreset(90)">90초</button>
+        <button type="button" class="rt-preset" data-sec="120" onclick="setRestPreset(120)">120초</button>
+        <button type="button" class="rt-preset" data-sec="180" onclick="setRestPreset(180)">180초</button>
+      </div>
+      <button type="button" class="rt-auto-chip" id="restTimerAutoChip" role="switch" aria-checked="true" onclick="toggleAutoStartRest()" title="운동 세트를 추가하면 마지막 휴식 시간으로 자동 시작">
+        <span>자동 시작</span><span class="rt-switch" id="restTimerAutoSwitch">ON</span>
+      </button>
+    </div>
+  </div>
 
   <script>
     const MEAL_SLOTS = ["아침", "점심", "저녁"];
@@ -2690,9 +2984,11 @@
     function toggleWorkoutCheck(key, type) {
       const db = loadDB();
       const day = getDayData(db, selectedDate);
+      let strengthJustChecked = false;
       if (type === "strength") {
         const cur = normalizeStrengthEntry(day.workouts[key]);
         cur.checked = !cur.checked;
+        strengthJustChecked = cur.checked;
         day.workouts[key] = cur;
       } else {
         const cur = day.workouts[key] || { checked: false, km: "", kcal: "" };
@@ -2702,6 +2998,7 @@
       }
       saveDB(db);
       render();
+      if (strengthJustChecked && typeof maybeAutoStartRest === "function") maybeAutoStartRest();
     }
 
     function syncWorkoutCardUI(db, key) {
@@ -2739,6 +3036,7 @@
     function updateStrengthField(key, idx, field, value) {
       const db = loadDB();
       const day = getDayData(db, selectedDate);
+      const wasChecked = Boolean(day.workouts[key] && day.workouts[key].checked);
       const cur = normalizeStrengthEntry(day.workouts[key]);
       if (!cur.records[idx]) cur.records[idx] = { weight: "", reps: "", sets: "" };
       cur.records[idx][field] = value;
@@ -2746,6 +3044,8 @@
       day.workouts[key] = cur;
       saveDB(db);
       syncWorkoutCardUI(db, key);
+      // 빈 카드에 첫 세트 값을 입력해 "저장"되는 순간 → 휴식 타이머 자동 시작
+      if (!wasChecked && cur.checked && typeof maybeAutoStartRest === "function") maybeAutoStartRest();
     }
 
     function addStrengthRow(key) {
@@ -2757,6 +3057,7 @@
       day.workouts[key] = cur;
       saveDB(db);
       render();
+      if (typeof maybeAutoStartRest === "function") maybeAutoStartRest();
     }
 
     function removeStrengthRow(key, idx) {
@@ -4306,6 +4607,446 @@
       renderProteinCalculator();
     }
 
+    /* ============================================================
+       ⏱️ 세트 간 휴식 타이머 (플로팅 알약 + 확장 바)
+       - endAt = Date.now() + remainingMs 기준 계산 → 화면 잠금·앱 전환 후에도 정확
+       - 마지막 프리셋: localStorage hl_rest_timer_pref_v1
+       - 자동 시작 설정: localStorage hl_rest_timer_autostart_v1 (기본 ON)
+       - 진행 세션: localStorage hl_rest_timer_state_v1 (탭 이동·새로고침에도 유지)
+       ============================================================ */
+    const REST_PREF_KEY = "hl_rest_timer_pref_v1";
+    const REST_AUTO_KEY = "hl_rest_timer_autostart_v1";
+    const REST_STATE_KEY = "hl_rest_timer_state_v1";
+    const REST_PRESETS = [60, 90, 120, 180];
+    const REST_DEFAULT_SEC = 90;
+
+    const restState = {
+      presetSec: REST_DEFAULT_SEC,
+      totalMs: REST_DEFAULT_SEC * 1000,
+      remainingMs: REST_DEFAULT_SEC * 1000,
+      endAt: 0,
+      running: false,
+      finished: false,
+      panelOpen: false,
+      autoStart: true
+    };
+    let restTickId = null;
+    let restFlashTimer = null;
+    let restAudioCtx = null;
+    let restFinishedOnRestore = false;
+
+    function restClampSec(v) {
+      const n = Number(v);
+      if (!Number.isFinite(n)) return REST_DEFAULT_SEC;
+      return Math.min(3600, Math.max(5, Math.round(n)));
+    }
+
+    function loadRestPrefs() {
+      let pref = REST_DEFAULT_SEC;
+      let auto = true;
+      try {
+        const rawPref = localStorage.getItem(REST_PREF_KEY);
+        if (rawPref !== null && rawPref !== "") pref = restClampSec(parseInt(rawPref, 10));
+        const rawAuto = localStorage.getItem(REST_AUTO_KEY);
+        if (rawAuto !== null && rawAuto !== "") auto = rawAuto !== "0" && rawAuto !== "false";
+      } catch (e) {}
+      restState.presetSec = pref;
+      restState.totalMs = pref * 1000;
+      restState.remainingMs = pref * 1000;
+      restState.autoStart = auto;
+    }
+    function saveRestPref() {
+      try { localStorage.setItem(REST_PREF_KEY, String(restState.presetSec)); } catch (e) {}
+    }
+    function saveRestAuto() {
+      try { localStorage.setItem(REST_AUTO_KEY, restState.autoStart ? "1" : "0"); } catch (e) {}
+    }
+    function saveRestState() {
+      try {
+        localStorage.setItem(REST_STATE_KEY, JSON.stringify({
+          presetSec: restState.presetSec,
+          totalMs: restState.totalMs,
+          remainingMs: restState.remainingMs,
+          endAt: restState.endAt,
+          running: restState.running,
+          finished: restState.finished,
+          savedAt: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function restoreRestState() {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(REST_STATE_KEY) || "null"); } catch (e) { saved = null; }
+      restState.totalMs = restState.presetSec * 1000;
+      restState.remainingMs = restState.totalMs;
+      restState.endAt = 0;
+      restState.running = false;
+      restState.finished = false;
+      if (!saved || typeof saved !== "object") return;
+      const now = Date.now();
+      const savedPreset = restClampSec(saved.presetSec != null ? saved.presetSec : restState.presetSec);
+      const totalMs = Math.max(1000, Number(saved.totalMs) || savedPreset * 1000);
+      const savedAt = Number(saved.savedAt) || 0;
+
+      // 1) 실행 중이던 세션 → endAt 기준으로 남은 시간 재계산 (화면 잠금·앱 전환 후에도 정확)
+      if (saved.running && Number(saved.endAt) > 0) {
+        const left = Number(saved.endAt) - now;
+        restState.presetSec = savedPreset;
+        restState.totalMs = totalMs;
+        if (left > 0) {
+          restState.endAt = Number(saved.endAt);
+          restState.remainingMs = left;
+          restState.running = true;
+        } else if (now - Number(saved.endAt) <= 30000) {
+          restState.remainingMs = 0;
+          restState.finished = true;
+          restFinishedOnRestore = true;
+        } else {
+          restState.remainingMs = restState.totalMs;
+        }
+        return;
+      }
+      // 2) 막 끝난 상태로 복원
+      if (saved.finished && now - savedAt < 15 * 60 * 1000) {
+        restState.presetSec = savedPreset;
+        restState.totalMs = totalMs;
+        restState.remainingMs = 0;
+        restState.finished = true;
+        return;
+      }
+      // 3) 일시정지 중이던 세션
+      const savedRem = Math.max(0, Number(saved.remainingMs) || 0);
+      if (!saved.finished && savedRem > 0 && savedRem < totalMs && now - savedAt < 30 * 60 * 1000) {
+        restState.presetSec = savedPreset;
+        restState.totalMs = totalMs;
+        restState.remainingMs = savedRem;
+      }
+      // 그 외에는 마지막 프리셋 기본값으로 초기화
+    }
+
+    /* ---------- 🔔 Web Audio (첫 터치에서 unlock → 아이폰 Safari 호환) ---------- */
+    function getRestAudioCtx() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!restAudioCtx) {
+        try { restAudioCtx = new AC(); } catch (e) { restAudioCtx = null; }
+      }
+      return restAudioCtx;
+    }
+    function unlockRestAudio() {
+      const ctx = getRestAudioCtx();
+      if (!ctx) return;
+      try {
+        if (ctx.state === "suspended") ctx.resume();
+        const buf = ctx.createBuffer(1, 1, 22050);
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(ctx.destination);
+        src.start(0);
+      } catch (e) {}
+    }
+    function playRestChime() {
+      const ctx = getRestAudioCtx();
+      if (!ctx) return;
+      try {
+        if (ctx.state === "suspended") ctx.resume();
+        const t0 = ctx.currentTime + 0.03;
+        // 맑은 2연음: A5(880Hz) → E6(1318.5Hz)
+        const tones = [
+          { freq: 880.0, start: 0.0, dur: 0.28, gain: 0.26 },
+          { freq: 1318.51, start: 0.2, dur: 0.58, gain: 0.3 }
+        ];
+        tones.forEach(t => {
+          const start = t0 + t.start;
+          const osc = ctx.createOscillator();
+          const over = ctx.createOscillator();
+          const g = ctx.createGain();
+          const og = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(t.freq, start);
+          over.type = "sine";
+          over.frequency.setValueAtTime(t.freq * 2, start);
+          og.gain.setValueAtTime(0.16, start);
+          g.gain.setValueAtTime(0.0001, start);
+          g.gain.exponentialRampToValueAtTime(t.gain, start + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, start + t.dur);
+          osc.connect(g);
+          over.connect(og);
+          og.connect(g);
+          g.connect(ctx.destination);
+          osc.start(start);
+          over.start(start);
+          osc.stop(start + t.dur + 0.05);
+          over.stop(start + t.dur + 0.05);
+        });
+      } catch (e) {}
+    }
+
+    /* ---------- ⏳ 계산·표시 ---------- */
+    function restRemainingNow() {
+      if (restState.running) return Math.max(0, restState.endAt - Date.now());
+      return Math.max(0, restState.remainingMs);
+    }
+    function fmtRestTime(ms) {
+      const totalSec = Math.max(0, Math.ceil(ms / 1000));
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+    function startRestTicker() {
+      stopRestTicker();
+      restTickId = setInterval(tickRestTimer, 200);
+    }
+    function stopRestTicker() {
+      if (restTickId) { clearInterval(restTickId); restTickId = null; }
+    }
+    function tickRestTimer() {
+      if (!restState.running) return;
+      const left = restState.endAt - Date.now();
+      if (left <= 0) {
+        onRestTimerFinished();
+        return;
+      }
+      restState.remainingMs = left;
+      renderRestTimerUI();
+    }
+
+    function onRestTimerFinished() {
+      restState.running = false;
+      restState.endAt = 0;
+      restState.remainingMs = 0;
+      restState.finished = true;
+      stopRestTicker();
+      saveRestState();
+      renderRestTimerUI();
+
+      playRestChime();
+      if (navigator.vibrate) { try { navigator.vibrate([180, 90, 180]); } catch (e) {} }
+      showToast("⏱️ 휴식 끝! 다음 세트 가시죠! 💪");
+
+      const fab = document.getElementById("restTimerFab");
+      if (fab) {
+        fab.classList.add("finished");
+        clearTimeout(restFlashTimer);
+        restFlashTimer = setTimeout(() => fab.classList.remove("finished"), 3200);
+      }
+      const timeEl = document.getElementById("restTimerDisplay");
+      if (timeEl) {
+        timeEl.classList.add("done");
+        setTimeout(() => timeEl.classList.remove("done"), 3200);
+      }
+    }
+
+    function renderRestTimerUI() {
+      const fab = document.getElementById("restTimerFab");
+      const panel = document.getElementById("restTimerPanel");
+      if (!fab || !panel) return;
+      const leftMs = restRemainingNow();
+      const timeText = fmtRestTime(leftMs);
+      const pct = restState.totalMs > 0 ? Math.max(0, Math.min(1, leftMs / restState.totalMs)) : 0;
+      const sessionActive = restState.running || restState.finished || restState.remainingMs < restState.totalMs;
+
+      // 미니 플로팅 알약: 평소 "⏱️ 휴식" → 진행/일시정지/종료 시 실시간 카운트다운
+      const fabLabel = document.getElementById("restTimerFabLabel");
+      if (fabLabel) fabLabel.textContent = sessionActive ? timeText : "⏱️ 휴식";
+      fab.classList.toggle("running", restState.running);
+      fab.classList.toggle("paused", !restState.running && sessionActive && !restState.finished);
+      fab.classList.toggle("panel-open", restState.panelOpen);
+      fab.setAttribute("aria-expanded", restState.panelOpen ? "true" : "false");
+      fab.setAttribute("aria-label", restState.running ? `세트 간 휴식 타이머 ${timeText} 남음, 열기` : "세트 간 휴식 타이머 열기");
+
+      // 확장 패널
+      panel.classList.toggle("open", restState.panelOpen);
+      panel.setAttribute("aria-hidden", restState.panelOpen ? "false" : "true");
+
+      const display = document.getElementById("restTimerDisplay");
+      if (display) {
+        display.textContent = timeText;
+        display.classList.toggle("paused", !restState.running && !restState.finished && sessionActive);
+      }
+      const fill = document.getElementById("restTimerProgress");
+      if (fill) {
+        fill.style.width = (pct * 100).toFixed(1) + "%";
+        fill.classList.toggle("done", restState.finished);
+      }
+      const statusEl = document.getElementById("restTimerStatus");
+      if (statusEl) {
+        if (restState.running) { statusEl.textContent = "진행 중"; statusEl.className = "rt-status running"; }
+        else if (restState.finished) { statusEl.textContent = "휴식 끝!"; statusEl.className = "rt-status done"; }
+        else if (sessionActive) { statusEl.textContent = "일시정지"; statusEl.className = "rt-status"; }
+        else { statusEl.textContent = "준비됨"; statusEl.className = "rt-status"; }
+      }
+      const subEl = document.getElementById("restTimerSub");
+      if (subEl) {
+        if (restState.running) subEl.innerHTML = `<strong>${restState.presetSec}초</strong> 휴식 중`;
+        else if (restState.finished) subEl.innerHTML = `수고했어요! <strong>다음 세트</strong> 가시죠`;
+        else if (sessionActive) subEl.innerHTML = `일시정지 · <strong>${Math.round(restState.remainingMs / 1000)}초</strong> 남음`;
+        else subEl.innerHTML = `<strong>${restState.presetSec}초</strong> 휴식 · 시작을 누르세요`;
+      }
+      const toggleBtn = document.getElementById("restTimerToggleBtn");
+      if (toggleBtn) {
+        if (restState.running) {
+          toggleBtn.textContent = "⏸ 일시정지";
+          toggleBtn.classList.add("pause");
+        } else if (restState.finished || restState.remainingMs <= 0) {
+          toggleBtn.textContent = "↻ 다시 시작";
+          toggleBtn.classList.remove("pause");
+        } else {
+          toggleBtn.textContent = "▶ 시작";
+          toggleBtn.classList.remove("pause");
+        }
+      }
+      document.querySelectorAll("#restTimerPresets .rt-preset").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.sec) === restState.presetSec);
+      });
+      const chip = document.getElementById("restTimerAutoChip");
+      if (chip) {
+        chip.classList.toggle("on", restState.autoStart);
+        chip.setAttribute("aria-checked", restState.autoStart ? "true" : "false");
+      }
+      const sw = document.getElementById("restTimerAutoSwitch");
+      if (sw) sw.textContent = restState.autoStart ? "ON" : "OFF";
+    }
+
+    /* ---------- 🎛 조작 ---------- */
+    function openRestTimerPanel() {
+      restState.panelOpen = true;
+      unlockRestAudio();
+      renderRestTimerUI();
+    }
+    function collapseRestTimer() {
+      restState.panelOpen = false;
+      renderRestTimerUI();
+    }
+    function toggleRestTimerPanel() {
+      if (restState.panelOpen) collapseRestTimer();
+      else openRestTimerPanel();
+    }
+    function setRestPreset(sec) {
+      const s = restClampSec(sec);
+      restState.presetSec = s;
+      restState.totalMs = s * 1000;
+      restState.remainingMs = s * 1000;
+      restState.endAt = 0;
+      restState.running = false;
+      restState.finished = false;
+      stopRestTicker();
+      saveRestPref();
+      saveRestState();
+      renderRestTimerUI();
+    }
+    function toggleRestTimer() {
+      unlockRestAudio();
+      if (restState.running) {
+        restState.remainingMs = Math.max(0, restState.endAt - Date.now());
+        restState.running = false;
+        restState.endAt = 0;
+        stopRestTicker();
+      } else {
+        if (restState.finished || restState.remainingMs <= 0) {
+          restState.remainingMs = restState.totalMs || restState.presetSec * 1000;
+          restState.finished = false;
+        }
+        restState.endAt = Date.now() + restState.remainingMs;
+        restState.running = true;
+        startRestTicker();
+      }
+      saveRestState();
+      renderRestTimerUI();
+    }
+    function resetRestTimer() {
+      restState.running = false;
+      restState.finished = false;
+      restState.endAt = 0;
+      restState.totalMs = restState.presetSec * 1000;
+      restState.remainingMs = restState.totalMs;
+      stopRestTicker();
+      saveRestState();
+      renderRestTimerUI();
+    }
+    function adjustRestTimer(deltaSec) {
+      unlockRestAudio();
+      const deltaMs = deltaSec * 1000;
+      const cur = restRemainingNow();
+      const next = Math.max(0, cur + deltaMs);
+      restState.totalMs = Math.max(restState.totalMs, next);
+      if (restState.running) {
+        if (next <= 0) {
+          onRestTimerFinished();
+          return;
+        }
+        restState.endAt = Date.now() + next;
+        restState.remainingMs = next;
+      } else {
+        restState.remainingMs = next;
+        restState.finished = next <= 0;
+      }
+      saveRestState();
+      renderRestTimerUI();
+    }
+    function toggleAutoStartRest() {
+      restState.autoStart = !restState.autoStart;
+      saveRestAuto();
+      renderRestTimerUI();
+    }
+    // 운동 탭에서 근력 세트를 저장/추가하면 자동 시작 (ON일 때) → 미니 알약으로 표시
+    function maybeAutoStartRest() {
+      if (!restState.autoStart) return;
+      const sec = restState.presetSec || REST_DEFAULT_SEC;
+      restState.totalMs = sec * 1000;
+      restState.remainingMs = sec * 1000;
+      restState.endAt = Date.now() + sec * 1000;
+      restState.running = true;
+      restState.finished = false;
+      restState.panelOpen = false;
+      startRestTicker();
+      saveRestState();
+      renderRestTimerUI();
+      unlockRestAudio();
+    }
+
+    function updateRestTabBarHeight() {
+      const bar = document.querySelector("nav.tab-bar");
+      if (!bar) return;
+      const rect = bar.getBoundingClientRect();
+      const h = Math.round(window.innerHeight - rect.top);
+      if (h > 0 && h < 220) document.documentElement.style.setProperty("--tab-bar-height", h + "px");
+    }
+
+    function initRestTimer() {
+      loadRestPrefs();
+      restoreRestState();
+      const fab = document.getElementById("restTimerFab");
+      if (fab) {
+        fab.addEventListener("click", () => {
+          unlockRestAudio();
+          toggleRestTimerPanel();
+        });
+      }
+      // 첫 터치 어디서든 AudioContext unlock (아이폰 Safari 자동재생 정책 대응)
+      document.addEventListener("pointerdown", unlockRestAudio, { passive: true, capture: true });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          if (restAudioCtx && restAudioCtx.state === "suspended") { try { restAudioCtx.resume(); } catch (e) {} }
+          if (restState.running) tickRestTimer(); // 잠금 해제 후 즉시 보정
+        }
+      });
+      window.addEventListener("resize", updateRestTabBarHeight);
+      window.addEventListener("orientationchange", () => setTimeout(updateRestTabBarHeight, 250));
+      if (window.visualViewport) window.visualViewport.addEventListener("resize", updateRestTabBarHeight);
+      updateRestTabBarHeight();
+      setTimeout(updateRestTabBarHeight, 350);
+
+      renderRestTimerUI();
+      if (restState.running) startRestTicker();
+      if (restFinishedOnRestore) {
+        restFinishedOnRestore = false;
+        onRestTimerFinished();
+      }
+    }
+
+    initRestTimer();
     render();
   </script>
 </body>
