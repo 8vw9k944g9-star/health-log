@@ -6423,11 +6423,11 @@
       { sub: "등 상부", part: "등", re: /등\s*상부|등상부|상부\s*등|승모|능형/ },
       { sub: "가슴 상부", part: "가슴", re: /윗\s*가슴|가슴\s*상부|상부\s*가슴|쇄골/ },
       { sub: "가슴 하부", part: "가슴", re: /아랫?\s*가슴|가슴\s*하부|하부\s*가슴/ },
-      { sub: "어깨 후면", part: "어깨", re: /후면\s*삼각|리어\s*델트|어깨\s*뒤|뒤쪽\s*어깨/ },
-      { sub: "어깨 측면", part: "어깨", re: /측면\s*삼각|어깨\s*옆|옆\s*어깨/ },
-      { sub: "어깨 전면", part: "어깨", re: /전면\s*삼각|앞쪽\s*어깨|어깨\s*앞/ },
-      { sub: "하체 앞", part: "하체", re: /대퇴사두|앞\s*허벅지|쿼드/ },
-      { sub: "하체 뒤", part: "하체", re: /햄스트링|뒤\s*허벅지|둔근|엉덩이|힙(?!쓰러스트)/ },
+      { sub: "어깨 후면", part: "어깨", re: /어깨\s*후면|후면\s*어깨|후면\s*삼각|리어\s*델트|어깨\s*뒤|뒤쪽\s*어깨/ },
+      { sub: "어깨 측면", part: "어깨", re: /어깨\s*측면|측면\s*어깨|측면\s*삼각|어깨\s*옆|옆\s*어깨/ },
+      { sub: "어깨 전면", part: "어깨", re: /어깨\s*전면|전면\s*어깨|전면\s*삼각|앞쪽\s*어깨|어깨\s*앞/ },
+      { sub: "하체 앞", part: "하체", re: /하체\s*앞|앞쪽\s*하체|대퇴사두|앞\s*허벅지|쿼드/ },
+      { sub: "하체 뒤", part: "하체", re: /하체\s*뒤|뒤쪽\s*하체|햄스트링|뒤\s*허벅지|둔근|엉덩이|힙(?!쓰러스트)/ },
       { sub: "종아리", part: "하체", re: /종아리|카프|비복근/ },
       { sub: "이두", part: "팔", re: /이두|바이셉스/ },
       { sub: "삼두", part: "팔", re: /삼두|트라이셉스/ }
@@ -6504,7 +6504,7 @@
         if (qCompact === baseCompact || qCompact === nameCompact) score += 100;
         if (baseCompact && qCompact.includes(baseCompact)) score += 60 + Math.min(baseCompact.length, 20);
         else if (nameCompact && qCompact.includes(nameCompact)) score += 60 + Math.min(nameCompact.length, 20);
-        if (qCompact.length >= 2 && (baseCompact.includes(qCompact) || nameCompact.includes(qCompact))) score += 45;
+        if (qCompact.length >= 1 && (baseCompact.includes(qCompact) || nameCompact.includes(qCompact))) score += 45;
         tokens.forEach(t => {
           if (baseCompact.includes(t) || nameLower.includes(t)) score += 12 + Math.min(t.length, 6);
         });
@@ -6768,12 +6768,12 @@
       const partInfo = coachDetectPart(q);
       if (partInfo) {
         const rest = coachPartRemainder(q, partInfo);
-        if (rest.length >= 2 && top && top.score >= 40) {
+        if (rest.length >= 2 && top && top.score >= 25) {
           return coachBuildExercise(top.ex, matches);
         }
         return coachBuildPart(partInfo);
       }
-      if (top && top.score >= 40) return coachBuildExercise(top.ex, matches);
+      if (top && top.score >= 25) return coachBuildExercise(top.ex, matches);
 
       // 4) 기타 질문
       return coachBuildFallback(raw);
