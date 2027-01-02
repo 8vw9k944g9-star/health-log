@@ -6205,7 +6205,11 @@
     };
 
     function normalizeWorkoutSearchText(text) {
-      return String(text == null ? "" : text).toLowerCase().replace(/\s+/g, "");
+      return String(text == null ? "" : text)
+        .toLowerCase()
+        .replace(/\s+/g, "")
+        // 자주 쓰는 구어체·표기 변형을 운동명 표기에 맞춰 준다
+        .replace(/랫풀/g, "렛풀");
     }
 
     function isWorkoutSearchActive() {
