@@ -863,6 +863,63 @@
       margin-top: 5px;
     }
 
+    /* 탄수화물·단백질·지방·칼로리 컬러 매크로 표시 */
+    .summary-box.macro-carbs {
+      background: linear-gradient(145deg, #fff7ed 0%, #fffbeb 100%);
+      border-color: rgba(245, 158, 11, 0.22);
+    }
+    .summary-box.macro-carbs .value { color: #b45309; }
+    .summary-box.macro-protein {
+      background: linear-gradient(145deg, #ecfdf5 0%, #f4fdf8 100%);
+      border-color: rgba(16, 185, 129, 0.18);
+    }
+    .summary-box.macro-protein .value { color: #047857; }
+    .summary-box.macro-fat {
+      background: linear-gradient(145deg, #eff6ff 0%, #f8fafc 100%);
+      border-color: rgba(59, 130, 246, 0.2);
+    }
+    .summary-box.macro-fat .value { color: #1d4ed8; }
+    .summary-box.macro-kcal {
+      background: linear-gradient(145deg, #f8fafc 0%, #f1f5f9 100%);
+      border-color: rgba(100, 116, 139, 0.18);
+    }
+    .summary-box.macro-kcal .value { color: #334155; }
+    .macro-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .macro-row.center { justify-content: center; }
+    .macro-row.inline { display: inline-flex; margin-top: 0; justify-content: flex-end; }
+    .macro-total-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-right: 1px;
+    }
+    .mb {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .mb.carbs { background: #fef3c7; color: #b45309; }
+    .mb.protein { background: #d1fae5; color: #047857; }
+    .mb.fat { background: #dbeafe; color: #1d4ed8; }
+    .mb.kcal { background: #f1f5f9; color: #334155; }
+    .macro-row.compact .mb { padding: 1px 5px; font-size: 10.5px; }
+    .meal-section-head { flex-wrap: wrap; row-gap: 4px; gap: 4px 8px; }
+    .week-summary-head { gap: 4px 8px; flex-wrap: wrap; }
+
     input[type="text"],
     input[type="number"],
     textarea,
@@ -1532,11 +1589,19 @@
       </div>
       <div class="card">
         <div class="summary-grid">
-          <div class="summary-box">
+          <div class="summary-box macro-carbs">
+            <div class="label">선택일 총 탄수화물</div>
+            <div class="value"><span id="totalCarbs">0</span>g</div>
+          </div>
+          <div class="summary-box macro-protein">
             <div class="label">선택일 총 단백질</div>
             <div class="value"><span id="totalProtein">0</span>g</div>
           </div>
-          <div class="summary-box">
+          <div class="summary-box macro-fat">
+            <div class="label">선택일 총 지방</div>
+            <div class="value"><span id="totalFat">0</span>g</div>
+          </div>
+          <div class="summary-box macro-kcal">
             <div class="label">선택일 총 칼로리</div>
             <div class="value"><span id="totalCalories">0</span>kcal</div>
           </div>
@@ -1554,7 +1619,7 @@
           <button type="button" class="slot-btn" data-slot="저녁" onclick="selectSlot('저녁')">🌙 저녁</button>
         </div>
         <div class="helper-note">
-          먹은 메뉴와 양을 자유롭게 적으면 내장 영양 DB 기준으로 단백질·칼로리를 자동 계산합니다.<br />
+          먹은 메뉴와 양을 자유롭게 적으면 내장 영양 DB 기준으로 탄수화물·단백질·지방·칼로리를 자동 계산합니다.<br />
           예: <strong>닭다리살 200g 현미밥 200g 브로콜리 2개</strong> (선택: 직접 입력 시 override 가능)
         </div>
         <textarea id="mealTextInput" rows="2" placeholder="예: 닭다리살 200g 현미밥 200g 브로콜리 2개"></textarea>
@@ -1595,8 +1660,13 @@
         <div class="card-title">선택일 통합 요약</div>
         <div class="summary-grid">
           <div class="summary-box">
-            <div class="label">섭취 칼로리 / 단백질</div>
-            <div class="value" style="font-size:16px;"><span id="sumMealKcal">0</span>kcal · <span id="sumMealPro">0</span>g</div>
+            <div class="label">섭취 칼로리 / 탄·단·지</div>
+            <div class="value" style="font-size:16px;"><span id="sumMealKcal">0</span>kcal</div>
+            <div class="macro-row center compact">
+              <span class="mb carbs">탄 <span id="sumMealCarb">0</span>g</span>
+              <span class="mb protein">단 <span id="sumMealPro">0</span>g</span>
+              <span class="mb fat">지 <span id="sumMealFat">0</span>g</span>
+            </div>
           </div>
           <div class="summary-box">
             <div class="label">유산소 소모 / 근력 볼륨</div>
@@ -1794,7 +1864,7 @@
           <button type="button" class="btn-outline" onclick="loadTodayMealsIntoCalculator()">선택일 식단 불러오기</button>
           <button type="button" class="btn-outline" onclick="clearCalculatorMeal()">식단 칸 비우기</button>
         </div>
-        <div class="report-box" id="calcMealBreakdown" style="font-size:13px;">식단을 입력하면 항목별 단백질 계산이 표시됩니다.</div>
+        <div class="report-box" id="calcMealBreakdown" style="font-size:13px;">식단을 입력하면 항목별 탄수화물·단백질·지방 계산이 표시됩니다.</div>
       </div>
     </section>
   </main>
@@ -2109,36 +2179,42 @@
     };
 
     const FOOD_DB = [
-      { keys: ["닭다리살", "닭다리"], unit: "g", base: 100, protein: 19.5, kcal: 175 },
-      { keys: ["닭가슴살"], unit: "g", base: 100, protein: 23.0, kcal: 110 },
-      { keys: ["닭안심"], unit: "g", base: 100, protein: 24.0, kcal: 115 },
-      { keys: ["돼지목살", "목살"], unit: "g", base: 100, protein: 19.0, kcal: 245 },
-      { keys: ["돼지앞다리", "앞다리"], unit: "g", base: 100, protein: 20.0, kcal: 210 },
-      { keys: ["삼겹살"], unit: "g", base: 100, protein: 16.5, kcal: 390 },
-      { keys: ["소고기", "우둔살", "채끝", "부채살", "안심"], unit: "g", base: 100, protein: 21.0, kcal: 220 },
-      { keys: ["연어"], unit: "g", base: 100, protein: 20.5, kcal: 208 },
-      { keys: ["고등어"], unit: "g", base: 100, protein: 19.0, kcal: 205 },
-      { keys: ["참치캔", "참치"], unit: "g", base: 100, protein: 24.0, kcal: 130 },
-      { keys: ["두부"], unit: "g", base: 100, protein: 8.5, kcal: 82 },
-      { keys: ["현미밥", "발아현미밥", "현미"], unit: "g", base: 100, protein: 2.8, kcal: 125 },
-      { keys: ["흰밥", "백미밥", "공기밥", "밥"], unit: "g", base: 100, protein: 2.5, kcal: 145 },
-      { keys: ["고구마"], unit: "g", base: 100, protein: 1.5, kcal: 130 },
-      { keys: ["오트밀"], unit: "g", base: 100, protein: 13.0, kcal: 370 },
-      { keys: ["브로콜리"], unit: "ea", base: 1, protein: 2.8, kcal: 34 },
-      { keys: ["양파"], unit: "g", base: 100, protein: 1.1, kcal: 40 },
-      { keys: ["애호박"], unit: "g", base: 100, protein: 1.2, kcal: 20 },
-      { keys: ["새송이버섯", "버섯"], unit: "g", base: 100, protein: 2.5, kcal: 28 },
-      { keys: ["김치"], unit: "g", base: 100, protein: 2.0, kcal: 32 },
-      { keys: ["상추", "샐러드", "채소", "야채"], unit: "g", base: 100, protein: 1.5, kcal: 22 },
-      { keys: ["계란", "달걀"], unit: "ea", base: 1, protein: 6.3, kcal: 72 },
-      { keys: ["계란흰자", "흰자"], unit: "ea", base: 1, protein: 3.6, kcal: 17 },
-      { keys: ["바나나"], unit: "ea", base: 1, protein: 1.3, kcal: 105 },
-      { keys: ["사과"], unit: "ea", base: 1, protein: 0.4, kcal: 95 },
-      { keys: ["그릭요거트", "요거트"], unit: "g", base: 100, protein: 9.0, kcal: 95 },
-      { keys: ["우유"], unit: "ml", base: 100, protein: 3.2, kcal: 65 },
-      { keys: ["프로틴", "단백질쉐이크", "쉐이크"], unit: "ea", base: 1, protein: 24.0, kcal: 125 },
-      { keys: ["아몬드"], unit: "g", base: 100, protein: 21.0, kcal: 580 },
-      { keys: ["식빵"], unit: "ea", base: 1, protein: 3.5, kcal: 110 }
+      { keys: ["닭다리살", "닭다리"], unit: "g", base: 100, protein: 19.5, carbs: 0, fat: 10.0, kcal: 175 },
+      { keys: ["닭가슴살"], unit: "g", base: 100, protein: 23.0, carbs: 0, fat: 1.5, kcal: 110 },
+      { keys: ["닭안심"], unit: "g", base: 100, protein: 24.0, carbs: 0, fat: 1.5, kcal: 115 },
+      { keys: ["돼지목살", "목살"], unit: "g", base: 100, protein: 19.0, carbs: 0, fat: 17.5, kcal: 245 },
+      { keys: ["돼지앞다리", "앞다리"], unit: "g", base: 100, protein: 20.0, carbs: 0, fat: 13.5, kcal: 210 },
+      { keys: ["삼겹살"], unit: "g", base: 100, protein: 16.5, carbs: 0, fat: 34.0, kcal: 390 },
+      { keys: ["소고기", "우둔살", "채끝", "부채살", "안심"], unit: "g", base: 100, protein: 21.0, carbs: 0, fat: 14.0, kcal: 220 },
+      { keys: ["연어"], unit: "g", base: 100, protein: 20.5, carbs: 0, fat: 13.0, kcal: 208 },
+      { keys: ["고등어"], unit: "g", base: 100, protein: 19.0, carbs: 0, fat: 13.5, kcal: 205 },
+      { keys: ["참치캔", "참치"], unit: "g", base: 100, protein: 24.0, carbs: 0, fat: 3.0, kcal: 130 },
+      { keys: ["두부"], unit: "g", base: 100, protein: 8.5, carbs: 2.0, fat: 4.5, kcal: 82 },
+      { keys: ["잡곡밥", "현미잡곡밥"], unit: "g", base: 100, protein: 3.2, carbs: 30.0, fat: 1.0, kcal: 140 },
+      { keys: ["현미밥", "발아현미밥", "현미"], unit: "g", base: 100, protein: 2.8, carbs: 26.5, fat: 0.9, kcal: 125 },
+      { keys: ["햇반", "즉석밥"], unit: "ea", base: 1, protein: 6.0, carbs: 67.0, fat: 1.0, kcal: 305 },
+      { keys: ["흰밥", "백미밥", "공기밥", "밥"], unit: "g", base: 100, protein: 2.5, carbs: 31.5, fat: 0.5, kcal: 145 },
+      { keys: ["고구마"], unit: "g", base: 100, protein: 1.5, carbs: 31.0, fat: 0.2, kcal: 130 },
+      { keys: ["감자"], unit: "g", base: 100, protein: 2.0, carbs: 17.0, fat: 0.1, kcal: 77 },
+      { keys: ["오트밀"], unit: "g", base: 100, protein: 13.0, carbs: 60.0, fat: 7.0, kcal: 370 },
+      { keys: ["땅콩버터", "피넛버터"], unit: "g", base: 100, protein: 25.0, carbs: 20.0, fat: 50.0, kcal: 590 },
+      { keys: ["올리브유", "올리브오일"], unit: "g", base: 100, protein: 0, carbs: 0, fat: 100.0, kcal: 884 },
+      { keys: ["아보카도"], unit: "ea", base: 1, protein: 3.0, carbs: 11.0, fat: 21.0, kcal: 240 },
+      { keys: ["브로콜리"], unit: "ea", base: 1, protein: 2.8, carbs: 6.0, fat: 0.4, kcal: 34 },
+      { keys: ["양파"], unit: "g", base: 100, protein: 1.1, carbs: 9.0, fat: 0.1, kcal: 40 },
+      { keys: ["애호박"], unit: "g", base: 100, protein: 1.2, carbs: 3.5, fat: 0.2, kcal: 20 },
+      { keys: ["새송이버섯", "버섯"], unit: "g", base: 100, protein: 2.5, carbs: 4.5, fat: 0.3, kcal: 28 },
+      { keys: ["김치"], unit: "g", base: 100, protein: 2.0, carbs: 5.0, fat: 0.5, kcal: 32 },
+      { keys: ["상추", "샐러드", "채소", "야채"], unit: "g", base: 100, protein: 1.5, carbs: 3.5, fat: 0.3, kcal: 22 },
+      { keys: ["계란흰자", "달걀흰자", "흰자"], unit: "ea", base: 1, protein: 3.6, carbs: 0.2, fat: 0.1, kcal: 17 },
+      { keys: ["계란", "달걀"], unit: "ea", base: 1, protein: 6.3, carbs: 0.4, fat: 4.8, kcal: 72 },
+      { keys: ["바나나"], unit: "ea", base: 1, protein: 1.3, carbs: 24.5, fat: 0.4, kcal: 105 },
+      { keys: ["사과"], unit: "ea", base: 1, protein: 0.4, carbs: 23.0, fat: 0.3, kcal: 95 },
+      { keys: ["그릭요거트", "요거트"], unit: "g", base: 100, protein: 9.0, carbs: 4.0, fat: 5.0, kcal: 95 },
+      { keys: ["우유"], unit: "ml", base: 100, protein: 3.2, carbs: 4.8, fat: 3.5, kcal: 65 },
+      { keys: ["프로틴", "단백질쉐이크", "쉐이크"], unit: "ea", base: 1, protein: 24.0, carbs: 3.0, fat: 1.5, kcal: 125 },
+      { keys: ["아몬드"], unit: "g", base: 100, protein: 21.0, carbs: 21.6, fat: 49.9, kcal: 580 },
+      { keys: ["식빵"], unit: "ea", base: 1, protein: 3.5, carbs: 19.5, fat: 2.0, kcal: 110 }
     ];
 
     function matchFood(tokenName) {
@@ -2149,8 +2225,12 @@
       return null;
     }
 
+    function round1(v) {
+      return Math.round((Number(v) || 0) * 10) / 10;
+    }
+
     function parseMealText(rawText) {
-      const normalized = rawText
+      const normalized = String(rawText || "")
         .replace(/[,+/·\n]+/g, " ")
         .replace(/그람|그램/g, "g")
         .replace(/개입|조각|공기|스쿱|팩|캔|알|쪽/g, "ea")
@@ -2166,27 +2246,28 @@
         const unitRaw = (m[3] || "").toLowerCase();
         const food = matchFood(name);
         const unit = unitRaw || (food ? food.unit : "g");
-        let protein = 0, kcal = 0, estimated = false;
+        let protein = 0, carbs = 0, fat = 0, kcal = 0, estimated = false;
 
         if (food) {
           estimated = true;
+          let factor;
           if (food.unit === "g" && unit === "ea") {
-            const factor = (qty * 150) / 100;
-            protein = food.protein * factor;
-            kcal = food.kcal * factor;
+            factor = (qty * 150) / 100;
           } else if (food.unit === "ea" && unit === "g") {
-            const factor = qty / 100;
-            protein = food.protein * factor;
-            kcal = food.kcal * factor;
+            factor = qty / 100;
           } else {
-            const factor = qty / food.base;
-            protein = food.protein * factor;
-            kcal = food.kcal * factor;
+            factor = qty / food.base;
           }
+          protein = food.protein * factor;
+          carbs = (food.carbs || 0) * factor;
+          fat = (food.fat || 0) * factor;
+          kcal = food.kcal * factor;
         }
         matched.push({
           raw: `${name} ${qty}${unit === "ea" ? "개" : unit}`,
-          protein: Math.round(protein * 10) / 10,
+          protein: round1(protein),
+          carbs: round1(carbs),
+          fat: round1(fat),
           kcal: Math.round(kcal),
           estimated
         });
@@ -2198,22 +2279,69 @@
           if (food) {
             matched.push({
               raw: `${tok} 1${food.unit === "g" ? "00g" : "인분"}`,
-              protein: Math.round(food.protein * 10) / 10,
+              protein: round1(food.protein),
+              carbs: round1(food.carbs || 0),
+              fat: round1(food.fat || 0),
               kcal: Math.round(food.kcal),
               estimated: true
             });
           } else {
-            matched.push({ raw: tok, protein: 0, kcal: 0, estimated: false });
+            matched.push({ raw: tok, protein: 0, carbs: 0, fat: 0, kcal: 0, estimated: false });
           }
         });
       }
 
-      const totalProtein = Math.round(matched.reduce((a, b) => a + b.protein, 0) * 10) / 10;
+      const totalProtein = round1(matched.reduce((a, b) => a + b.protein, 0));
+      const totalCarbs = round1(matched.reduce((a, b) => a + b.carbs, 0));
+      const totalFat = round1(matched.reduce((a, b) => a + b.fat, 0));
       const totalKcal = Math.round(matched.reduce((a, b) => a + b.kcal, 0));
       const breakdown = matched.map(x =>
-        x.estimated ? `${x.raw} (${x.protein}g, ${x.kcal}kcal)` : `${x.raw} (미등록)`
+        x.estimated
+          ? `${x.raw} (탄 ${x.carbs}g · 단 ${x.protein}g · 지 ${x.fat}g · ${x.kcal}kcal)`
+          : `${x.raw} (미등록)`
       );
-      return { items: matched, totalProtein, totalKcal, breakdown };
+      return { items: matched, totalProtein, totalCarbs, totalFat, totalKcal, breakdown };
+    }
+
+    // 저장된 식단의 탄·단·지·칼로리를 반환한다.
+    // 탄·지 필드가 없던 옛 기록은 메뉴 텍스트를 다시 분석해 보정한다.
+    function getMealMacros(m) {
+      const hasCarbs = m && m.carbs !== undefined && m.carbs !== null && m.carbs !== "";
+      const hasFat = m && m.fat !== undefined && m.fat !== null && m.fat !== "";
+      if (hasCarbs && hasFat) {
+        return {
+          protein: round1(m.protein),
+          carbs: round1(m.carbs),
+          fat: round1(m.fat),
+          kcal: Math.round(Number(m.calories) || 0)
+        };
+      }
+      const parsed = parseMealText(String(m?.name || ""));
+      return {
+        protein: round1(m?.protein),
+        carbs: round1(parsed.totalCarbs),
+        fat: round1(parsed.totalFat),
+        kcal: Math.round(Number(m?.calories) || 0)
+      };
+    }
+
+    function getMealBreakdown(m) {
+      const hasCarbs = m && m.carbs !== undefined && m.carbs !== null && m.carbs !== "";
+      if (hasCarbs && Array.isArray(m.breakdown) && m.breakdown.length) return m.breakdown;
+      const parsed = parseMealText(String(m?.name || ""));
+      if (parsed.items.some(x => x.estimated)) return parsed.breakdown;
+      return Array.isArray(m?.breakdown) ? m.breakdown : [];
+    }
+
+    function macroBadgesHtml(macros, opts = {}) {
+      const cls = `macro-row${opts.compact ? " compact" : ""}${opts.center ? " center" : ""}`;
+      const label = opts.label ? `<span class="macro-total-label">${escapeHtml(opts.label)}</span>` : "";
+      return `<div class="${cls}">${label}` +
+        `<span class="mb carbs">탄 ${round1(macros.carbs)}g</span>` +
+        `<span class="mb protein">단 ${round1(macros.protein)}g</span>` +
+        `<span class="mb fat">지 ${round1(macros.fat)}g</span>` +
+        `<span class="mb kcal">${Math.round(Number(macros.kcal) || 0)}kcal</span>` +
+        `</div>`;
     }
 
     const STORAGE_KEY = "my_fitness_tracker_v9";
@@ -2375,7 +2503,7 @@
       const target = Math.round(weight * factor * 10) / 10;
 
       const rawMeal = mealTextEl.value.trim();
-      const parsed = rawMeal ? parseMealText(rawMeal) : { totalProtein: 0, totalKcal: 0, breakdown: [] };
+      const parsed = rawMeal ? parseMealText(rawMeal) : { totalProtein: 0, totalCarbs: 0, totalFat: 0, totalKcal: 0, breakdown: [] };
       const intake = parsed.totalProtein;
       const diff = Math.round((target - intake) * 10) / 10;
       const pct = target > 0 ? Math.min(999, Math.round((intake / target) * 100)) : 0;
@@ -2409,10 +2537,10 @@
 
       const breakdownEl = document.getElementById("calcMealBreakdown");
       if (!rawMeal) {
-        breakdownEl.textContent = "식단을 입력하면 항목별 단백질 계산이 표시됩니다.";
+        breakdownEl.textContent = "식단을 입력하면 항목별 탄수화물·단백질·지방 계산이 표시됩니다.";
       } else {
         breakdownEl.textContent =
-          `예상 합계: 단백질 ${intake}g · ${parsed.totalKcal}kcal\n` +
+          `예상 합계: 탄수화물 ${round1(parsed.totalCarbs)}g · 단백질 ${round1(parsed.totalProtein)}g · 지방 ${round1(parsed.totalFat)}g · ${parsed.totalKcal}kcal\n` +
           `항목별: ${parsed.breakdown.join(" + ")}`;
       }
     }
@@ -2529,6 +2657,8 @@
       const kcalOverride = document.getElementById("mealCaloriesOverride").value;
       const protein = proOverride !== "" ? (Number(proOverride) || 0) : parsed.totalProtein;
       const calories = kcalOverride !== "" ? (Number(kcalOverride) || 0) : parsed.totalKcal;
+      const carbs = parsed.totalCarbs;
+      const fat = parsed.totalFat;
 
       const db = loadDB();
       const day = getDayData(db, selectedDate);
@@ -2537,6 +2667,8 @@
         name: rawText,
         protein,
         calories,
+        carbs,
+        fat,
         breakdown: parsed.breakdown
       });
       saveDB(db);
@@ -2544,7 +2676,7 @@
       document.getElementById("mealProteinOverride").value = "";
       document.getElementById("mealCaloriesOverride").value = "";
       render();
-      showToast(`${selectedSlot} 저장됨 (${protein}g · ${calories}kcal)`);
+      showToast(`${selectedSlot} 저장됨 (탄 ${round1(carbs)}g · 단 ${round1(protein)}g · 지 ${round1(fat)}g · ${Math.round(calories)}kcal)`);
     }
 
     function deleteMeal(slot, id) {
@@ -2890,11 +3022,14 @@
     function computeDaySummary(db, dateStr) {
       const categories = getCategories(db);
       const day = getDayData(db, dateStr);
-      let mealKcal = 0, mealPro = 0;
+      let mealKcal = 0, mealPro = 0, mealCarb = 0, mealFat = 0;
       MEAL_SLOTS.forEach(slot => {
         (day.meals[slot] || []).forEach(m => {
-          mealKcal += Number(m.calories) || 0;
-          mealPro += Number(m.protein) || 0;
+          const mac = getMealMacros(m);
+          mealKcal += mac.kcal;
+          mealPro += mac.protein;
+          mealCarb += mac.carbs;
+          mealFat += mac.fat;
         });
       });
 
@@ -2931,7 +3066,7 @@
         });
       });
 
-      return { mealKcal, mealPro, cardioKcal, strengthVolume: Math.round(strengthVolume), workoutCnt, strengthByGroup, cardioList };
+      return { mealKcal, mealPro, mealCarb, mealFat, cardioKcal, strengthVolume: Math.round(strengthVolume), workoutCnt, strengthByGroup, cardioList };
     }
 
     function getStrengthSessions(db, key) {
@@ -3107,7 +3242,11 @@
       const s = computeDaySummary(db, selectedDate);
 
       document.getElementById("sumMealKcal").textContent = Math.round(s.mealKcal);
-      document.getElementById("sumMealPro").textContent = Math.round(s.mealPro * 10) / 10;
+      document.getElementById("sumMealPro").textContent = round1(s.mealPro);
+      const sumCarbEl = document.getElementById("sumMealCarb");
+      const sumFatEl = document.getElementById("sumMealFat");
+      if (sumCarbEl) sumCarbEl.textContent = round1(s.mealCarb);
+      if (sumFatEl) sumFatEl.textContent = round1(s.mealFat);
       document.getElementById("sumCardioKcal").textContent = Math.round(s.cardioKcal);
       document.getElementById("sumStrengthVol").textContent = s.strengthVolume.toLocaleString();
 
@@ -3117,7 +3256,7 @@
       const workoutLine = groupParts.length ? `근력: ${groupParts.join(" / ")}` : "근력 기록 없음";
       const cardioLine = s.cardioList.length ? `유산소: ${s.cardioList.join(", ")}` : "유산소 기록 없음";
 
-      let weekKcalSum = 0, weekProSum = 0, activeDays = 0;
+      let weekKcalSum = 0, weekProSum = 0, weekCarbSum = 0, weekFatSum = 0, activeDays = 0;
       let weeklyHtml = "";
       for (let i = 0; i < 7; i++) {
         const d = new Date(weekStartDate);
@@ -3127,6 +3266,8 @@
         if (ws.mealKcal > 0 || ws.workoutCnt > 0) activeDays += 1;
         weekKcalSum += ws.mealKcal;
         weekProSum += ws.mealPro;
+        weekCarbSum += ws.mealCarb;
+        weekFatSum += ws.mealFat;
 
         const wGroups = Object.entries(ws.strengthByGroup).map(
           ([g, arr]) => `${g.replace(" 운동", "")} ${arr.length}종목`
@@ -3141,7 +3282,7 @@
           <div class="week-summary-item" onclick="selectDay('${ds}')">
             <div class="week-summary-head">
               <span>${DOW_LABELS[d.getDay()]}요일 (${d.getMonth() + 1}/${d.getDate()})</span>
-              <span>${Math.round(ws.mealKcal)}kcal · 단백질 ${Math.round(ws.mealPro * 10) / 10}g</span>
+              <span>탄 ${round1(ws.mealCarb)}g · 단 ${round1(ws.mealPro)}g · 지 ${round1(ws.mealFat)}g · ${Math.round(ws.mealKcal)}kcal</span>
             </div>
             <div style="color:var(--muted);">${escapeHtml(wText)}</div>
           </div>
@@ -3150,13 +3291,15 @@
 
       const avgKcal = activeDays ? Math.round(weekKcalSum / activeDays) : 0;
       const avgPro = activeDays ? Math.round((weekProSum / activeDays) * 10) / 10 : 0;
+      const avgCarb = activeDays ? Math.round((weekCarbSum / activeDays) * 10) / 10 : 0;
+      const avgFat = activeDays ? Math.round((weekFatSum / activeDays) * 10) / 10 : 0;
 
       document.getElementById("dailyReportBox").textContent =
         `${selDate.getFullYear()}년 ${dowName} (${selectedDate})\n` +
-        `• 식단: 총 ${Math.round(s.mealKcal)}kcal · 단백질 ${Math.round(s.mealPro * 10) / 10}g\n` +
+        `• 식단: 총 ${Math.round(s.mealKcal)}kcal · 탄수화물 ${round1(s.mealCarb)}g · 단백질 ${round1(s.mealPro)}g · 지방 ${round1(s.mealFat)}g\n` +
         `• 운동: ${workoutLine} (총 볼륨 ${s.strengthVolume.toLocaleString()}kg)\n` +
         `• ${cardioLine}\n` +
-        `• 주간 기록일(${activeDays}일) 평균: ${avgKcal}kcal · 단백질 ${avgPro}g`;
+        `• 주간 기록일(${activeDays}일) 평균: ${avgKcal}kcal · 탄 ${avgCarb}g · 단 ${avgPro}g · 지 ${avgFat}g`;
 
       document.getElementById("weeklySummaryList").innerHTML = weeklyHtml;
     }
@@ -3968,25 +4111,35 @@
       updateYearBanners();
       const day = getDayData(db, selectedDate);
 
-      let sumP = 0, sumC = 0;
+      let sumP = 0, sumC = 0, sumCarb = 0, sumFat = 0;
       const icons = { 아침: "🌅", 점심: "☀️", 저녁: "🌙" };
       document.getElementById("mealSections").innerHTML = MEAL_SLOTS.map(slot => {
         const list = day.meals[slot] || [];
-        const slotP = list.reduce((acc, m) => acc + (Number(m.protein) || 0), 0);
-        const slotC = list.reduce((acc, m) => acc + (Number(m.calories) || 0), 0);
+        let slotP = 0, slotC = 0, slotCarb = 0, slotFat = 0;
+        list.forEach(m => {
+          const mac = getMealMacros(m);
+          slotP += mac.protein;
+          slotC += mac.kcal;
+          slotCarb += mac.carbs;
+          slotFat += mac.fat;
+        });
         sumP += slotP;
         sumC += slotC;
+        sumCarb += slotCarb;
+        sumFat += slotFat;
         const itemsHtml = list.length === 0
           ? `<div class="empty">기록된 ${slot} 식단이 없습니다.</div>`
           : list.map(m => {
-              const detailLine = Array.isArray(m.breakdown) && m.breakdown.length
-                ? `<div class="meal-meta">${escapeHtml(m.breakdown.join(" + "))}</div>`
+              const mac = getMealMacros(m);
+              const breakdown = getMealBreakdown(m);
+              const detailLine = breakdown.length
+                ? `<div class="meal-meta">${escapeHtml(breakdown.join(" + "))}</div>`
                 : "";
               return `
                 <div class="meal-item">
                   <div>
                     <div class="meal-name">${escapeHtml(m.name)}</div>
-                    <div class="meal-meta">합계: 단백질 ${Number(m.protein) || 0}g · ${Number(m.calories) || 0}kcal</div>
+                    ${macroBadgesHtml(mac, { label: "합계" })}
                     ${detailLine}
                   </div>
                   <button type="button" class="del-btn" onclick="deleteMeal('${slot}', ${Number(m.id)})">삭제</button>
@@ -3997,14 +4150,23 @@
           <div class="meal-section">
             <div class="meal-section-head">
               <span>${icons[slot]} ${slot}</span>
-              <span class="meal-section-sub">${Math.round(slotP * 10) / 10}g · ${Math.round(slotC)}kcal</span>
+              <span class="macro-row inline compact">
+                <span class="mb carbs">탄 ${round1(slotCarb)}g</span>
+                <span class="mb protein">단 ${round1(slotP)}g</span>
+                <span class="mb fat">지 ${round1(slotFat)}g</span>
+                <span class="mb kcal">${Math.round(slotC)}kcal</span>
+              </span>
             </div>
             ${itemsHtml}
           </div>
         `;
       }).join("");
-      document.getElementById("totalProtein").textContent = Math.round(sumP * 10) / 10;
+      document.getElementById("totalProtein").textContent = round1(sumP);
       document.getElementById("totalCalories").textContent = Math.round(sumC);
+      const totalCarbsEl = document.getElementById("totalCarbs");
+      const totalFatEl = document.getElementById("totalFat");
+      if (totalCarbsEl) totalCarbsEl.textContent = round1(sumCarb);
+      if (totalFatEl) totalFatEl.textContent = round1(sumFat);
 
       const s = computeDaySummary(db, selectedDate);
       document.getElementById("workoutTotalBadge").textContent = `${s.workoutCnt}개 완료`;
