@@ -3347,7 +3347,7 @@
     .footer-link.danger { color: #fb923c !important; }
 
     /* ============================================================
-       💙🖤 실시간 3D 히어로 도넛 게이지 (달력 · 식단 · 요약 상단)
+       💙🖤 실시간 3D 히어로 도넛 게이지 (식단 · 요약 상단)
        ============================================================ */
     .neon-hero {
       position: relative;
@@ -3891,7 +3891,6 @@
     </section>
 
     <section id="tab-calendar" class="tab-panel active">
-      <div class="neon-hero" id="neonHeroCalendar" aria-label="오늘 식단·운동 실시간 도넛 게이지"></div>
       <div class="part-year-banner">
         <span class="year-text" id="calYearBanner">2026년 · 달력</span>
         <span class="part-sub">부위별 운동 캘린더</span>
@@ -5181,7 +5180,6 @@
         return;
       }
       showToast(`오늘 운동(${s.workoutCnt}개) 저장 완료`);
-      switchTab("summary");
     }
 
     function addCustomGuideExercise() {
@@ -6709,14 +6707,14 @@
     }
 
     /* ============================================================
-       💙🖤 실시간 3D 히어로 도넛 게이지 (달력 · 식단 · 요약 상단)
+       💙🖤 실시간 3D 히어로 도넛 게이지 (식단 · 요약 상단)
        - 선택일(기본 오늘) db 데이터와 연동되는 살아있는 SVG 원형 게이지
        - 음식 추가/운동 체크 → render() → 링이 즉시 채워지며 빛난다
        - 목표: localStorage "hl_neon_goals_v1" (기본 2,400kcal · 탄280 · 단160 · 지65)
        ============================================================ */
     const NEON_GOAL_KEY = "hl_neon_goals_v1";
     const NEON_GOAL_DEFAULT = { kcal: 2400, carbs: 280, protein: 160, fat: 65 };
-    const NEON_HERO_IDS = ["neonHeroCalendar", "neonHeroMeal", "neonHeroSummary"];
+    const NEON_HERO_IDS = ["neonHeroMeal", "neonHeroSummary"];
     const NEON_RING_R = 46;
     const NEON_RING_C = 2 * Math.PI * NEON_RING_R;
     const NEON_MINI_R = 15;
