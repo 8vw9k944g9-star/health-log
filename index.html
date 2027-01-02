@@ -3729,6 +3729,131 @@
       outline-color: var(--pc) !important;
       box-shadow: 0 0 0 2px var(--pc-bg), 0 0 18px var(--pc-glow) !important;
     }
+    .cal-tag {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ── 부위 체크 칩 (라벨 + × 삭제 버튼) ── */
+    .cal-part-chip {
+      display: inline-flex;
+      align-items: stretch;
+      border-radius: 999px;
+      border: 1px solid var(--pc-bd, rgba(56, 189, 248, 0.35));
+      background: rgba(9, 17, 35, 0.82);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cal-part-chip .cal-part-btn[data-part] {
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: var(--pc) !important;
+      text-shadow: 0 0 8px var(--pc-glow);
+      padding: 8px 5px 8px 14px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .cal-part-chip.active {
+      border-color: var(--pc) !important;
+      background: linear-gradient(135deg, var(--pc) 0%, var(--pc-deep) 100%) !important;
+      box-shadow: 0 0 16px var(--pc-glow), inset 0 -2px 0 rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.40) !important;
+    }
+    .cal-part-chip.active .cal-part-btn[data-part] {
+      color: #050914 !important;
+      text-shadow: none;
+    }
+    .cal-part-chip .cal-part-del {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 26px;
+      padding: 0 8px 0 2px;
+      border: 0;
+      box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.14);
+      background: transparent;
+      color: var(--pc);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.78;
+      text-shadow: 0 0 8px var(--pc-glow);
+    }
+    .cal-part-chip .cal-part-del:active,
+    .cal-part-chip .cal-part-del:hover { opacity: 1; }
+    .cal-part-chip.active .cal-part-del { color: #050914; text-shadow: none; opacity: 0.72; }
+    .cal-part-chip.active .cal-part-del:active { opacity: 1; }
+
+    /* ── 부위 추가 바 (블루 네온 블랙 3D) ── */
+    .cal-add-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    #calPartAddInput {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 38px;
+      margin: 0 !important;
+      padding: 0 12px !important;
+      border-radius: 12px !important;
+      font-size: 0.82rem !important;
+      font-weight: 600;
+      background: rgba(4, 8, 18, 0.86) !important;
+      border: 1.5px solid rgba(0, 212, 255, 0.28) !important;
+    }
+    #calPartAddInput:focus {
+      border-color: #00d4ff !important;
+      box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.20), 0 0 16px rgba(0, 212, 255, 0.26), inset 0 2px 7px rgba(0, 0, 0, 0.55) !important;
+    }
+    .cal-add-btn {
+      flex-shrink: 0;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 212, 255, 0.60) !important;
+      background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%) !important;
+      color: #ffffff !important;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-shadow: 0 1px 2px rgba(2, 8, 23, 0.55);
+      box-shadow: 0 0 14px rgba(0, 212, 255, 0.30), inset 0 -2px 0 rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+    }
+    .cal-add-btn:active { transform: translateY(1px); }
+    .cal-restore-btn {
+      flex-shrink: 0;
+      height: 38px;
+      padding: 0 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.30) !important;
+      background: rgba(13, 25, 48, 0.78) !important;
+      color: #9fc6ee !important;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    }
+    .cal-add-msg {
+      margin-top: 7px;
+      min-height: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #67e8f9;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+    .cal-add-msg.show { opacity: 1; min-height: 16px; }
+    .cal-add-msg.error { color: #fda4af; }
   </style>
 </head>
 <body class="app-locked">
@@ -4018,6 +4143,14 @@
           <button type="button" class="mini-btn" onclick="clearCalendarParts(selectedDate)">비우기</button>
         </div>
         <div class="cal-part-grid" id="calPartPicker"></div>
+        <div class="cal-add-bar">
+          <input id="calPartAddInput" type="text" maxlength="12" autocomplete="off"
+            placeholder="새 부위 추가 (예: 전신, 코어, 스트레칭)" aria-label="새 부위 추가"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();addCalendarPart();}" />
+          <button type="button" class="cal-add-btn" id="calPartAddBtn" onclick="addCalendarPart()">+ 추가</button>
+          <button type="button" class="cal-restore-btn" id="calPartRestoreBtn" onclick="restoreDefaultCalendarParts()">기본 복원</button>
+        </div>
+        <div class="cal-add-msg" id="calPartAddMsg" role="status" aria-live="polite"></div>
         <div class="cal-actions">
           <button type="button" class="btn-outline" onclick="switchTab('workout')">선택일 상세 운동 기록으로 이동</button>
           <button type="button" class="btn-outline" onclick="switchTab('compare')">직전 부위 비교 보기</button>
@@ -4377,6 +4510,19 @@
   <script>
     const MEAL_SLOTS = ["아침", "점심", "저녁"];
     const CALENDAR_PARTS = ["하체", "가슴", "등", "어깨", "팔", "복근", "유산소", "휴식"];
+    /* 사용자 커스텀 부위에 순환 배정할 네온 컬러 팔레트 */
+    const CAL_PART_NEON_PALETTE = [
+      { label: "핑크", pc: "#f472b6", deep: "#db2777", rgb: "244, 114, 182" },
+      { label: "틸", pc: "#2dd4bf", deep: "#0d9488", rgb: "45, 212, 191" },
+      { label: "인디고", pc: "#818cf8", deep: "#4f46e5", rgb: "129, 140, 248" },
+      { label: "골드", pc: "#fbbf24", deep: "#d97706", rgb: "251, 191, 36" },
+      { label: "스카이", pc: "#38bdf8", deep: "#0284c7", rgb: "56, 189, 248" },
+      { label: "로즈", pc: "#fb7185", deep: "#e11d48", rgb: "251, 113, 133" },
+      { label: "바이올렛", pc: "#a78bfa", deep: "#7c3aed", rgb: "167, 139, 250" },
+      { label: "민트", pc: "#5eead4", deep: "#14b8a6", rgb: "94, 234, 212" }
+    ];
+    const CAL_PART_MAX_LEN = 12;
+    const CAL_PART_MAX_COUNT = 30;
     const DEFAULT_CATEGORIES = [
       { title: "하체 운동", type: "strength", items: ["스쿼트", "내로우 스쿼트(스미스)", "불가리안 스플릿 스쿼트(스미스)", "레그 프레스", "레그 익스텐션", "레그 컬", "힙쓰러스트", "아웃타이", "런지", "카프 레이즈", "핵 스쿼트", "루마니안 데드리프트", "이너타이 (힙 어덕션)", "스티프 레그 데드리프트"] },
       { title: "가슴 운동", type: "strength", items: ["벤치 프레스", "인클라인 벤치", "스미스 인클라인 벤치 프레스", "덤벨 프레스", "체스트 프레스", "펙덱 플라이", "가슴 플라이 (UP)", "푸쉬업", "인클라인 덤벨 프레스", "디클라인 벤치 프레스", "케이블 크로스오버 (다운)", "체스트 딥스"] },
@@ -4885,20 +5031,94 @@
       });
     }
 
+    /* ============================================================
+       🏷 달력 부위 체크: 기본 8종 + 사용자 커스텀 부위
+       - db.calPartList: 현재 표시/선택할 부위 목록 (기본값 CALENDAR_PARTS)
+       - db.calendarParts: 날짜별 기록 (삭제한 부위의 과거 기록도 그대로 보존)
+       ============================================================ */
+    function sanitizeCalPartList(raw) {
+      if (!Array.isArray(raw)) return [...CALENDAR_PARTS];
+      const out = [];
+      raw.forEach(v => {
+        if (typeof v !== "string") return;
+        const name = v.trim().replace(/\s+/g, " ").slice(0, CAL_PART_MAX_LEN);
+        if (!name || out.includes(name)) return;
+        out.push(name);
+      });
+      return out.length ? out.slice(0, CAL_PART_MAX_COUNT) : [...CALENDAR_PARTS];
+    }
+
+    function getCalendarPartList(db) {
+      return sanitizeCalPartList(db && db.calPartList);
+    }
+
+    function getRecordedCalendarParts(db) {
+      const out = [];
+      const map = db && db.calendarParts && typeof db.calendarParts === "object" ? db.calendarParts : {};
+      Object.keys(map).forEach(date => {
+        const list = Array.isArray(map[date]) ? map[date] : [];
+        list.forEach(p => {
+          if (typeof p === "string" && p.trim() && !out.includes(p)) out.push(p);
+        });
+      });
+      return out;
+    }
+
+    function getAllCalendarParts(db) {
+      const out = getCalendarPartList(db).slice();
+      getRecordedCalendarParts(db).forEach(p => { if (!out.includes(p)) out.push(p); });
+      return out;
+    }
+
+    function isDefaultCalPart(part) {
+      return CALENDAR_PARTS.includes(part);
+    }
+
+    function calPartHash(str) {
+      let h = 0;
+      const s = String(str || "");
+      for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+      return h;
+    }
+
+    function buildCalPartColorMap(parts) {
+      const map = {};
+      const used = new Set();
+      (parts || []).forEach(name => {
+        if (isDefaultCalPart(name)) return;
+        let idx = calPartHash(name) % CAL_PART_NEON_PALETTE.length;
+        let tries = 0;
+        while (used.has(idx) && tries < CAL_PART_NEON_PALETTE.length) {
+          idx = (idx + 1) % CAL_PART_NEON_PALETTE.length;
+          tries++;
+        }
+        used.add(idx);
+        map[name] = CAL_PART_NEON_PALETTE[idx];
+      });
+      return map;
+    }
+
+    function calPartColorStyle(part, colorMap) {
+      const c = colorMap && colorMap[part];
+      if (!c) return "";
+      return `--pc:${c.pc};--pc-deep:${c.deep};--pc-bg:rgba(${c.rgb}, 0.18);--pc-bd:rgba(${c.rgb}, 0.48);--pc-glow:rgba(${c.rgb}, 0.40);`;
+    }
+
     function loadDB() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         const parsed = JSON.parse(raw);
         if (!parsed || typeof parsed !== "object" || !parsed.days || typeof parsed.days !== "object") {
-          return { days: {}, customGuides: {}, calendarParts: {} };
+          return { days: {}, customGuides: {}, calendarParts: {}, calPartList: [...CALENDAR_PARTS] };
         }
         return {
           days: parsed.days,
           customGuides: parsed.customGuides && typeof parsed.customGuides === "object" ? parsed.customGuides : {},
-          calendarParts: parsed.calendarParts && typeof parsed.calendarParts === "object" ? parsed.calendarParts : {}
+          calendarParts: parsed.calendarParts && typeof parsed.calendarParts === "object" ? parsed.calendarParts : {},
+          calPartList: sanitizeCalPartList(parsed.calPartList)
         };
       } catch {
-        return { days: {}, customGuides: {}, calendarParts: {} };
+        return { days: {}, customGuides: {}, calendarParts: {}, calPartList: [...CALENDAR_PARTS] };
       }
     }
 
@@ -4965,7 +5185,9 @@
           else if (catTitle.includes("유산소")) set.add("유산소");
         });
       }
-      return CALENDAR_PARTS.filter(p => set.has(p));
+      const order = getAllCalendarParts(db);
+      [...set].forEach(p => { if (!order.includes(p)) order.push(p); });
+      return order.filter(p => set.has(p));
     }
 
     function renderProteinCalculator() {
@@ -5052,9 +5274,111 @@
       const current = new Set(getDayParts(db, selectedDate));
       if (current.has(part)) current.delete(part);
       else current.add(part);
-      db.calendarParts[selectedDate] = CALENDAR_PARTS.filter(p => current.has(p));
+      const order = getAllCalendarParts(db);
+      [...current].forEach(p => { if (!order.includes(p)) order.push(p); });
+      db.calendarParts[selectedDate] = order.filter(p => current.has(p));
       saveDB(db);
       render();
+    }
+
+    let calPartMsgTimer = null;
+    function showCalPartMsg(text, isError) {
+      const el = document.getElementById("calPartAddMsg");
+      if (!el) return;
+      if (calPartMsgTimer) clearTimeout(calPartMsgTimer);
+      el.textContent = text || "";
+      el.classList.toggle("error", !!isError);
+      el.classList.toggle("show", !!text);
+      if (text) {
+        calPartMsgTimer = setTimeout(() => {
+          const cur = document.getElementById("calPartAddMsg");
+          if (cur) { cur.textContent = ""; cur.classList.remove("show", "error"); }
+        }, 2800);
+      }
+    }
+
+    function addCalendarPart() {
+      const input = document.getElementById("calPartAddInput");
+      if (!input) return;
+      const raw = String(input.value || "").trim().replace(/\s+/g, " ");
+      if (!raw) {
+        showCalPartMsg("부위 이름을 입력해 주세요.", true);
+        try { input.focus(); } catch (e) {}
+        return;
+      }
+      if (raw.length > CAL_PART_MAX_LEN) {
+        showCalPartMsg(`부위 이름은 ${CAL_PART_MAX_LEN}자까지 입력할 수 있어요.`, true);
+        return;
+      }
+      const db = loadDB();
+      const list = getCalendarPartList(db);
+      if (list.some(p => p.toLowerCase() === raw.toLowerCase())) {
+        showCalPartMsg(`'${raw}' 부위는 이미 목록에 있어요.`, true);
+        return;
+      }
+      if (list.length >= CAL_PART_MAX_COUNT) {
+        showCalPartMsg(`부위는 최대 ${CAL_PART_MAX_COUNT}개까지 추가할 수 있어요.`, true);
+        return;
+      }
+      db.calPartList = [...list, raw];
+      saveDB(db);
+      render();
+      input.value = "";
+      showCalPartMsg(`'${raw}' 부위를 추가했어요.`, false);
+      showToast(`'${raw}' 부위 추가 완료`);
+    }
+
+    function removeCalendarPart(part) {
+      const db = loadDB();
+      const list = getCalendarPartList(db);
+      if (!list.includes(part)) return;
+      if (list.length <= 1) {
+        showCalPartMsg("부위는 최소 1개 이상 남아 있어야 해요.", true);
+        showToast("부위는 최소 1개 이상 남아 있어야 해요.");
+        return;
+      }
+      openHlConfirm([{
+        title: "부위 삭제",
+        msg: `'${part}' 부위를 목록에서 삭제할까요? 과거 날짜에 기록된 '${part}' 태그는 그대로 보존돼요.`,
+        okLabel: "삭제"
+      }], async () => {
+        const db2 = loadDB();
+        const next = getCalendarPartList(db2).filter(p => p !== part);
+        if (next.length === 0) {
+          showCalPartMsg("부위는 최소 1개 이상 남아 있어야 해요.", true);
+          return;
+        }
+        db2.calPartList = next;
+        saveDB(db2);
+        render();
+        showCalPartMsg(`'${part}' 부위를 목록에서 삭제했어요.`, false);
+        showToast(`'${part}' 부위 삭제 완료`);
+      });
+    }
+
+    function restoreDefaultCalendarParts() {
+      const db = loadDB();
+      const cur = getCalendarPartList(db);
+      const missing = CALENDAR_PARTS.filter(p => !cur.includes(p));
+      if (missing.length === 0) {
+        showCalPartMsg("기본 8종 부위가 이미 모두 있어요.", false);
+        return;
+      }
+      openHlConfirm([{
+        title: "기본 부위 복원",
+        msg: `기본 8종 부위(${CALENDAR_PARTS.join("·")})를 다시 추가할까요? 직접 추가한 부위는 그대로 유지돼요.`,
+        okLabel: "복원",
+        emerald: true
+      }], async () => {
+        const db2 = loadDB();
+        const cur2 = getCalendarPartList(db2);
+        const customs = cur2.filter(p => !CALENDAR_PARTS.includes(p));
+        db2.calPartList = [...CALENDAR_PARTS, ...customs].slice(0, CAL_PART_MAX_COUNT);
+        saveDB(db2);
+        render();
+        showCalPartMsg("기본 8종 부위를 복원했어요.", false);
+        showToast("기본 8종 부위를 복원했어요.");
+      });
     }
 
     function clearCalendarParts(dateStr) {
@@ -5464,6 +5788,7 @@
         days: base.days && typeof base.days === "object" && !Array.isArray(base.days) ? base.days : {},
         customGuides: base.customGuides && typeof base.customGuides === "object" && !Array.isArray(base.customGuides) ? base.customGuides : {},
         calendarParts: base.calendarParts && typeof base.calendarParts === "object" && !Array.isArray(base.calendarParts) ? base.calendarParts : {},
+        calPartList: sanitizeCalPartList(base.calPartList),
         customRoutines: loadCustomRoutines()
       };
       const data = JSON.stringify(payload);
@@ -5492,7 +5817,8 @@
             customGuides: parsed.customGuides && typeof parsed.customGuides === "object" && !Array.isArray(parsed.customGuides)
               ? parsed.customGuides : {},
             calendarParts: parsed.calendarParts && typeof parsed.calendarParts === "object" && !Array.isArray(parsed.calendarParts)
-              ? parsed.calendarParts : {}
+              ? parsed.calendarParts : {},
+            calPartList: sanitizeCalPartList(parsed.calPartList)
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitized));
           const hasRoutines = Array.isArray(parsed.customRoutines);
@@ -5803,6 +6129,8 @@
       const lastDate = new Date(calYear, calMonth + 1, 0).getDate();
       const startDow = firstDay.getDay();
 
+      const allParts = getAllCalendarParts(db);
+      const colorMap = buildCalPartColorMap(allParts);
       let workedCount = 0;
       let html = "";
       for (let i = 0; i < startDow; i++) {
@@ -5819,10 +6147,11 @@
         const isSelected = ds === selectedDate;
         const mainPart = workoutParts[0] || (hasRest ? "휴식" : "");
         const cellClass = ["cal-cell", worked ? "worked" : "", restOnly ? "rest-day" : "", isSelected ? "selected" : ""].filter(Boolean).join(" ");
-        const tagsHtml = parts.slice(0, 3).map(p => `<span class="cal-tag" data-part="${escapeHtml(p)}">${escapeHtml(p)}</span>`).join("")
+        const tagsHtml = parts.slice(0, 3).map(p => `<span class="cal-tag" data-part="${escapeHtml(p)}" ${calPartColorStyle(p, colorMap) ? `style="${calPartColorStyle(p, colorMap)}"` : ""}>${escapeHtml(p)}</span>`).join("")
           + (parts.length > 3 ? `<span class="cal-tag">+${parts.length - 3}</span>` : "");
+        const mainStyle = mainPart ? calPartColorStyle(mainPart, colorMap) : "";
         html += `
-          <button type="button" class="${cellClass}" ${mainPart ? `data-part-main="${escapeHtml(mainPart)}"` : ""} onclick="selectDay('${ds}')">
+          <button type="button" class="${cellClass}" ${mainPart ? `data-part-main="${escapeHtml(mainPart)}"` : ""} ${mainStyle ? `style="${mainStyle}"` : ""} onclick="selectDay('${ds}')">
             <span class="cal-day-num">${dayNum}</span>
             <div class="cal-tags">${tagsHtml}</div>
           </button>
@@ -5835,12 +6164,17 @@
       document.getElementById("calSelectedParts").textContent = selectedParts.length ? selectedParts.join(" · ") : "없음";
       document.getElementById("calPickerTitle").textContent = `${selectedDate} 부위 체크`;
 
-      document.getElementById("calPartPicker").innerHTML = CALENDAR_PARTS.map(part => {
+      const activeList = getCalendarPartList(db);
+      document.getElementById("calPartPicker").innerHTML = activeList.map(part => {
         const active = selectedParts.includes(part);
+        const nameAttr = escapeHtml(part);
+        const jsArg = escapeHtml(JSON.stringify(part));
+        const styleAttr = calPartColorStyle(part, colorMap);
         return `
-          <button type="button" class="cal-part-btn ${active ? "active" : ""}" data-part="${escapeHtml(part)}" onclick="toggleCalendarPart('${part}')">
-            ${active ? "✓ " : ""}${part}
-          </button>
+          <span class="cal-part-chip ${active ? "active" : ""}" data-part="${nameAttr}" ${styleAttr ? `style="${styleAttr}"` : ""}>
+            <button type="button" class="cal-part-btn ${active ? "active" : ""}" data-part="${nameAttr}" onclick="toggleCalendarPart(${jsArg})">${active ? "✓ " : ""}${nameAttr}</button>
+            <button type="button" class="cal-part-del" data-part="${nameAttr}" aria-label="${nameAttr} 삭제" title="부위 삭제" onclick="removeCalendarPart(${jsArg})">×</button>
+          </span>
         `;
       }).join("");
     }
@@ -7871,6 +8205,7 @@
         if (Object.keys(db.days || {}).length > 0) return true;
         if (Object.keys(db.calendarParts || {}).length > 0) return true;
         if (Object.keys(db.customGuides || {}).length > 0) return true;
+        if (Array.isArray(db.calPartList) && db.calPartList.join("|") !== CALENDAR_PARTS.join("|")) return true;
         if (loadCustomRoutines().length > 0) return true;
         if (localStorage.getItem(REST_PREF_KEY) || localStorage.getItem(REST_AUTO_KEY)) return true;
       } catch (e) {}
@@ -7882,7 +8217,8 @@
       const db = payload.db || {};
       const hasDb = Object.keys(db.days || {}).length > 0
         || Object.keys(db.calendarParts || {}).length > 0
-        || Object.keys(db.customGuides || {}).length > 0;
+        || Object.keys(db.customGuides || {}).length > 0
+        || (Array.isArray(db.calPartList) && db.calPartList.join("|") !== CALENDAR_PARTS.join("|"));
       const hasRoutines = Array.isArray(payload.customRoutines) && payload.customRoutines.length > 0;
       const hasRest = (payload.restTimerPref !== null && payload.restTimerPref !== undefined && payload.restTimerPref !== "")
         || (payload.restTimerAutoStart !== null && payload.restTimerAutoStart !== undefined && payload.restTimerAutoStart !== "");
@@ -7917,7 +8253,10 @@
         nextDb = {
           days: pick(localDb.days, cloudDb.days),
           customGuides: pick(localDb.customGuides, cloudDb.customGuides),
-          calendarParts: pick(localDb.calendarParts, cloudDb.calendarParts)
+          calendarParts: pick(localDb.calendarParts, cloudDb.calendarParts),
+          calPartList: (Array.isArray(cloudDb.calPartList) && cloudDb.calPartList.length > 0)
+            ? sanitizeCalPartList(cloudDb.calPartList)
+            : sanitizeCalPartList(localDb.calPartList)
         };
       }
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(nextDb)); } catch (e) {}
@@ -8888,6 +9227,14 @@
         tabCoach: { ko: "뚜비코치", en: "Coach", ja: "コーチ", zh: "教练" },
         restIdle: { ko: "⏱️ 휴식", en: "⏱️ Rest", ja: "⏱️ 休憩", zh: "⏱️ 休息" },
         calRest: { ko: "휴식", en: "Rest", ja: "休養", zh: "休息" },
+        calAddPlaceholder: {
+          ko: "새 부위 추가 (예: 전신, 코어, 스트레칭)",
+          en: "Add a part (e.g. Full body, Core)",
+          ja: "部位を追加 (例: 全身、コア)",
+          zh: "添加部位（例：全身、核心）"
+        },
+        calAddBtn: { ko: "+ 추가", en: "+ Add", ja: "+ 追加", zh: "+ 添加" },
+        calRestoreDefaults: { ko: "기본 복원", en: "Restore defaults", ja: "基本に戻す", zh: "恢复默认" },
         workoutSearchPlaceholder: {
           ko: "운동 검색 (예: 벤치, 스쿼트, 로우)",
           en: "Search exercises...",
@@ -9125,6 +9472,13 @@
           });
           setText(sel, parts.join(" · "));
         }
+        var addInput = $("calPartAddInput");
+        if (addInput) {
+          addInput.placeholder = t("calAddPlaceholder", lang);
+          addInput.setAttribute("aria-label", t("calAddPlaceholder", lang));
+        }
+        setText($("calPartAddBtn"), t("calAddBtn", lang));
+        setText($("calPartRestoreBtn"), t("calRestoreDefaults", lang));
       }
 
       /* ---------- 운동 탭 검색창 (placeholder · 빈 안내) ---------- */
