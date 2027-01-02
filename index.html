@@ -3538,6 +3538,59 @@
     .neon-goal-field input { margin-bottom: 0 !important; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
     .neon-goal-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; margin-top: 12px; }
   </style>
+  <style id="calendar-part-colors">
+    /* ============================================================
+       🎨 달력 부위별 네온 컬러 (휴식 포함)
+       blue-neon-3d-theme 의 !important 규칙보다 더 구체적인 선택자로
+       선택 칩 · 활성 칩 · 날짜 셀 배지 · 날짜 셀을 부위마다 다른 색으로.
+       ============================================================ */
+    .cal-part-btn[data-part="하체"], .cal-tag[data-part="하체"], .cal-cell[data-part-main="하체"] { --pc: #fb7185; --pc-deep: #f43f5e; --pc-bg: rgba(251, 113, 133, 0.18); --pc-bd: rgba(251, 113, 133, 0.48); --pc-glow: rgba(251, 113, 133, 0.40); }
+    .cal-part-btn[data-part="가슴"], .cal-tag[data-part="가슴"], .cal-cell[data-part-main="가슴"] { --pc: #fb923c; --pc-deep: #f97316; --pc-bg: rgba(251, 146, 60, 0.18); --pc-bd: rgba(251, 146, 60, 0.48); --pc-glow: rgba(251, 146, 60, 0.40); }
+    .cal-part-btn[data-part="등"], .cal-tag[data-part="등"], .cal-cell[data-part-main="등"] { --pc: #00d4ff; --pc-deep: #0ea5e9; --pc-bg: rgba(0, 212, 255, 0.18); --pc-bd: rgba(0, 212, 255, 0.48); --pc-glow: rgba(0, 212, 255, 0.42); }
+    .cal-part-btn[data-part="어깨"], .cal-tag[data-part="어깨"], .cal-cell[data-part-main="어깨"] { --pc: #c084fc; --pc-deep: #a855f7; --pc-bg: rgba(192, 132, 252, 0.18); --pc-bd: rgba(192, 132, 252, 0.48); --pc-glow: rgba(192, 132, 252, 0.42); }
+    .cal-part-btn[data-part="팔"], .cal-tag[data-part="팔"], .cal-cell[data-part-main="팔"] { --pc: #facc15; --pc-deep: #eab308; --pc-bg: rgba(250, 204, 21, 0.16); --pc-bd: rgba(250, 204, 21, 0.45); --pc-glow: rgba(250, 204, 21, 0.38); }
+    .cal-part-btn[data-part="복근"], .cal-tag[data-part="복근"], .cal-cell[data-part-main="복근"] { --pc: #a3e635; --pc-deep: #84cc16; --pc-bg: rgba(163, 230, 53, 0.16); --pc-bd: rgba(163, 230, 53, 0.45); --pc-glow: rgba(163, 230, 53, 0.38); }
+    .cal-part-btn[data-part="유산소"], .cal-tag[data-part="유산소"], .cal-cell[data-part-main="유산소"] { --pc: #34d399; --pc-deep: #10b981; --pc-bg: rgba(52, 211, 153, 0.18); --pc-bd: rgba(52, 211, 153, 0.48); --pc-glow: rgba(52, 211, 153, 0.40); }
+    .cal-part-btn[data-part="휴식"], .cal-tag[data-part="휴식"], .cal-cell[data-part-main="휴식"] { --pc: #cbd5e1; --pc-deep: #94a3b8; --pc-bg: rgba(148, 163, 184, 0.18); --pc-bd: rgba(148, 163, 184, 0.45); --pc-glow: rgba(148, 163, 184, 0.38); }
+
+    /* 선택 칩 (미선택): 어두운 유리 + 부위 색 글자·테두리 */
+    .cal-part-btn[data-part] {
+      background: rgba(9, 17, 35, 0.82) !important;
+      border-color: var(--pc-bd) !important;
+      color: var(--pc) !important;
+      text-shadow: 0 0 8px var(--pc-glow);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    }
+    /* 선택 칩 (활성): 부위 색으로 꽉 찬 네온 3D 필 */
+    .cal-part-btn.active[data-part] {
+      background: linear-gradient(135deg, var(--pc) 0%, var(--pc-deep) 100%) !important;
+      border-color: var(--pc) !important;
+      color: #050914 !important;
+      text-shadow: none;
+      box-shadow: 0 0 16px var(--pc-glow), inset 0 -2px 0 rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.40) !important;
+    }
+    /* 달력 날짜 셀 안 부위 배지 */
+    .cal-tag[data-part] {
+      background: linear-gradient(135deg, var(--pc) 0%, var(--pc-deep) 100%) !important;
+      color: #050914 !important;
+      box-shadow: 0 0 8px var(--pc-glow);
+    }
+    /* 날짜 셀: 대표 부위 색으로 은은하게 물들인다 */
+    .cal-cell.worked[data-part-main] {
+      background: linear-gradient(150deg, var(--pc-bg) 0%, rgba(9, 17, 35, 0.88) 100%) !important;
+      border-color: var(--pc-bd) !important;
+      box-shadow: 0 0 12px var(--pc-glow), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+    }
+    .cal-cell.rest-day[data-part-main="휴식"] {
+      background: linear-gradient(150deg, var(--pc-bg) 0%, rgba(9, 17, 35, 0.88) 100%) !important;
+      border-color: var(--pc-bd) !important;
+      border-style: dashed !important;
+    }
+    .cal-cell.selected[data-part-main] {
+      outline-color: var(--pc) !important;
+      box-shadow: 0 0 0 2px var(--pc-bg), 0 0 18px var(--pc-glow) !important;
+    }
+  </style>
 </head>
 <body class="app-locked">
   <!-- 💙🖤 네온 3D 도넛 게이지 공용 SVG 그라데이션/필터 정의 -->
@@ -4178,7 +4231,7 @@
 
   <script>
     const MEAL_SLOTS = ["아침", "점심", "저녁"];
-    const CALENDAR_PARTS = ["하체", "가슴", "등", "어깨", "팔", "복근", "유산소"];
+    const CALENDAR_PARTS = ["하체", "가슴", "등", "어깨", "팔", "복근", "유산소", "휴식"];
     const DEFAULT_CATEGORIES = [
       { title: "하체 운동", type: "strength", items: ["스쿼트", "내로우 스쿼트(스미스)", "불가리안 스플릿 스쿼트(스미스)", "레그 프레스", "레그 익스텐션", "레그 컬", "힙쓰러스트", "아웃타이", "런지", "카프 레이즈", "핵 스쿼트", "루마니안 데드리프트", "이너타이 (힙 어덕션)", "스티프 레그 데드리프트"] },
       { title: "가슴 운동", type: "strength", items: ["벤치 프레스", "인클라인 벤치", "스미스 인클라인 벤치 프레스", "덤벨 프레스", "체스트 프레스", "펙덱 플라이", "가슴 플라이 (UP)", "푸쉬업", "인클라인 덤벨 프레스", "디클라인 벤치 프레스", "케이블 크로스오버 (다운)", "체스트 딥스"] },
@@ -5613,13 +5666,18 @@
       for (let dayNum = 1; dayNum <= lastDate; dayNum++) {
         const ds = toDateStr(new Date(calYear, calMonth, dayNum));
         const parts = getDayParts(db, ds);
-        const worked = parts.length > 0;
+        const workoutParts = parts.filter(p => p !== "휴식");
+        const hasRest = parts.includes("휴식");
+        const worked = workoutParts.length > 0;
+        const restOnly = hasRest && !worked;
         if (worked) workedCount += 1;
         const isSelected = ds === selectedDate;
-        const tagsHtml = parts.slice(0, 3).map(p => `<span class="cal-tag">${escapeHtml(p)}</span>`).join("")
+        const mainPart = workoutParts[0] || (hasRest ? "휴식" : "");
+        const cellClass = ["cal-cell", worked ? "worked" : "", restOnly ? "rest-day" : "", isSelected ? "selected" : ""].filter(Boolean).join(" ");
+        const tagsHtml = parts.slice(0, 3).map(p => `<span class="cal-tag" data-part="${escapeHtml(p)}">${escapeHtml(p)}</span>`).join("")
           + (parts.length > 3 ? `<span class="cal-tag">+${parts.length - 3}</span>` : "");
         html += `
-          <button type="button" class="cal-cell ${worked ? "worked" : ""} ${isSelected ? "selected" : ""}" onclick="selectDay('${ds}')">
+          <button type="button" class="${cellClass}" ${mainPart ? `data-part-main="${escapeHtml(mainPart)}"` : ""} onclick="selectDay('${ds}')">
             <span class="cal-day-num">${dayNum}</span>
             <div class="cal-tags">${tagsHtml}</div>
           </button>
@@ -5635,7 +5693,7 @@
       document.getElementById("calPartPicker").innerHTML = CALENDAR_PARTS.map(part => {
         const active = selectedParts.includes(part);
         return `
-          <button type="button" class="cal-part-btn ${active ? "active" : ""}" onclick="toggleCalendarPart('${part}')">
+          <button type="button" class="cal-part-btn ${active ? "active" : ""}" data-part="${escapeHtml(part)}" onclick="toggleCalendarPart('${part}')">
             ${active ? "✓ " : ""}${part}
           </button>
         `;
@@ -8399,6 +8457,7 @@
         tabGuide: { ko: "가이드", en: "Guide", ja: "ガイド", zh: "指南" },
         tabCoach: { ko: "뚜비코치", en: "Coach", ja: "コーチ", zh: "教练" },
         restIdle: { ko: "⏱️ 휴식", en: "⏱️ Rest", ja: "⏱️ 休憩", zh: "⏱️ 休息" },
+        calRest: { ko: "휴식", en: "Rest", ja: "休養", zh: "休息" },
         coachWelcome: {
           ko: "안녕하세요! 81종 운동 가이드·탄단지 계산·유튜브 자세 검색을 도와드리는 뚜비코치예요 💪",
           en: "Hi! I'm Dubi Coach — here to help with 81 exercise guides, macro calculations, and YouTube form search 💪",
@@ -8595,6 +8654,22 @@
         }
       }
 
+      function applyCalendarTexts(lang) {
+        var rest = t("calRest", lang);
+        document.querySelectorAll("#calPartPicker .cal-part-btn[data-part='휴식']").forEach(function (btn) {
+          var active = btn.classList.contains("active");
+          setText(btn, (active ? "✓ " : "") + rest);
+        });
+        document.querySelectorAll("#calendarGrid .cal-tag[data-part='휴식']").forEach(function (tag) {
+          setText(tag, rest);
+        });
+        var sel = $("calSelectedParts");
+        if (sel) {
+          var parts = sel.textContent.split(" · ").map(function (p) { return p.trim() === "휴식" ? rest : p; });
+          setText(sel, parts.join(" · "));
+        }
+      }
+
       function applyLanguage(lang) {
         currentLang = normalizeLang(lang);
         document.documentElement.lang = currentLang;
@@ -8607,6 +8682,7 @@
           applyChromeTexts(currentLang);
           applyCoachTexts(currentLang);
           applyRestFab(currentLang);
+          applyCalendarTexts(currentLang);
         } catch (e) {}
       }
 
@@ -8632,6 +8708,7 @@
       });
       wrapGlobal("updateCloudUI", function () { applyChromeTexts(currentLang); });
       wrapGlobal("renderRestTimerUI", function () { applyRestFab(currentLang); });
+      wrapGlobal("renderCalendar", function () { applyCalendarTexts(currentLang); });
       wrapGlobal("renderCoachMessages", function () { applyCoachTexts(currentLang); });
       wrapGlobal("coachInit", function () { applyCoachTexts(currentLang); });
 
