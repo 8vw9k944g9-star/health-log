@@ -1922,6 +1922,62 @@
       user-select: none;
     }
     .auth-remember-row input { width: 17px; height: 17px; accent-color: #10b981; cursor: pointer; }
+    .signup-consent {
+      display: none;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 2px 0 4px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .signup-consent.show { display: block; }
+    .signup-consent.invalid { border-color: #dc2626; background: #fef2f2; }
+    .consent-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #374151;
+    }
+    .consent-row label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+      user-select: none;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+    .consent-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      accent-color: #10b981;
+      cursor: pointer;
+    }
+    .consent-row.all {
+      font-weight: 800;
+      color: #111827;
+      padding-bottom: 8px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .consent-view-link {
+      flex-shrink: 0;
+      white-space: nowrap;
+      color: #047857;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
     .auth-gate-btn {
       width: 100%;
       border: none;
@@ -2523,6 +2579,28 @@
           <input type="checkbox" id="authRememberChk" checked />
           <span>자동 로그인 유지</span>
         </label>
+        <div class="signup-consent" id="signupConsentBox">
+          <div class="consent-row all">
+            <label>
+              <input type="checkbox" id="consentAllChk" />
+              <span>전체 동의</span>
+            </label>
+          </div>
+          <div class="consent-row">
+            <label>
+              <input type="checkbox" id="consentTermsChk" />
+              <span>[필수] 서비스 이용약관 동의</span>
+            </label>
+            <a class="consent-view-link" href="privacy.html#terms" target="_blank" rel="noopener">[보기]</a>
+          </div>
+          <div class="consent-row">
+            <label>
+              <input type="checkbox" id="consentPrivacyChk" />
+              <span>[필수] 개인정보 수집·이용 동의</span>
+            </label>
+            <a class="consent-view-link" href="privacy.html#privacy" target="_blank" rel="noopener">[보기]</a>
+          </div>
+        </div>
         <div id="authMsg" class="auth-msg"></div>
         <button type="submit" id="authSubmitBtn" class="auth-gate-btn">로그인</button>
       </form>
@@ -2542,9 +2620,6 @@
       <h1 id="headerDateLabel">2026년 · 운동 · 식단 기록장</h1>
       <div class="header-actions">
         <button type="button" class="mini-btn" onclick="goToday()">오늘</button>
-        <button type="button" class="mini-btn primary" onclick="exportBackup()">백업</button>
-        <button type="button" class="mini-btn" onclick="document.getElementById('importFile').click()">불러오기</button>
-        <input type="file" id="importFile" accept=".json,application/json" style="display:none;" onchange="importBackup(event)" />
       </div>
     </div>
     <div class="cloud-bar">
@@ -2850,8 +2925,8 @@
 
     <section id="tab-coach" class="tab-panel">
       <div class="part-year-banner">
-        <span class="year-text">🤖 0원 스마트 코치</span>
-        <span class="part-sub">81종 운동 가이드 · 탄단지 계산 · 유튜브 자세 검색</span>
+        <span class="year-text">🤖 뚜비코치</span>
+        <span class="part-sub">0원 스마트 코치 · 81종 운동 가이드 · 탄단지 계산 · 유튜브 자세 검색</span>
       </div>
       <div class="coach-quick-chips" id="coachQuickChips">
         <button type="button" class="coach-qchip" data-coach-ask="스쿼트 자세 알려줘">스쿼트 자세 알려줘</button>
@@ -2989,7 +3064,7 @@
       <span class="icon">🧭</span><span>가이드</span>
     </button>
     <button type="button" class="tab-btn" data-tab="coach" onclick="switchTab('coach', this)">
-      <span class="icon">🤖</span><span>코치</span>
+      <span class="icon">🤖</span><span>뚜비코치</span>
     </button>
   </nav>
 
@@ -3231,7 +3306,7 @@
       "하이 로우 (해머 머신)": { target: "광배근 상부·등 상부 V라인", how: "1. 하이 로우 머신에 앉아 가슴을 패드에 붙이고 대각선 위쪽에 있는 핸들을 넓게 잡습니다.\n2. 팔꿈치를 바깥으로 벌리며 핸들을 윗가슴 쪽으로 아래·뒤로 끌어내립니다.\n3. 견갑을 모아 등 상부 V라인을 1초 조인 뒤 천천히 팔을 뻗습니다. 당길 때 숨을 내쉽니다." },
       "인버티드 로우": { target: "등 중부·견갑 후인 · 자중", how: "1. 허리 높이의 바를 어깨너비로 잡고 바 아래에 매달려 몸을 일직선으로 만듭니다.\n2. 뒤꿈치를 바닥에 대고 몸을 판자처럼 유지한 채 견갑을 모아 가슴을 바 쪽으로 당깁니다.\n3. 초보자는 무릎을 굽혀 난이도를 낮추고, 당길 때 숨을 내쉬며 가슴이 바에 닿을 때 1초 정지합니다." },
       "백 익스텐션 (하이퍼익스텐션)": { target: "척추기립근·등 하부·둔근", how: "1. 45도 로만체어에 골반 패드가 골반뼈 위에 오게 누워 발목을 고정하고 팔은 가슴에 교차합니다.\n2. 허리를 둥글게 굽히지 말고 상체를 천천히 아래로 내렸다가 엉덩이와 기립근을 조여 일직선까지 올립니다.\n3. 올라올 때 숨을 내쉬고 정점에서 과신전하지 말고 1초 버팁니다. 마지막 세트는 맨몸으로 15~20회 마무리합니다." },
-      "트레드밀(러닝/걷기)": { target: "심폐지구력 · 하체 전반", how: "1. 상체를 곧게 세우고 시선은 정면을 봅니다.\n2. 과도한 보폭을 피하고 가벼운 리듬으로 걷거나 뜁니다." },
+      "트레드밀(러닝/걷기)": { target: "심폐지구력 · 하체 전반", how: "1. 상체를 곧게 세우고 시선은 정면을 봅니다.\n2. 과도한 보폭을 피하고 가벼운 리듬으로 걷거나 뜁니다.\n3. 숨이 차면 속도를 낮추고 운동 전후 3~5분은 천천히 걷기로 몸을 풀고 정리합니다." },
       "핵 스쿼트": { target: "대퇴사두근 집중 머신", how: "1. 45도 핵 스쿼트 머신의 등받이 패드에 등을 완전히 붙이고 어깨를 어깨 패드 아래에 단단히 고정합니다.\n2. 발을 발판 중앙에 어깨너비로 두고, 무릎을 자연스럽게 앞으로 밀며 허벅지가 발판과 평행 이하까지 깊게 앉습니다.\n3. 뒤꿈치로 발판을 밀어 올라오며 내릴 때 숨을 마시고 밀어낼 때 내쉽니다. 허리가 패드에서 뜨지 않는 무게로 조절하세요." },
       "루마니안 데드리프트": { target: "햄스트링·둔근 신장성 자극", how: "1. 어깨너비로 바벨을 잡고 발은 골반 너비로 서서 무릎을 살짝 굽힙니다.\n2. 엉덩이를 뒤로 밀며 바벨이 허벅지·정강이에 붙은 채로 미끄러지듯 내려가고, 허벅지 뒤가 충분히 당겨지는 지점(무릎 아래)에서 멈춥니다.\n3. 엉덩이를 앞으로 밀며 일어나고 내릴 때 숨을 마시고 일어날 때 내쉽니다. 등이 굽지 않도록 가슴을 편 상태를 유지하세요." },
       "이너타이 (힙 어덕션)": { target: "내전근 · 허벅지 안쪽", how: "1. 머신에 등을 기대고 앉아 두 다리를 벌린 뒤 허벅지 안쪽에 패드를 밀착합니다.\n2. 허벅지 안쪽 힘으로 무릎을 안쪽으로 힘껏 모아 1초 정지합니다.\n3. 모을 때 숨을 내쉬고 천천히 이완하며 되돌립니다. 상체 반동 없이 허벅지 안쪽에만 집중하세요." },
@@ -3242,16 +3317,43 @@
       "체스트 딥스": { target: "하부 가슴 · 바깥 라인", how: "1. 평행봉을 어깨너비로 잡고 상체를 눈에 띄게 앞으로 기울여 가슴으로 지탱합니다.\n2. 팔꿈치를 옆으로 살짝 벌리며 가슴이 봉 아래로 내려갈 때까지 천천히 내려갑니다.\n3. 가슴과 삼두로 밀어 올라오며 내릴 때 숨을 마시고 올라올 때 내쉽니다. 어깨가 아프면 기울기를 줄이고 보조 무게를 올리세요." },
       "아놀드 프레스": { target: "전면·측면 삼각근 회전 자극", how: "1. 등받이를 세운 벤치에 앉아 덤벨을 턱 앞에서 손바닥이 얼굴을 향하게 듭니다.\n2. 덤벨을 밀어 올리며 손목을 바깥으로 회전시켜 정점에서 손바닥이 앞을 향하게 합니다.\n3. 밀 때 숨을 내쉬고 같은 경로로 천천히 되돌립니다. 어깨가 으쓱하지 않게 날개뼈를 아래로 고정하세요." },
       "머신 숄더프레스": { target: "전면·측면 삼각근 안정 고립", how: "1. 머신에 앉아 등과 허리를 패드에 붙이고 그립 손잡이를 어깨 높이로 잡습니다.\n2. 팔꿈치를 살짝 앞으로 둔 채 손잡이를 머리 위로 수직으로 밀어 올립니다.\n3. 밀 때 숨을 내쉬고 천천히 내려 귀 높이에서 멈춥니다. 등이 패드에서 뜨지 않게 조절하고 마지막 세트는 드랍세트로 마무리하면 좋습니다." },
-      "업라이트 로우": { target: "측면 삼각근 · 상부 승모근", how: "1. 어깨너비보다 약간 좁게 바(EZ바)를 잡고 몸 앞에 둡니다.\n2. 팔꿈치를 어깨보다 높게 옆으로 벌리며 바를 가슴 위·쇄골 쪽으로 수직으로 당깁니다.\n3. 당길 때 숨을 내쉬고 천천히 내립니다. 팔꿈치가 아프면 그립을 넓히거나 가슴 높이까지만 당기세요." },
+      "업라이트 로우": { target: "측면 삼각근 · 상부 승모근", how: "1. 어깨너비보다 약간 좁게 바(EZ바)를 잡고 몸 앞에 둡니다.\n2. 팔꿈치를 어깨 높이 정도로 옆으로 벌리며 바를 가슴 위·쇄골 쪽으로 수직으로 당깁니다.\n3. 당길 때 숨을 내쉬고 천천히 내립니다. 팔꿈치가 아프면 그립을 넓히거나 가슴 높이까지만 당기세요." },
       "벤트오버 레터럴 레이즈": { target: "후면 삼각근 집중", how: "1. 엉덩이를 뒤로 빼며 상체를 45~60도 숙이고 등을 곧게 편 상태에서 덤벨을 땅 아래로 늘어뜨립니다.\n2. 팔꿈치를 살짝 굽힌 채 덤벨을 양옆으로 넓게 들어 올려 어깨 높이에서 1초 정지합니다.\n3. 올릴 때 숨을 내쉬고 천천히 내립니다. 무게는 가볍게(3~8kg) 잡고 후면 어깨로만 들어 올리세요." },
       "인클라인 덤벨 컬": { target: "상완이두근 장두 최대 이완", how: "1. 45~60도 인클라인 벤치에 등을 대고 앉아 팔을 몸 뒤쪽으로 자연스럽게 늘어뜨립니다.\n2. 팔꿈치를 고정한 채 이두근으로 덤벨을 천천히 말아 올려 1초 조입니다.\n3. 내릴 때 숨을 마시며 완전히 펴서 이두근 장두가 최대로 늘어나게 합니다. 무게는 가볍게 잡으세요." },
       "컨센트레이션 컬": { target: "상완이두근 피크 수축", how: "1. 벤치에 앉아 다리를 벌리고 상체를 숙여 한쪽 팔꿈치 안쪽을 허벅지 안쪽에 단단히 고정합니다.\n2. 덤벨을 내렸다가 팔꿈치 위치를 고정한 채 이두근만으로 최대한 말아 올려 1초 조입니다.\n3. 올릴 때 숨을 내쉬고 천천히 최대 이완하며 내립니다. 반동 없이 8~12회 피크 자극에 집중하세요." },
       "케이블 바이셉스 컬": { target: "상완이두근 지속 장력", how: "1. 낮은 도르래에 직선 바를 연결하고 어깨너비 언더그립으로 잡아 한 걸음 뒤로 섭니다.\n2. 팔꿈치를 옆구리에 고정한 채 바를 어깨 높이까지 말아 올려 1초 수축합니다.\n3. 올릴 때 숨을 내쉬고 천천히 이완하며 내립니다. 케이블 장력이 유지되므로 이완 구간을 천천히 가져가세요." },
       "스컬 크러셔 (라잉 트라이셉스)": { target: "상완삼두근 장두 · 내측두", how: "1. 플랫 벤치에 눕고 EZ바를 좁게 잡아 팔을 수직으로 든 채 위쪽 팔을 고정합니다.\n2. 팔꿈치만 굽혀 바를 이마·머리 위쪽까지 천천히 내립니다.\n3. 펴면서 삼두근을 조여 밀어 올리며 내릴 때 숨을 마시고 밀 때 내쉽니다. 팔꿈치가 옆으로 벌어지지 않게 하세요." },
-      "레그 레이즈 (행잉/라잉)": { target: "하복부 집중", how: "1. 풀업 바에 매달려 어깨를 낮추고 몸이 흔들리지 않게 코어를 잠급니다(매트에 누워서도 동일).\n2. 반동 없이 다리를 곧게 편 채 90도(가능하면 바 높이)까지 들어 올리고 1초 정지합니다.\n3. 내릴 때 숨을 내쉬며 천천히 내립니다. 반동이 생기면 무릎을 굽혀 난이도를 낮추세요." },
+      "레그 레이즈 (행잉/라잉)": { target: "하복부 집중", how: "1. 풀업 바에 매달려 어깨를 낮추고 몸이 흔들리지 않게 코어를 잠급니다(매트에 누워서도 동일).\n2. 반동 없이 다리를 곧게 편 채 90도(가능하면 바 높이)까지 들어 올리며 숨을 내쉬고 1초 정지합니다.\n3. 내릴 때 숨을 마시며 천천히 내립니다. 반동이 생기면 무릎을 굽혀 난이도를 낮추세요." },
       "케이블 크런치": { target: "복직근 고중량 수축", how: "1. 케이블 도르래를 가장 높게 세팅하고 로프를 이마·귀 옆에 잡은 채 무릎을 꿇습니다.\n2. 엉덩이를 고정하고 복근만으로 등을 말아 척추를 아래로 접어내리듯 몸을 내립니다.\n3. 내릴 때 숨을 크게 내쉬고 천천히 되돌립니다. 팔로 당기지 말고 복근의 말림만으로 수행하세요." },
       "로잉 머신": { target: "전신 유산소 · 등/하체 협응", how: "1. 발을 풋플레이트에 고정하고 무릎을 굽힌 채 손잡이를 잡고 상체를 살짝 숙입니다.\n2. 다리로 밀어낸 뒤 상체를 세우며 손잡이를 명치 쪽으로 당깁니다(숨을 내쉬며).\n3. 되돌릴 때는 팔 → 상체 → 다리 순서로 천천히 되돌리고 숨을 마십니다. 다리 60·코어 20·팔 20의 힘 배분으로 리듬 있게 5~15분 유지하세요." },
-      "실외 달리기": { target: "전신 심폐지구력 · 야외 러닝", how: "1. 시선은 앞을 보고 어깨 힘을 뺀 채 상체를 살짝 앞으로 기울입니다.\n2. 발은 몸 아래에서 가볍게 착지하고 팔은 90도로 굽혀 가볍게 앞뒤로 흔듭니다.\n3. 호흡은 들이마시고 두 번 내쉬는 리듬으로 유지하며 5분 조깅 → 2분 걷기로 시작하고, 러닝 전후 5분 준비·정리 운동을 꼭 넣으세요." }
+      "실외 달리기": { target: "전신 심폐지구력 · 야외 러닝", how: "1. 시선은 앞을 보고 어깨 힘을 뺀 채 상체를 살짝 앞으로 기울입니다.\n2. 발은 몸 아래에서 가볍게 착지하고 팔은 90도로 굽혀 가볍게 앞뒤로 흔듭니다.\n3. 호흡은 들이마시고 두 번 내쉬는 리듬으로 유지하며 5분 조깅 → 2분 걷기로 시작하고, 러닝 전후 5분 준비·정리 운동을 꼭 넣으세요." },
+      "레그 익스텐션": { target: "대퇴사두근 집중 (앞허벅지)", how: "1. 레그 익스텐션 머신에 앉아 등받이에 허리를 붙이고 발목 패드를 발등 위에 겁니다.\n2. 무릎을 펴며 앞허벅지 힘으로 다리를 수평 이상으로 들어 올려 1초 정지합니다.\n3. 천천히 내려 이완하고 반동 없이 앞허벅지 수축에 집중합니다." },
+      "레그 컬": { target: "햄스트링 · 둔근 (뒤허벅지)", how: "1. 레그 컬 머신에 엎드리거나 앉아 무릎이 머신 축에 맞게 패드를 발목 뒤에 겁니다.\n2. 엉덩이가 들리지 않게 고정한 채 무릎을 굽혀 뒤허벅지 힘으로 패드를 당겨 1초 조입니다.\n3. 천천히 펴며 이완하고 반동 없이 햄스트링만으로 수행합니다." },
+      "런지": { target: "대퇴사두근 · 둔근 · 햄스트링", how: "1. 어깨너비로 서서 한 발을 앞으로 크게 내디뎌 양 무릎이 90도가 되게 합니다.\n2. 상체를 곧게 세우고 뒷무릎이 바닥에 닿기 직전까지 수직으로 내려갑니다.\n3. 앞발 뒤꿈치로 바닥을 밀며 일어나고 좌우 번갈아 같은 자세로 반복합니다." },
+      "카프 레이즈": { target: "비복근 · 가자미근 (종아리)", how: "1. 발볼을 발판 끝에 걸치고 어깨너비로 서서 무릎을 살짝 굽히거나 편 상태를 유지합니다.\n2. 종아리 힘으로 뒤꿈치를 끝까지 들어 올려 1초 정지하고 상체 반동 없이 천천히 내립니다.\n3. 발목이 충분히 늘어나는 범위까지 내려 종아리 긴장을 유지하며 반복합니다." },
+      "인클라인 벤치": { target: "상부 가슴 (쇄골부 대흉근) · 전면 삼각근", how: "1. 인클라인 벤치 각도를 30도 내외로 세우고 어깨를 벤치에 붙여 눕습니다.\n2. 바벨을 어깨너비보다 약간 넓게 잡고 쇄골 아래 윗가슴까지 천천히 내립니다.\n3. 가슴 상부를 밀어 올리듯 바를 올리고 내릴 때 숨을 마시고 밀 때 내쉽니다." },
+      "덤벨 프레스": { target: "대흉근 전체 (가슴)", how: "1. 플랫 벤치에 눕고 덤벨을 가슴 위에 어깨너비로 들어 올립니다.\n2. 날개뼈를 모으고 팔꿈치가 몸통과 45도 내외가 되게 하며 가슴 옆까지 천천히 내립니다.\n3. 가슴을 쥐어짜듯 덤벨을 밀어 올리고 내릴 때 숨을 마시고 밀 때 내쉽니다." },
+      "체스트 프레스": { target: "대흉근 전체 (가슴)", how: "1. 머신에 앉아 등과 허리를 패드에 붙이고 손잡이를 가슴 높이로 잡습니다.\n2. 팔꿈치를 몸통보다 과하게 벌리지 않고 앞으로 밀어 가슴을 수축합니다.\n3. 손잡이가 살짝 펴지는 지점에서 1초 정지한 뒤 천천히 원위치합니다." },
+      "펙덱 플라이": { target: "내측·중앙 가슴 (대흉근 수축)", how: "1. 펙덱 머신에 앉아 등받이에 등을 붙이고 팔꿈치 또는 손잡이를 어깨 높이로 둡니다.\n2. 팔꿈치를 살짝 굽힌 고정 각도로 유지하며 가슴 앞에서 손을 모아 1초 조입니다.\n3. 가슴이 늘어나는 느낌으로 천천히 벌리고 어깨가 앞으로 말리지 않게 합니다." },
+      "푸쉬업": { target: "대흉근 전체 · 코어", how: "1. 어깨보다 약간 넓게 손을 짚고 머리부터 발끝까지 일직선을 만듭니다.\n2. 팔꿈치를 몸통과 45도 내외로 굽혀 가슴이 바닥 가까이 내려가게 합니다.\n3. 코어와 둔근에 힘을 준 채 가슴으로 바닥을 밀어 올라옵니다." },
+      "시티드 로우": { target: "등 상부 (승모근 중·하부 · 능형근)", how: "1. 시티드 로우 머신에 앉아 발판에 발을 대고 무릎을 살짝 굽힌 뒤 손잡이를 잡습니다.\n2. 허리를 곧게 세우고 팔꿈치를 뒤로 당겨 손잡이를 배꼽·명치 쪽으로 끌어옵니다.\n3. 견갑을 모아 등 상부를 1초 조인 뒤 허리 반동 없이 천천히 팔을 뻗습니다." },
+      "바벨 로우": { target: "등 상부 (능형근 · 중부 승모근 · 광배)", how: "1. 바벨을 어깨너비로 잡고 발은 골반 너비로 서서 무릎을 살짝 굽힙니다.\n2. 엉덩이를 뒤로 빼고 허리를 곧게 편 채 상체를 45도 내외로 숙입니다.\n3. 팔꿈치를 뒤로 당기며 바를 배꼽 아래로 당겨 등 상부를 조이고 천천히 내립니다." },
+      "원암 덤벨 로우": { target: "광배근 하부 · 대원근", how: "1. 한 손과 무릎을 벤치에 대고 등을 바닥과 평행하게 만든 뒤 반대 손으로 덤벨을 잡습니다.\n2. 몸통이 돌아가지 않게 고정한 채 팔꿈치를 골반 옆으로 당기며 덤벨을 끌어올립니다.\n3. 광배근 수축을 1초 느끼고 천천히 팔을 완전히 펴 이완합니다." },
+      "풀업(턱걸이)": { target: "광배근 집중 (등 넓이)", how: "1. 풀업 바를 어깨보다 약간 넓게 잡고 매달려 어깨를 아래로 고정합니다.\n2. 가슴을 살짝 들고 광배근 힘으로 몸을 끌어올려 턱이 바를 살짝 넘게 합니다.\n3. 천천히 팔을 완전히 펴며 내려오고 반동이 생기면 밴드나 보조 머신을 활용합니다." },
+      "데드리프트": { target: "척추기립근 · 둔근 · 햄스트링", how: "1. 바벨을 정강이에 붙이고 발은 골반 너비로 서서 가슴을 펴고 허리를 곧게 유지합니다.\n2. 다리로 바닥을 밀어 엉덩이와 허리를 펴며 바벨을 몸에 붙여 일어섭니다.\n3. 정점에서 허리를 과신전하지 말고 바벨을 허벅지에 붙인 채 천천히 내립니다." },
+      "덤벨 숄더프레스": { target: "전면·측면 삼각근", how: "1. 등받이를 세운 벤치에 앉아 덤벨을 귀 옆에서 손바닥이 앞을 향하게 듭니다.\n2. 코어에 힘을 주고 덤벨을 머리 위로 밀어 올려 팔꿈치가 완전히 펴지기 직전에 멈춥니다.\n3. 어깨가 으쓱하지 않게 천천히 귀 높이까지 내립니다." },
+      "사이드 레터럴 레이즈": { target: "측면 삼각근 집중 (어깨 넓이)", how: "1. 덤벨을 몸 옆에 들고 상체를 살짝 앞으로 기울여 어깨를 고정합니다.\n2. 팔꿈치를 살짝 굽힌 채 어깨 높이까지 양옆으로 들어 올려 1초 정지합니다.\n3. 반동 없이 천천히 내리고 무게를 줄여 측면 삼각근 자극에 집중합니다." },
+      "페이스 풀": { target: "후면 삼각근 · 회전근개 · 중부 승모근", how: "1. 케이블 도르래를 얼굴 높이에 세팅하고 로프를 양손으로 잡아 한 걸음 뒤로 섭니다.\n2. 팔꿈치를 어깨 높이 이상으로 벌리며 로프를 얼굴 쪽으로 당겨 손이 귀 옆에 오게 합니다.\n3. 후면 어깨와 중부 승모근을 조여 1초 정지한 뒤 천천히 팔을 뻗습니다." },
+      "리어 델트 플라이": { target: "후면 삼각근 집중", how: "1. 리어 델트 머신에 가슴을 패드에 붙이고 손잡이를 잡거나 덤벨을 들고 상체를 숙입니다.\n2. 팔꿈치를 살짝 굽힌 채 양팔을 옆뒤로 벌려 어깨 높이에서 1초 정지합니다.\n3. 후면 어깨로만 들어 올리고 반동 없이 천천히 내립니다." },
+      "바벨/덤벨 컬": { target: "이두근 집중 (상완이두근)", how: "1. 바벨 또는 덤벨을 어깨너비로 잡고 팔꿈치를 옆구리에 고정합니다.\n2. 팔꿈치를 움직이지 않고 이두근 힘으로 무게를 어깨 앞까지 말아 올려 1초 조입니다.\n3. 반동 없이 천천히 완전히 펴 이완하며 올릴 때 숨을 내쉽니다." },
+      "해머 컬": { target: "상완근 · 이두근 · 전완근", how: "1. 덤벨을 손바닥이 서로 마주 보게(중립 그립) 잡고 팔꿈치를 옆구리에 고정합니다.\n2. 손목 각도를 유지한 채 덤벨을 어깨 앞까지 말아 올려 1초 조입니다.\n3. 천천히 완전히 내리며 좌우 번갈아 수행해도 좋습니다." },
+      "트라이셉스 푸쉬다운": { target: "삼두근 집중 (팔 뒤쪽)", how: "1. 케이블 도르래를 높게 세팅하고 바 또는 로프를 어깨너비로 잡아 팔꿈치를 옆구리에 붙입니다.\n2. 위쪽 팔을 고정한 채 팔꿈치만 펴서 손잡이를 허벅지 쪽으로 눌러 내립니다.\n3. 삼두근을 1초 조인 뒤 팔꿈치가 벌어지지 않게 천천히 되돌립니다." },
+      "딥스": { target: "삼두근 · 하부 가슴", how: "1. 평행봉을 어깨너비로 잡고 팔을 편 채 몸을 지탱합니다.\n2. 상체를 곧게 세우고 팔꿈치를 뒤로 굽혀 가슴이 봉 아래로 내려가게 합니다.\n3. 삼두근으로 밀어 올라오며 어깨가 아프면 보조 밴드나 보조 무게를 활용합니다." },
+      "크런치": { target: "복직근 집중 (복근)", how: "1. 매트에 누워 무릎을 굽히고 손은 머리 옆이나 가슴에 가볍게 둡니다.\n2. 허리가 바닥에서 떨어지지 않게 고정한 채 복근으로 등을 말아 어깨뼈를 들어 올립니다.\n3. 올라올 때 숨을 내쉬고 1초 조인 뒤 천천히 내려옵니다. 목을 당기지 마세요." },
+      "플랭크": { target: "복직근 · 복횡근 · 코어 전체", how: "1. 팔꿈치를 어깨 바로 아래에 두고 발끝으로 지탱해 머리부터 발끝까지 일직선을 만듭니다.\n2. 배꼽을 등 쪽으로 당겨 코어에 힘을 주고 엉덩이가 솟거나 처지지 않게 유지합니다.\n3. 호흡을 멈추지 않고 30초~1분 버티며 자세가 무너지기 전에 마칩니다." },
+      "인클라인 걷기": { target: "심폐지구력 · 둔근 · 종아리", how: "1. 트레드밀 경사를 6~12%로 올리고 시속 4~6km 정도의 빠른 걷기 속도로 시작합니다.\n2. 손잡이를 잡지 않고 상체를 곧게 세운 채 팔을 자연스럽게 흔들며 걷습니다.\n3. 발뒤꿈치부터 부드럽게 착지하고 20~30분 유지한 뒤 경사를 낮춰 정리합니다." },
+      "사이클": { target: "심폐지구력 · 대퇴사두 · 종아리", how: "1. 안장 높이를 페달이 가장 아래에 있을 때 무릎이 살짝 굽는 정도로 맞추고 발을 페달에 고정합니다.\n2. 상체를 과하게 숙이지 않고 일정한 케이던스로 페달을 돌립니다.\n3. 저항과 속도를 조절해 20~30분 유지하고 마지막 5분은 가볍게 정리합니다." },
+      "천국의 계단": { target: "심폐지구력 · 둔근 · 하체 전반", how: "1. 스텝밀에 올라가 손잡이를 가볍게 잡고 상체를 곧게 세웁니다.\n2. 한 발씩 계단을 오르며 엉덩이와 허벅지에 힘을 주고 무릎이 발끝 방향을 향하게 합니다.\n3. 속도와 난이도를 낮게 시작해 10~20분 유지하고 상체를 손잡이에 기대지 않습니다." }
     };
 
     const FOOD_DB = [
@@ -3264,33 +3366,33 @@
       { keys: ["소고기", "우둔살", "채끝", "부채살", "안심"], unit: "g", base: 100, protein: 21.0, carbs: 0, fat: 14.0, kcal: 220 },
       { keys: ["연어"], unit: "g", base: 100, protein: 20.5, carbs: 0, fat: 13.0, kcal: 208 },
       { keys: ["고등어"], unit: "g", base: 100, protein: 19.0, carbs: 0, fat: 13.5, kcal: 205 },
-      { keys: ["참치캔", "참치"], unit: "g", base: 100, protein: 24.0, carbs: 0, fat: 3.0, kcal: 130 },
+      { keys: ["참치캔", "참치"], unit: "g", base: 100, eaG: 100, protein: 24.0, carbs: 0, fat: 3.0, kcal: 130 },
       { keys: ["두부"], unit: "g", base: 100, protein: 8.5, carbs: 2.0, fat: 4.5, kcal: 82 },
       { keys: ["잡곡밥", "현미잡곡밥"], unit: "g", base: 100, protein: 3.2, carbs: 30.0, fat: 1.0, kcal: 140 },
       { keys: ["현미밥", "발아현미밥", "현미"], unit: "g", base: 100, protein: 2.8, carbs: 26.5, fat: 0.9, kcal: 125 },
-      { keys: ["햇반", "즉석밥"], unit: "ea", base: 1, protein: 6.0, carbs: 67.0, fat: 1.0, kcal: 305 },
+      { keys: ["햇반", "즉석밥"], unit: "ea", base: 1, eaG: 200, protein: 6.0, carbs: 67.0, fat: 1.0, kcal: 305 },
       { keys: ["흰밥", "백미밥", "공기밥", "밥"], unit: "g", base: 100, protein: 2.5, carbs: 31.5, fat: 0.5, kcal: 145 },
       { keys: ["고구마"], unit: "g", base: 100, protein: 1.5, carbs: 31.0, fat: 0.2, kcal: 130 },
       { keys: ["감자"], unit: "g", base: 100, protein: 2.0, carbs: 17.0, fat: 0.1, kcal: 77 },
       { keys: ["오트밀"], unit: "g", base: 100, protein: 13.0, carbs: 60.0, fat: 7.0, kcal: 370 },
       { keys: ["땅콩버터", "피넛버터"], unit: "g", base: 100, protein: 25.0, carbs: 20.0, fat: 50.0, kcal: 590 },
       { keys: ["올리브유", "올리브오일"], unit: "g", base: 100, protein: 0, carbs: 0, fat: 100.0, kcal: 884 },
-      { keys: ["아보카도"], unit: "ea", base: 1, protein: 3.0, carbs: 11.0, fat: 21.0, kcal: 240 },
-      { keys: ["브로콜리"], unit: "ea", base: 1, protein: 2.8, carbs: 6.0, fat: 0.4, kcal: 34 },
+      { keys: ["아보카도"], unit: "ea", base: 1, eaG: 150, protein: 3.0, carbs: 11.0, fat: 21.0, kcal: 240 },
+      { keys: ["브로콜리"], unit: "ea", base: 1, eaG: 100, protein: 2.8, carbs: 6.0, fat: 0.4, kcal: 34 },
       { keys: ["양파"], unit: "g", base: 100, protein: 1.1, carbs: 9.0, fat: 0.1, kcal: 40 },
       { keys: ["애호박"], unit: "g", base: 100, protein: 1.2, carbs: 3.5, fat: 0.2, kcal: 20 },
       { keys: ["새송이버섯", "버섯"], unit: "g", base: 100, protein: 2.5, carbs: 4.5, fat: 0.3, kcal: 28 },
       { keys: ["김치"], unit: "g", base: 100, protein: 2.0, carbs: 5.0, fat: 0.5, kcal: 32 },
       { keys: ["상추", "샐러드", "채소", "야채"], unit: "g", base: 100, protein: 1.5, carbs: 3.5, fat: 0.3, kcal: 22 },
-      { keys: ["계란흰자", "달걀흰자", "흰자"], unit: "ea", base: 1, protein: 3.6, carbs: 0.2, fat: 0.1, kcal: 17 },
-      { keys: ["계란", "달걀"], unit: "ea", base: 1, protein: 6.3, carbs: 0.4, fat: 4.8, kcal: 72 },
-      { keys: ["바나나"], unit: "ea", base: 1, protein: 1.3, carbs: 24.5, fat: 0.4, kcal: 105 },
-      { keys: ["사과"], unit: "ea", base: 1, protein: 0.4, carbs: 23.0, fat: 0.3, kcal: 95 },
+      { keys: ["계란흰자", "달걀흰자", "흰자"], unit: "ea", base: 1, eaG: 33, protein: 3.6, carbs: 0.2, fat: 0.1, kcal: 17 },
+      { keys: ["계란", "달걀"], unit: "ea", base: 1, eaG: 50, protein: 6.3, carbs: 0.4, fat: 4.8, kcal: 72 },
+      { keys: ["바나나"], unit: "ea", base: 1, eaG: 120, protein: 1.3, carbs: 24.5, fat: 0.4, kcal: 105 },
+      { keys: ["사과"], unit: "ea", base: 1, eaG: 200, protein: 0.4, carbs: 23.0, fat: 0.3, kcal: 95 },
       { keys: ["그릭요거트", "요거트"], unit: "g", base: 100, protein: 9.0, carbs: 4.0, fat: 5.0, kcal: 95 },
-      { keys: ["우유"], unit: "ml", base: 100, protein: 3.2, carbs: 4.8, fat: 3.5, kcal: 65 },
-      { keys: ["프로틴", "단백질쉐이크", "쉐이크"], unit: "ea", base: 1, protein: 24.0, carbs: 3.0, fat: 1.5, kcal: 125 },
-      { keys: ["아몬드"], unit: "g", base: 100, protein: 21.0, carbs: 21.6, fat: 49.9, kcal: 580 },
-      { keys: ["식빵"], unit: "ea", base: 1, protein: 3.5, carbs: 19.5, fat: 2.0, kcal: 110 }
+      { keys: ["우유"], unit: "ml", base: 100, eaG: 200, protein: 3.2, carbs: 4.8, fat: 3.5, kcal: 65 },
+      { keys: ["프로틴", "단백질쉐이크", "쉐이크"], unit: "ea", base: 1, eaG: 30, protein: 24.0, carbs: 3.0, fat: 1.5, kcal: 125 },
+      { keys: ["아몬드"], unit: "g", base: 100, eaG: 1.2, protein: 21.0, carbs: 21.6, fat: 49.9, kcal: 580 },
+      { keys: ["식빵"], unit: "ea", base: 1, eaG: 35, protein: 3.5, carbs: 19.5, fat: 2.0, kcal: 110 }
     ];
 
     function matchFood(tokenName) {
@@ -3306,15 +3408,36 @@
     }
 
     function parseMealText(rawText) {
-      const normalized = String(rawText || "")
+      let normalized = String(rawText || "")
         .replace(/[,+/·\n]+/g, " ")
         .replace(/그람|그램/g, "g")
-        .replace(/개입|조각|공기|스쿱|팩|캔|알|쪽/g, "ea")
+        .replace(/(\d)\s*(개입|개|조각|공기|스쿱|팩|캔|알|쪽|잔|컵|그릇|장|인분)/g, "$1ea")
         .trim();
+
+      // 음식 이름 중간에 공백이 들어간 경우 보정 (예: "닭 가슴살" → "닭가슴살")
+      FOOD_DB.forEach(food => {
+        food.keys.forEach(k => {
+          if (k.length < 2) return;
+          const flex = k.split("").map(ch => ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s*");
+          normalized = normalized.replace(new RegExp(flex, "g"), k);
+        });
+      });
 
       const pattern = /([가-힣a-zA-Z]+)\s*(\d+(?:\.\d+)?)\s*(g|ml|ea)?/gi;
       const matched = [];
+      const consumed = [];
       let m;
+
+      const pushServing = (label, food) => {
+        matched.push({
+          raw: `${label} ${food.base}${food.unit === "ea" ? "개" : food.unit}`,
+          protein: round1(food.protein),
+          carbs: round1(food.carbs || 0),
+          fat: round1(food.fat || 0),
+          kcal: Math.round(food.kcal),
+          estimated: true
+        });
+      };
 
       while ((m = pattern.exec(normalized)) !== null) {
         const name = m[1];
@@ -3327,10 +3450,12 @@
         if (food) {
           estimated = true;
           let factor;
-          if (food.unit === "g" && unit === "ea") {
-            factor = (qty * 150) / 100;
-          } else if (food.unit === "ea" && unit === "g") {
-            factor = qty / 100;
+          if (food.unit === "ea") {
+            // 1개/1스쿱 단위 음식: g·ml로 입력하면 1개당 중량(eaG)으로 환산
+            factor = (unit === "g" || unit === "ml") ? qty / (food.eaG || 100) : qty / food.base;
+          } else if (unit === "ea") {
+            // g·ml 단위 음식: 개/팩 등으로 입력하면 1개당 중량(eaG, 기본 150g · ml 음식 200ml)으로 환산
+            factor = (qty * (food.eaG || (food.unit === "ml" ? 200 : 150))) / food.base;
           } else {
             factor = qty / food.base;
           }
@@ -3339,6 +3464,7 @@
           fat = (food.fat || 0) * factor;
           kcal = food.kcal * factor;
         }
+        consumed.push([m.index, m.index + m[0].length]);
         matched.push({
           raw: `${name} ${qty}${unit === "ea" ? "개" : unit}`,
           protein: round1(protein),
@@ -3349,18 +3475,21 @@
         });
       }
 
-      if (matched.length === 0) {
+      if (matched.length > 0) {
+        // 수량 없이 적은 음식 이름도 1회분으로 추가 (예: "닭가슴살 100g 샐러드")
+        const chars = normalized.split("");
+        consumed.forEach(([a, b]) => { for (let i = a; i < b && i < chars.length; i++) chars[i] = " "; });
+        const leftovers = chars.join("").match(/[가-힣a-zA-Z]+/g) || [];
+        leftovers.forEach(tok => {
+          if (tok.length < 2) return;
+          const food = matchFood(tok);
+          if (food) pushServing(tok, food);
+        });
+      } else {
         normalized.split(/\s+/).filter(Boolean).forEach(tok => {
           const food = matchFood(tok);
           if (food) {
-            matched.push({
-              raw: `${tok} 1${food.unit === "g" ? "00g" : "인분"}`,
-              protein: round1(food.protein),
-              carbs: round1(food.carbs || 0),
-              fat: round1(food.fat || 0),
-              kcal: Math.round(food.kcal),
-              estimated: true
-            });
+            pushServing(tok, food);
           } else {
             matched.push({ raw: tok, protein: 0, carbs: 0, fat: 0, kcal: 0, estimated: false });
           }
@@ -5874,6 +6003,25 @@
     const authRememberChk = document.getElementById("authRememberChk");
     const authMsgEl = document.getElementById("authMsg");
     const authSubmitBtn = document.getElementById("authSubmitBtn");
+    const signupConsentBox = document.getElementById("signupConsentBox");
+    const consentAllChk = document.getElementById("consentAllChk");
+    const consentTermsChk = document.getElementById("consentTermsChk");
+    const consentPrivacyChk = document.getElementById("consentPrivacyChk");
+
+    function syncConsentAll() {
+      const both = consentTermsChk.checked && consentPrivacyChk.checked;
+      consentAllChk.checked = both;
+      consentAllChk.indeterminate = !both && (consentTermsChk.checked || consentPrivacyChk.checked);
+      if (both) signupConsentBox.classList.remove("invalid");
+    }
+    consentAllChk.addEventListener("change", () => {
+      consentTermsChk.checked = consentAllChk.checked;
+      consentPrivacyChk.checked = consentAllChk.checked;
+      consentAllChk.indeterminate = false;
+      if (consentAllChk.checked) signupConsentBox.classList.remove("invalid");
+    });
+    consentTermsChk.addEventListener("change", syncConsentAll);
+    consentPrivacyChk.addEventListener("change", syncConsentAll);
 
     /* 읽기 전용: 화면 갱신용 확인 모달 */
     const hlConfirmBackdrop = document.getElementById("hlConfirmBackdrop");
@@ -5958,6 +6106,14 @@
       document.getElementById("authTabSignup").classList.toggle("active", mode === "signup");
       authSubmitBtn.textContent = mode === "login" ? "로그인" : "회원가입";
       authRememberRow.style.display = mode === "login" ? "flex" : "none";
+      signupConsentBox.classList.toggle("show", mode === "signup");
+      if (mode !== "signup") {
+        consentAllChk.checked = false;
+        consentAllChk.indeterminate = false;
+        consentTermsChk.checked = false;
+        consentPrivacyChk.checked = false;
+        signupConsentBox.classList.remove("invalid");
+      }
       document.getElementById("authPasswordInput").autocomplete = mode === "login" ? "current-password" : "new-password";
       authMsgEl.textContent = "";
       authMsgEl.classList.remove("ok");
@@ -6159,6 +6315,11 @@
       const password = document.getElementById("authPasswordInput").value;
       authMsgEl.textContent = "";
       authMsgEl.classList.remove("ok");
+      if (authMode === "signup" && (!consentTermsChk.checked || !consentPrivacyChk.checked)) {
+        authMsgEl.textContent = "필수 약관 및 개인정보 수집·이용에 동의해 주세요.";
+        signupConsentBox.classList.add("invalid");
+        return;
+      }
       authSubmitBtn.disabled = true;
 
       try {
@@ -6166,7 +6327,14 @@
           const { data, error } = await sbClient.auth.signUp({
             email,
             password,
-            options: { emailRedirectTo: HEALTH_REDIRECT_URL }
+            options: {
+              emailRedirectTo: HEALTH_REDIRECT_URL,
+              data: {
+                agreed_terms: true,
+                agreed_privacy: true,
+                agreed_at: new Date().toISOString()
+              }
+            }
           });
           if (error) throw error;
           if (data.session && data.user) {
@@ -6366,7 +6534,7 @@
        🤖 0원 스마트 코치 탭 (서버·API 요금 0원)
        - 앱 내장 데이터(81종 운동·해부도·자세·가이드·식단 DB·루틴)만으로 즉시 답변
        ============================================================ */
-    const COACH_WELCOME = "안녕하세요! 81종 운동 가이드·탄단지 계산·유튜브 자세 검색을 도와드리는 0원 코치예요 💪";
+    const COACH_WELCOME = "안녕하세요! 81종 운동 가이드·탄단지 계산·유튜브 자세 검색을 도와드리는 뚜비코치예요 💪";
     const COACH_FALLBACK_HOW = "1. 시작 자세에서 코어에 힘을 주고 균형을 잡습니다.\n2. 목표 부위의 긴장을 유지하며 천천히 내리고 밀어 올립니다.\n3. 호흡을 멈추지 않고 정해진 횟수를 반복합니다.";
     const COACH_STOP_TOKENS = new Set([
       "자세", "알려줘", "알려", "주세요", "해줘", "해주세요", "영상", "찾아줘", "찾아", "보여줘", "보여",
@@ -6788,7 +6956,7 @@
         if (m.role === "user") {
           return `<div class="coach-msg coach-msg-user"><div class="coach-bubble coach-bubble-user">${escapeHtml(m.text)}</div></div>`;
         }
-        return `<div class="coach-msg coach-msg-coach"><div class="coach-avatar" aria-hidden="true">🤖</div><div class="coach-bubble coach-bubble-coach">${m.html}</div></div>`;
+        return `<div class="coach-msg coach-msg-coach"><div class="coach-avatar" title="뚜비코치" aria-label="뚜비코치">🤖</div><div class="coach-bubble coach-bubble-coach">${m.html}</div></div>`;
       }).join("");
     }
 
@@ -6796,7 +6964,7 @@
       if (coachMessages.length) return;
       coachMessages.push({
         role: "coach",
-        html: `<div class="coach-card coach-welcome"><div class="coach-welcome-text">${escapeHtml(COACH_WELCOME)}</div><div class="coach-note">빠른 질문 칩을 누르거나 아래에 직접 입력해 보세요. 서버·API 없이 앱 안의 81종 운동·식단 DB로만 답해요.</div></div>`
+        html: `<div class="coach-card coach-welcome"><div class="coach-welcome-text">${escapeHtml(COACH_WELCOME)}</div><div class="coach-note">빠른 질문 칩을 누르거나 아래에 직접 입력해 보세요. 뚜비코치는 서버·API 없이 앱 안의 81종 운동·식단 DB로만 답해요.</div></div>`
       });
       renderCoachMessages();
     }
