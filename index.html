@@ -1261,9 +1261,48 @@
     .cr-ex-go { flex-shrink: 0; font-size: 11px; font-weight: 700; color: #059669; }
     .cr-ex-meta { font-size: 12px; font-weight: 700; color: #047857; padding-left: 28px; }
     .cr-ex-meta.muted { color: #94a3b8; font-weight: 600; }
+    .cr-ex-prev {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      max-width: calc(100% - 28px);
+      margin-left: 28px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #0e7490;
+      background: rgba(6, 182, 212, 0.10);
+      border: 1px solid rgba(6, 182, 212, 0.30);
+      text-align: left;
+      word-break: keep-all;
+    }
+    .cr-ex-prev.empty {
+      color: #94a3b8;
+      background: transparent;
+      border-color: rgba(148, 163, 184, 0.30);
+      font-weight: 600;
+    }
     .cr-ex-memo { font-size: 11.5px; color: #64748b; padding-left: 28px; line-height: 1.45; word-break: break-word; }
     .cr-no-ex { font-size: 12.5px; color: #94a3b8; padding: 10px 4px; }
     .cr-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 11px; }
+    .cr-load-btn {
+      grid-column: 1 / -1;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      font-family: inherit;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      color: #ffffff;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.12s ease;
+    }
+    .cr-load-btn:active { transform: scale(0.97); }
     .cr-edit-btn, .cr-del-btn {
       border-radius: 12px;
       padding: 9px 10px;
@@ -2942,6 +2981,25 @@
     .cr-ex-meta.muted, .cr-ex-memo, .cr-no-ex { color: #8da4c8 !important; }
     .cr-edit-btn { border-color: rgba(0, 212, 255, 0.42) !important; background: rgba(0, 212, 255, 0.08) !important; color: #9fe8ff !important; }
     .cr-del-btn { border-color: rgba(251, 113, 133, 0.36) !important; background: rgba(251, 113, 133, 0.10) !important; color: #fda4af !important; }
+    .cr-ex-prev {
+      color: #67e8f9 !important;
+      background: rgba(0, 212, 255, 0.12) !important;
+      border-color: rgba(0, 212, 255, 0.38) !important;
+      box-shadow: 0 0 10px rgba(0, 212, 255, 0.12) !important;
+    }
+    .cr-ex-prev.empty {
+      color: #7d93b5 !important;
+      background: rgba(141, 164, 200, 0.06) !important;
+      border-color: rgba(141, 164, 200, 0.24) !important;
+      box-shadow: none !important;
+    }
+    .cr-load-btn {
+      border: 1px solid rgba(0, 212, 255, 0.72) !important;
+      background: linear-gradient(135deg, #2563eb 0%, #1d8cf0 45%, #00d4ff 100%) !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(2, 8, 23, 0.5);
+      box-shadow: 0 0 16px rgba(0, 212, 255, 0.34), 0 6px 14px rgba(0, 0, 0, 0.42), inset 0 -2px 0 rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+    }
     .rb-section-label { color: #67e8f9 !important; }
     .rb-count-badge { color: #67e8f9 !important; background: rgba(0, 212, 255, 0.14) !important; }
     .rb-count-muted, .rb-items-empty, .rb-empty-search { color: #7d93b5 !important; }
@@ -5865,12 +5923,197 @@
       }, 0);
     }
 
+    /* ---------- 점진적 과부하: 루틴 → 운동 탭 불러오기 · 지난번 기록 배지 ---------- */
+    function readWorkoutRecords(raw) {
+      if (!raw || typeof raw !== "object") return [];
+      let recs = [];
+      if (Array.isArray(raw.records)) recs = raw.records;
+      else if (raw.weight != null || raw.reps != null || raw.sets != null) recs = [{ weight: raw.weight, reps: raw.reps, sets: raw.sets }];
+      return recs
+        .filter(r => r && typeof r === "object")
+        .map(r => ({
+          weight: r.weight == null ? "" : String(r.weight).trim(),
+          reps: r.reps == null ? "" : String(r.reps).trim(),
+          sets: r.sets == null ? "" : String(r.sets).trim()
+        }))
+        .filter(r => r.weight !== "" || r.reps !== "" || r.sets !== "");
+    }
+
+    function isCardioWorkoutEntry(raw, catTitle) {
+      if (!raw || typeof raw !== "object") return false;
+      if (raw.type === "cardio") return true;
+      if (raw.type === "strength") return false;
+      if (raw.km !== undefined || raw.kcal !== undefined) return true;
+      return /유산소/.test(String(catTitle || ""));
+    }
+
+    function formatRoutineSetText(rec) {
+      const parts = [];
+      if (rec.weight !== "") parts.push(`${rec.weight}kg`);
+      if (rec.reps !== "") parts.push(`${rec.reps}회`);
+      if (rec.sets !== "") parts.push(`${rec.sets}세트`);
+      return parts.join(" × ");
+    }
+
+    function shortRoutineDate(ds) {
+      const s = String(ds || "");
+      return s.length >= 10 ? `${s.slice(5, 7)}/${s.slice(8, 10)}` : s;
+    }
+
+    function buildRoutineHistoryIndex(db) {
+      const index = {};
+      const dates = Object.keys((db && db.days) || {}).sort();
+      dates.forEach(ds => {
+        const workouts = db.days[ds] && db.days[ds].workouts;
+        if (!workouts || typeof workouts !== "object") return;
+        Object.keys(workouts).forEach(key => {
+          const raw = workouts[key];
+          if (!raw || typeof raw !== "object") return;
+          const sep = key.indexOf(":");
+          const catTitle = sep >= 0 ? key.slice(0, sep) : "";
+          const name = sep >= 0 ? key.slice(sep + 1) : key;
+          if (!name) return;
+          const list = index[name] || (index[name] = []);
+          if (list.length && list[list.length - 1].date === ds) return;
+          if (isCardioWorkoutEntry(raw, catTitle)) {
+            if (!raw.checked) return;
+            const km = raw.km == null ? "" : String(raw.km).trim();
+            const kcal = raw.kcal == null ? "" : String(raw.kcal).trim();
+            if (!km && !kcal) return;
+            list.push({ date: ds, kind: "cardio", text: [km ? `${km}km` : "", kcal ? `${kcal}kcal` : ""].filter(Boolean).join(" · ") });
+            return;
+          }
+          if (!raw.checked) return;
+          const recs = readWorkoutRecords(raw);
+          if (!recs.length) return;
+          list.push({ date: ds, kind: "strength", records: recs, text: recs.map(formatRoutineSetText).join(" / ") });
+        });
+      });
+      return index;
+    }
+
+    function getPreviousRoutineSession(historyIndex, name, beforeDate) {
+      const list = historyIndex && historyIndex[name];
+      if (!Array.isArray(list) || !list.length) return null;
+      let prev = null;
+      list.forEach(s => { if (s.date < beforeDate) prev = s; });
+      return prev;
+    }
+
+    function resolveRoutineWorkoutKey(ex, cats, db) {
+      const name = String((ex && ex.name) || "").trim();
+      const catHint = String((ex && ex.cat) || "").trim();
+      if (catHint) {
+        const hit = cats.find(c => c.title === catHint);
+        if (hit && hit.items.includes(name)) return `${hit.title}:${name}`;
+      }
+      for (const c of cats) {
+        if (c.items.includes(name)) return `${c.title}:${name}`;
+      }
+      if (catHint) return `${catHint}:${name}`;
+      const dates = Object.keys((db && db.days) || {});
+      for (const ds of dates) {
+        const w = db.days[ds] && db.days[ds].workouts;
+        if (!w) continue;
+        const hit = Object.keys(w).find(k => (k.indexOf(":") >= 0 ? k.slice(k.indexOf(":") + 1) : k) === name);
+        if (hit) return hit;
+      }
+      return `기타 운동:${name}`;
+    }
+
+    function hasMeaningfulWorkoutEntry(existing, isCardio) {
+      if (!existing || typeof existing !== "object") return false;
+      if (isCardio) {
+        return Boolean(existing.checked || String(existing.km || "").trim() || String(existing.kcal || "").trim());
+      }
+      if (existing.checked) return true;
+      return readWorkoutRecords(existing).length > 0;
+    }
+
+    function buildRoutineImportRecords(ex, prevSession) {
+      const w = String((ex && ex.weight) || "").trim();
+      const r = String((ex && ex.reps) || "").trim();
+      const s = String((ex && ex.sets) || "").trim();
+      const prevRecs = prevSession && prevSession.kind === "strength" && Array.isArray(prevSession.records) ? prevSession.records : [];
+      if (w || r || s) {
+        const p = prevRecs[0] || { weight: "", reps: "", sets: "" };
+        return [{ weight: w || p.weight || "", reps: r || p.reps || "", sets: s || p.sets || "" }];
+      }
+      if (prevRecs.length) return prevRecs.map(rec => ({ weight: rec.weight, reps: rec.reps, sets: rec.sets }));
+      return [{ weight: "", reps: "", sets: "" }];
+    }
+
+    function loadRoutineToWorkout(routineId) {
+      const routines = loadCustomRoutines();
+      const r = routines.find(x => x.id === routineId);
+      if (!r) {
+        showToast("루틴을 찾을 수 없어요.");
+        renderRoutines();
+        return;
+      }
+      const exs = r.exercises || [];
+      if (!exs.length) {
+        showToast("불러올 운동이 없어요. 수정을 눌러 운동을 담아 주세요.");
+        return;
+      }
+
+      const db = loadDB();
+      const cats = getCategories(db);
+      const catType = {};
+      cats.forEach(c => { catType[c.title] = c.type; });
+      const historyIndex = buildRoutineHistoryIndex(db);
+      const day = getDayData(db, selectedDate);
+
+      let loaded = 0;
+      let skipped = 0;
+      const catsToOpen = new Set();
+
+      exs.forEach(ex => {
+        const name = String((ex && ex.name) || "").trim();
+        if (!name) return;
+        const key = resolveRoutineWorkoutKey(ex, cats, db);
+        const sep = key.indexOf(":");
+        const catTitle = sep >= 0 ? key.slice(0, sep) : "";
+        const type = catType[catTitle] || (/유산소/.test(catTitle) ? "cardio" : "strength");
+        const isCardio = type === "cardio";
+        // 이미 오늘 기록이 있는 종목은 기존 데이터를 덮어쓰지 않고 안전하게 건너뜀
+        if (hasMeaningfulWorkoutEntry(day.workouts[key], isCardio)) { skipped++; return; }
+        const prev = getPreviousRoutineSession(historyIndex, name, selectedDate);
+        if (isCardio) {
+          day.workouts[key] = { checked: true, type: "cardio", km: "", kcal: "" };
+        } else {
+          day.workouts[key] = { checked: true, type: "strength", records: buildRoutineImportRecords(ex, prev) };
+        }
+        loaded++;
+        if (catTitle) catsToOpen.add(catTitle);
+      });
+
+      if (!loaded) {
+        showToast(skipped ? `이미 기록된 ${skipped}종목은 건너뛰었어요. 불러온 종목이 없어요.` : "불러올 운동이 없어요.");
+        renderRoutines();
+        return;
+      }
+
+      // 불러온 부위 아코디언을 자동으로 펼쳐 운동 탭에서 바로 보이게 함
+      catsToOpen.forEach(t => openWorkoutCats.add(t));
+      saveDB(db);
+      render();
+      switchTab("workout");
+      const isToday = selectedDate === toDateStr(new Date());
+      const targetLabel = isToday ? "오늘 운동" : `${selectedDate} 운동`;
+      const skippedTxt = skipped ? ` (이미 기록된 ${skipped}종목은 건너뜀)` : "";
+      showToast(`'${r.name}' ${loaded}개 종목을 ${targetLabel}에 불러왔어요! 💪${skippedTxt}`);
+    }
+
     /* ---------- 나의루틴 탭 렌더링 ---------- */
-    function renderCustomRoutineCard(r) {
+    function renderCustomRoutineCard(r, ctx) {
       const exs = r.exercises || [];
       const totalSets = countRoutineSets(r);
       const badgeText = totalSets > 0 ? `${exs.length}종목 · ${totalSets}세트` : `${exs.length}종목`;
       const isOpen = openCustomRoutineIds.has(r.id);
+      const db = ctx && ctx.db ? ctx.db : loadDB();
+      const cats = ctx && ctx.cats ? ctx.cats : getCategories(db);
+      const histIdx = ctx && ctx.historyIndex ? ctx.historyIndex : buildRoutineHistoryIndex(db);
       const itemsHtml = exs.length
         ? exs.map((e, idx) => {
             const cat = e.cat || findExerciseCategory(e.name);
@@ -5879,6 +6122,8 @@
             if (e.reps) parts.push(`${escapeHtml(e.reps)}회`);
             if (e.sets) parts.push(`${escapeHtml(e.sets)}세트`);
             const meta = parts.length ? parts.join(" · ") : "무게·횟수·세트 미입력";
+            const prev = getPreviousRoutineSession(histIdx, e.name, selectedDate);
+            const prevText = prev ? `지난번 ${shortRoutineDate(prev.date)} · ${prev.text}` : "아직 기록 없음";
             return `
               <button type="button" class="cr-ex-item" data-cat="${escapeHtml(cat)}" data-name="${escapeHtml(e.name)}">
                 <span class="cr-ex-top">
@@ -5887,6 +6132,7 @@
                   <span class="cr-ex-go">자세 보기 ›</span>
                 </span>
                 <span class="cr-ex-meta ${parts.length ? "" : "muted"}">${meta}</span>
+                <span class="cr-ex-prev ${prev ? "" : "empty"}" data-prev-date="${prev ? escapeHtml(prev.date) : ""}">${escapeHtml(prevText)}</span>
                 ${e.memo ? `<span class="cr-ex-memo">📝 ${escapeHtml(e.memo)}</span>` : ""}
               </button>
             `;
@@ -5908,6 +6154,7 @@
             ${r.memo ? `<div class="cr-memo-line">${escapeHtml(r.memo)}</div>` : ""}
             <div class="cr-ex-list">${itemsHtml}</div>
             <div class="cr-actions">
+              <button type="button" class="cr-load-btn" data-cr-action="load" data-id="${escapeHtml(r.id)}" data-i18n="loadToWorkout">▶ 오늘 운동으로 불러오기</button>
               <button type="button" class="cr-edit-btn" data-cr-action="edit" data-id="${escapeHtml(r.id)}">✏️ 수정</button>
               <button type="button" class="cr-del-btn" data-cr-action="delete" data-id="${escapeHtml(r.id)}">🗑️ 삭제</button>
             </div>
@@ -5944,6 +6191,7 @@
           if (action === "toggle") toggleCustomRoutineCard(id);
           else if (action === "edit") openRoutineBuilder(id);
           else if (action === "delete") askDeleteCustomRoutine(id);
+          else if (action === "load") loadRoutineToWorkout(id);
           return;
         }
         const exItem = e.target.closest(".cr-ex-item");
@@ -5968,12 +6216,14 @@
           </div>`;
         return;
       }
+      const db = loadDB();
+      const ctx = { db: db, cats: getCategories(db), historyIndex: buildRoutineHistoryIndex(db) };
       container.innerHTML = `
         <div class="acc-toolbar">
           <button type="button" class="acc-tool-btn" onclick="setAllCustomRoutines(true)">모두 펼치기</button>
           <button type="button" class="acc-tool-btn" onclick="setAllCustomRoutines(false)">모두 접기</button>
         </div>
-      ` + routines.map(r => renderCustomRoutineCard(r)).join("");
+      ` + routines.map(r => renderCustomRoutineCard(r, ctx)).join("");
     }
 
     /* ---------- 루틴 빌더 모달 ---------- */
@@ -8458,6 +8708,12 @@
         tabCoach: { ko: "뚜비코치", en: "Coach", ja: "コーチ", zh: "教练" },
         restIdle: { ko: "⏱️ 휴식", en: "⏱️ Rest", ja: "⏱️ 休憩", zh: "⏱️ 休息" },
         calRest: { ko: "휴식", en: "Rest", ja: "休養", zh: "休息" },
+        loadToWorkout: {
+          ko: "▶ 오늘 운동으로 불러오기",
+          en: "▶ Load to Workout",
+          ja: "▶ 今日トレに読込",
+          zh: "▶ 加载到今日训练"
+        },
         coachWelcome: {
           ko: "안녕하세요! 81종 운동 가이드·탄단지 계산·유튜브 자세 검색을 도와드리는 뚜비코치예요 💪",
           en: "Hi! I'm Dubi Coach — here to help with 81 exercise guides, macro calculations, and YouTube form search 💪",
@@ -8673,6 +8929,13 @@
         }
       }
 
+      /* ---------- 나의 루틴: '오늘 운동으로 불러오기' 버튼 라벨 ---------- */
+      function applyRoutineTexts(lang) {
+        document.querySelectorAll("#customRoutineContainer [data-i18n='loadToWorkout']").forEach(function (el) {
+          setText(el, t("loadToWorkout", lang));
+        });
+      }
+
       function applyLanguage(lang) {
         currentLang = normalizeLang(lang);
         document.documentElement.lang = currentLang;
@@ -8686,6 +8949,7 @@
           applyCoachTexts(currentLang);
           applyRestFab(currentLang);
           applyCalendarTexts(currentLang);
+          applyRoutineTexts(currentLang);
         } catch (e) {}
       }
 
@@ -8712,6 +8976,7 @@
       wrapGlobal("updateCloudUI", function () { applyChromeTexts(currentLang); });
       wrapGlobal("renderRestTimerUI", function () { applyRestFab(currentLang); });
       wrapGlobal("renderCalendar", function () { applyCalendarTexts(currentLang); });
+      wrapGlobal("renderRoutines", function () { applyRoutineTexts(currentLang); });
       wrapGlobal("renderCoachMessages", function () { applyCoachTexts(currentLang); });
       wrapGlobal("coachInit", function () { applyCoachTexts(currentLang); });
 
