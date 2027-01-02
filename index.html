@@ -13,6 +13,7 @@
   <link rel="manifest" href="manifest.json" />
   <title>Health Log</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     :root {
@@ -1820,8 +1821,325 @@
       .rt-auto-chip { font-size: 10px; padding: 0 8px; }
     }
   </style>
+  <style id="cloud-auth-style">
+    .hidden { display: none !important; }
+
+    .app-locked header,
+    .app-locked nav,
+    .app-locked main,
+    .app-locked footer,
+    .app-locked #restTimerFab,
+    .app-locked #restTimerPanel {
+      display: none !important;
+    }
+
+    .auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: linear-gradient(160deg, #059669 0%, #10b981 45%, #065f46 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .auth-gate.hidden { display: none !important; }
+
+    .auth-gate-card {
+      width: 100%;
+      max-width: 380px;
+      background: #fff;
+      border-radius: 22px;
+      padding: 26px 22px 22px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+      text-align: left;
+    }
+    .auth-gate-brand { text-align: center; margin-bottom: 18px; }
+    .auth-gate-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.30);
+      margin-bottom: 10px;
+    }
+    .auth-gate-title { font-size: 1.38rem; font-weight: 800; color: #111827; margin: 0; }
+    .auth-gate-sub { font-size: 0.82rem; color: #6b7280; margin-top: 4px; font-weight: 600; }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f3f4f6;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .auth-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #6b7280;
+      cursor: pointer;
+    }
+    .auth-tab-btn.active {
+      background: #fff;
+      color: #047857;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .auth-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .auth-field label { font-size: 0.8rem; font-weight: 700; color: #374151; }
+    .auth-field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+    .auth-field input:focus { outline: none; border-color: #10b981; }
+    .auth-msg {
+      min-height: 18px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin: 6px 0 10px;
+      line-height: 1.4;
+      color: #dc2626;
+      word-break: keep-all;
+    }
+    .auth-msg.ok { color: #059669; }
+    .auth-remember-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 2px 0 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #374151;
+      cursor: pointer;
+      user-select: none;
+    }
+    .auth-remember-row input { width: 17px; height: 17px; accent-color: #10b981; cursor: pointer; }
+    .auth-gate-btn {
+      width: 100%;
+      border: none;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .auth-gate-btn:disabled { opacity: 0.6; }
+    .auth-links-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+    .auth-text-link {
+      background: none;
+      border: 0;
+      padding: 2px 4px;
+      color: #059669;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-family: inherit;
+    }
+    .auth-note {
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: #6b7280;
+      line-height: 1.45;
+      text-align: center;
+      word-break: keep-all;
+    }
+    .auth-loading-box {
+      text-align: center;
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+    .auth-loading-box img {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+      margin-bottom: 12px;
+    }
+
+    .cloud-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      font-size: 11.5px;
+      color: #047857;
+    }
+    .cloud-status {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 700;
+    }
+    .cloud-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .cloud-btn {
+      border: 1px solid rgba(5, 150, 105, 0.35);
+      background: #fff;
+      color: #047857;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .cloud-btn:active { transform: scale(0.95); }
+
+    .hl-footer {
+      text-align: center;
+      padding: 18px 16px 28px;
+      color: #6b7280;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+    .hl-footer strong { color: #374151; }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .footer-link {
+      color: #6b7280;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-size: 0.76rem;
+      background: none;
+      border: 0;
+      padding: 2px 4px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .footer-link.danger { color: #dc2626; font-weight: 600; }
+
+    .hl-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+    }
+    .hl-modal-backdrop.hidden { display: none !important; }
+    .hl-modal {
+      width: 100%;
+      max-width: 330px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28);
+      text-align: center;
+    }
+    .hl-modal-title { font-size: 1.02rem; font-weight: 800; color: #111827; margin-bottom: 8px; }
+    .hl-modal-msg {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #374151;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+    .hl-modal-actions { display: flex; gap: 8px; }
+    .hl-modal-actions button {
+      flex: 1;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .hl-modal-cancel { background: #f3f4f6; color: #374151; }
+    .hl-modal-ok { background: #dc2626; color: #fff; }
+    .hl-modal-ok.emerald { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+    .hl-modal input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+  </style>
 </head>
-<body>
+<body class="app-locked">
+  <div id="authGateOverlay" class="auth-gate" role="dialog" aria-modal="true">
+    <div id="authLoadingBox" class="auth-loading-box">
+      <img src="apple-touch-icon.png" alt="Health Log" /><br />
+      Health Log 불러오는 중...
+    </div>
+    <div id="authGateCard" class="auth-gate-card" style="display:none;">
+      <div class="auth-gate-brand">
+        <img src="apple-touch-icon.png" alt="Health Log" class="auth-gate-logo" />
+        <h2 class="auth-gate-title">Health Log</h2>
+        <div class="auth-gate-sub">클라우드 자동 백업 운동·식단 기록장 · 개발자 정운섭</div>
+      </div>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" id="authTabLogin">로그인</button>
+        <button type="button" class="auth-tab-btn" id="authTabSignup">회원가입</button>
+      </div>
+      <form id="authForm">
+        <div class="auth-field">
+          <label for="authEmailInput">이메일</label>
+          <input type="email" id="authEmailInput" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+        <div class="auth-field">
+          <label for="authPasswordInput">비밀번호</label>
+          <input type="password" id="authPasswordInput" placeholder="영문/숫자 6자 이상" autocomplete="current-password" minlength="6" required />
+        </div>
+        <label class="auth-remember-row" id="authRememberRow">
+          <input type="checkbox" id="authRememberChk" checked />
+          <span>자동 로그인 유지</span>
+        </label>
+        <div id="authMsg" class="auth-msg"></div>
+        <button type="submit" id="authSubmitBtn" class="auth-gate-btn">로그인</button>
+      </form>
+      <div class="auth-links-row">
+        <button type="button" class="auth-text-link" id="forgotPwBtn">비밀번호를 잊으셨나요?</button>
+        <span>·</span>
+        <a class="auth-text-link" href="privacy.html" target="_blank" rel="noopener">개인정보처리방침 · 약관</a>
+      </div>
+      <div class="auth-note">
+        로그인해야 운동·식단 기록장을 사용할 수 있으며,<br />
+        내 기록만 클라우드에 자동으로 백업·동기화돼요.
+      </div>
+    </div>
+  </div>
   <header>
     <div class="header-top">
       <h1 id="headerDateLabel">2026년 · 운동 · 식단 기록장</h1>
@@ -1830,6 +2148,13 @@
         <button type="button" class="mini-btn primary" onclick="exportBackup()">백업</button>
         <button type="button" class="mini-btn" onclick="document.getElementById('importFile').click()">불러오기</button>
         <input type="file" id="importFile" accept=".json,application/json" style="display:none;" onchange="importBackup(event)" />
+      </div>
+    </div>
+    <div class="cloud-bar">
+      <div class="cloud-status" id="cloudStatusText">☁️ 불러오는 중...</div>
+      <div class="cloud-actions">
+        <button type="button" class="cloud-btn" id="cloudSyncNowBtn" style="display:none;">동기화</button>
+        <button type="button" class="cloud-btn" id="cloudAuthBtn">로그아웃</button>
       </div>
     </div>
     <div class="week-nav">
@@ -2126,6 +2451,42 @@
       </div>
     </section>
   </main>
+
+  <footer class="hl-footer">
+    <strong>Health Log</strong> · 개발자 정운섭<br />
+    © 2027 정운섭. All rights reserved.
+    <div class="footer-links">
+      <a class="footer-link" href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>
+      <span>·</span>
+      <a class="footer-link" href="privacy.html" target="_blank" rel="noopener">이용약관</a>
+      <span>·</span>
+      <button type="button" class="footer-link danger" id="deleteAccountBtn">회원 탈퇴 / 데이터 삭제</button>
+    </div>
+  </footer>
+
+  <div id="recoveryModalBackdrop" class="hl-modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="hl-modal">
+      <div class="hl-modal-title">새 비밀번호 설정</div>
+      <p style="font-size:0.84rem; color:#4b5563; margin:0 0 12px;">재설정 링크로 접속하셨어요. 새 비밀번호(6자 이상)를 입력해 주세요.</p>
+      <input type="password" id="newRecoveryPwInput" placeholder="새 비밀번호 (6자 이상)" minlength="6" />
+      <div id="recoveryPwMsg" style="font-size:0.8rem; color:#dc2626; min-height:18px; margin-bottom:8px;"></div>
+      <div class="hl-modal-actions">
+        <button type="button" class="hl-modal-cancel" id="recoveryCancelBtn">닫기</button>
+        <button type="button" class="hl-modal-ok emerald" id="recoverySaveBtn">변경하기</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="hlConfirmBackdrop" class="hl-modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="hl-modal">
+      <div class="hl-modal-title" id="hlConfirmTitle">확인</div>
+      <div class="hl-modal-msg" id="hlConfirmMsg"></div>
+      <div class="hl-modal-actions">
+        <button type="button" class="hl-modal-cancel" id="hlConfirmCancel">취소</button>
+        <button type="button" class="hl-modal-ok" id="hlConfirmOk">확인</button>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2723,6 +3084,7 @@
 
     function saveDB(db) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      if (typeof scheduleCloudPush === "function") scheduleCloudPush();
       const el = document.getElementById("saveStatus");
       if (el) {
         const now = new Date();
@@ -3310,6 +3672,7 @@
             saveCustomRoutines(sanitizeCustomRoutines(parsed.customRoutines));
             openCustomRoutineIds.clear();
           }
+          if (typeof scheduleCloudPush === "function") scheduleCloudPush();
           render();
           showToast(hasRoutines ? "기록과 나만의 루틴을 불러왔습니다." : "기록을 불러왔습니다.");
         } catch {
@@ -3775,6 +4138,7 @@
 
     function saveCustomRoutines(list) {
       localStorage.setItem(CUSTOM_ROUTINES_KEY, JSON.stringify(Array.isArray(list) ? list : []));
+      if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
 
     function genRoutineId(existing) {
@@ -4657,9 +5021,11 @@
     }
     function saveRestPref() {
       try { localStorage.setItem(REST_PREF_KEY, String(restState.presetSec)); } catch (e) {}
+      if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
     function saveRestAuto() {
       try { localStorage.setItem(REST_AUTO_KEY, restState.autoStart ? "1" : "0"); } catch (e) {}
+      if (typeof scheduleCloudPush === "function") scheduleCloudPush();
     }
     function saveRestState() {
       try {
@@ -5046,8 +5412,530 @@
       }
     }
 
+    // --- Supabase Auth & Cloud Sync (Strict Login Gate + Auto-Login + Store Compliance) ---
+    const SUPABASE_URL = "https://taqkmnhhdsazhvlltiyw.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_6yZ-m2hX0oa5CCpc6ns1JQ_A4D8Yyte";
+    const HEALTH_TABLE = "user_health_logs";
+    const REMEMBER_KEY = "hl_auto_login_v1";
+    const SESSION_ALIVE_KEY = "hl_session_alive_v1";
+    const HEALTH_REDIRECT_URL = window.location.origin + window.location.pathname;
+
+    const sbClient = (window.supabase && typeof window.supabase.createClient === "function")
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true
+          }
+        })
+      : null;
+
+    let currentUser = null;
+    let authMode = "login";
+    let cloudPushTimer = null;
+    let isPulling = false;
+
+    const cloudStatusEl = document.getElementById("cloudStatusText");
+    const cloudAuthBtn = document.getElementById("cloudAuthBtn");
+    const cloudSyncNowBtn = document.getElementById("cloudSyncNowBtn");
+    const authGateOverlay = document.getElementById("authGateOverlay");
+    const authLoadingBox = document.getElementById("authLoadingBox");
+    const authGateCard = document.getElementById("authGateCard");
+    const authRememberRow = document.getElementById("authRememberRow");
+    const authRememberChk = document.getElementById("authRememberChk");
+    const authMsgEl = document.getElementById("authMsg");
+    const authSubmitBtn = document.getElementById("authSubmitBtn");
+
+    /* 읽기 전용: 화면 갱신용 확인 모달 */
+    const hlConfirmBackdrop = document.getElementById("hlConfirmBackdrop");
+    const hlConfirmTitle = document.getElementById("hlConfirmTitle");
+    const hlConfirmMsg = document.getElementById("hlConfirmMsg");
+    const hlConfirmOk = document.getElementById("hlConfirmOk");
+    let hlConfirmSteps = [];
+    let hlConfirmStep = 0;
+    let hlConfirmOnOk = null;
+
+    function paintHlConfirm() {
+      const s = hlConfirmSteps[hlConfirmStep] || {};
+      if (s.title) hlConfirmTitle.textContent = s.title;
+      hlConfirmMsg.textContent = s.msg || "";
+      hlConfirmOk.textContent = s.okLabel || "확인";
+      hlConfirmOk.classList.toggle("emerald", !!s.emerald);
+    }
+    function openHlConfirm(stepsOrMsg, onOk, okLabel) {
+      hlConfirmSteps = Array.isArray(stepsOrMsg) ? stepsOrMsg : [{ title: "확인", msg: stepsOrMsg, okLabel: okLabel || "확인" }];
+      hlConfirmStep = 0;
+      hlConfirmOnOk = onOk;
+      paintHlConfirm();
+      hlConfirmBackdrop.classList.remove("hidden");
+    }
+    function closeHlConfirm() {
+      hlConfirmBackdrop.classList.add("hidden");
+      hlConfirmOnOk = null;
+    }
+    hlConfirmOk.addEventListener("click", async () => {
+      if (hlConfirmStep < hlConfirmSteps.length - 1) {
+        hlConfirmStep++;
+        paintHlConfirm();
+        return;
+      }
+      const fn = hlConfirmOnOk;
+      closeHlConfirm();
+      if (typeof fn === "function") await fn();
+    });
+    document.getElementById("hlConfirmCancel").addEventListener("click", closeHlConfirm);
+    hlConfirmBackdrop.addEventListener("click", (e) => { if (e.target === hlConfirmBackdrop) closeHlConfirm(); });
+
+    function shortTimeNow() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function setCloudStatus(text) {
+      if (cloudStatusEl) cloudStatusEl.textContent = text;
+    }
+
+    function lockAppToLogin() {
+      document.body.classList.add("app-locked");
+      authLoadingBox.style.display = "none";
+      authGateCard.style.display = "block";
+      authGateOverlay.classList.remove("hidden");
+    }
+
+    function unlockApp() {
+      document.body.classList.remove("app-locked");
+      authGateOverlay.classList.add("hidden");
+      if (typeof updateRestTabBarHeight === "function") setTimeout(updateRestTabBarHeight, 60);
+    }
+
+    function updateCloudUI() {
+      if (currentUser) {
+        const label = (currentUser.email || "로그인됨").split("@")[0];
+        setCloudStatus(`☁️ ${label} · 자동 백업 중`);
+        cloudAuthBtn.textContent = "로그아웃";
+        cloudSyncNowBtn.style.display = "inline-block";
+        unlockApp();
+      } else {
+        setCloudStatus("☁️ 로그인 필요");
+        cloudAuthBtn.textContent = "로그인";
+        cloudSyncNowBtn.style.display = "none";
+        lockAppToLogin();
+      }
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      document.getElementById("authTabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("authTabSignup").classList.toggle("active", mode === "signup");
+      authSubmitBtn.textContent = mode === "login" ? "로그인" : "회원가입";
+      authRememberRow.style.display = mode === "login" ? "flex" : "none";
+      document.getElementById("authPasswordInput").autocomplete = mode === "login" ? "current-password" : "new-password";
+      authMsgEl.textContent = "";
+      authMsgEl.classList.remove("ok");
+    }
+
+    function hasLocalUserData() {
+      try {
+        const db = loadDB();
+        if (Object.keys(db.days || {}).length > 0) return true;
+        if (Object.keys(db.calendarParts || {}).length > 0) return true;
+        if (Object.keys(db.customGuides || {}).length > 0) return true;
+        if (loadCustomRoutines().length > 0) return true;
+        if (localStorage.getItem(REST_PREF_KEY) || localStorage.getItem(REST_AUTO_KEY)) return true;
+      } catch (e) {}
+      return false;
+    }
+
+    function isCloudPayloadEmpty(payload) {
+      if (!payload || typeof payload !== "object") return true;
+      const db = payload.db || {};
+      const hasDb = Object.keys(db.days || {}).length > 0
+        || Object.keys(db.calendarParts || {}).length > 0
+        || Object.keys(db.customGuides || {}).length > 0;
+      const hasRoutines = Array.isArray(payload.customRoutines) && payload.customRoutines.length > 0;
+      const hasRest = (payload.restTimerPref !== null && payload.restTimerPref !== undefined && payload.restTimerPref !== "")
+        || (payload.restTimerAutoStart !== null && payload.restTimerAutoStart !== undefined && payload.restTimerAutoStart !== "");
+      return !(hasDb || hasRoutines || hasRest);
+    }
+
+    function getFullPayload() {
+      let restPref = null;
+      let restAuto = null;
+      try { restPref = localStorage.getItem(REST_PREF_KEY); } catch (e) {}
+      try { restAuto = localStorage.getItem(REST_AUTO_KEY); } catch (e) {}
+      return {
+        db: loadDB(),
+        customRoutines: loadCustomRoutines(),
+        restTimerPref: restPref,
+        restTimerAutoStart: restAuto
+      };
+    }
+
+    function applyFullPayload(payload) {
+      if (!payload || typeof payload !== "object") return;
+      const localDb = loadDB();
+      const cloudDb = payload.db && typeof payload.db === "object" ? payload.db : null;
+      let nextDb = localDb;
+      if (cloudDb) {
+        const pick = (localMap, cloudMap) => {
+          const out = {};
+          if (localMap && typeof localMap === "object") Object.keys(localMap).forEach(k => { out[k] = localMap[k]; });
+          if (cloudMap && typeof cloudMap === "object") Object.keys(cloudMap).forEach(k => { out[k] = cloudMap[k]; });
+          return out;
+        };
+        nextDb = {
+          days: pick(localDb.days, cloudDb.days),
+          customGuides: pick(localDb.customGuides, cloudDb.customGuides),
+          calendarParts: pick(localDb.calendarParts, cloudDb.calendarParts)
+        };
+      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(nextDb)); } catch (e) {}
+
+      if (Array.isArray(payload.customRoutines)) {
+        const cloudRoutines = sanitizeCustomRoutines(payload.customRoutines);
+        if (cloudRoutines.length) {
+          const map = new Map();
+          loadCustomRoutines().forEach(r => { if (r && r.id) map.set(r.id, r); });
+          cloudRoutines.forEach(r => { if (r && r.id) map.set(r.id, r); });
+          try { localStorage.setItem(CUSTOM_ROUTINES_KEY, JSON.stringify([...map.values()])); } catch (e) {}
+        }
+      }
+      if (payload.restTimerPref !== null && payload.restTimerPref !== undefined && payload.restTimerPref !== "") {
+        try { localStorage.setItem(REST_PREF_KEY, String(payload.restTimerPref)); } catch (e) {}
+      }
+      if (payload.restTimerAutoStart !== null && payload.restTimerAutoStart !== undefined && payload.restTimerAutoStart !== "") {
+        try { localStorage.setItem(REST_AUTO_KEY, String(payload.restTimerAutoStart)); } catch (e) {}
+      }
+    }
+
+    function refreshAfterCloudApply() {
+      openCustomRoutineIds.clear();
+      try {
+        const rp = localStorage.getItem(REST_PREF_KEY);
+        if (rp !== null && rp !== "") {
+          const sec = restClampSec(parseInt(rp, 10));
+          restState.presetSec = sec;
+          if (!restState.running) {
+            restState.totalMs = sec * 1000;
+            restState.remainingMs = sec * 1000;
+          }
+        }
+        const ra = localStorage.getItem(REST_AUTO_KEY);
+        if (ra !== null && ra !== "") restState.autoStart = ra !== "0" && ra !== "false";
+      } catch (e) {}
+      try { render(); } catch (e) {}
+      try { renderRestTimerUI(); } catch (e) {}
+    }
+
+    async function pushToCloud(silent = false) {
+      if (!sbClient || !currentUser) return;
+      try {
+        if (!silent) setCloudStatus("☁️ 백업 중...");
+        const { error } = await sbClient
+          .from(HEALTH_TABLE)
+          .upsert({
+            user_id: currentUser.id,
+            payload: getFullPayload(),
+            updated_at: new Date().toISOString()
+          }, { onConflict: "user_id" });
+        if (error) throw error;
+        const label = (currentUser.email || "로그인됨").split("@")[0];
+        setCloudStatus(`☁️ ${label} · 백업됨 ${shortTimeNow()}`);
+      } catch (err) {
+        setCloudStatus("⚠️ 오프라인 · 기기에 임시 저장됨");
+      }
+    }
+
+    function scheduleCloudPush() {
+      if (!sbClient || !currentUser) return;
+      if (cloudPushTimer) clearTimeout(cloudPushTimer);
+      cloudPushTimer = setTimeout(() => {
+        cloudPushTimer = null;
+        pushToCloud(true);
+      }, 1200);
+    }
+
+    async function pullFromCloud(uploadIfEmpty = false) {
+      if (!sbClient || !currentUser || isPulling) return;
+      isPulling = true;
+      try {
+        setCloudStatus("☁️ 동기화 확인 중...");
+        const { data, error } = await sbClient
+          .from(HEALTH_TABLE)
+          .select("payload, updated_at")
+          .eq("user_id", currentUser.id)
+          .maybeSingle();
+        if (error) throw error;
+
+        if (data && !isCloudPayloadEmpty(data.payload)) {
+          applyFullPayload(data.payload);
+          refreshAfterCloudApply();
+          const label = (currentUser.email || "로그인됨").split("@")[0];
+          setCloudStatus(`☁️ ${label} · 동기화됨 ${shortTimeNow()}`);
+          if (uploadIfEmpty) {
+            showToast("클라우드 기록을 불러왔어요!");
+            if (hasLocalUserData()) await pushToCloud(true);
+          }
+        } else if (uploadIfEmpty && hasLocalUserData()) {
+          await pushToCloud(false);
+          showToast("이 기기 기록을 클라우드에 첫 백업했어요!");
+        } else {
+          updateCloudUI();
+        }
+      } catch (err) {
+        setCloudStatus("⚠️ 동기화 실패 · 기기 저장 사용 중");
+      } finally {
+        isPulling = false;
+      }
+    }
+
+    document.getElementById("authTabLogin").addEventListener("click", () => setAuthMode("login"));
+    document.getElementById("authTabSignup").addEventListener("click", () => setAuthMode("signup"));
+
+    cloudAuthBtn.addEventListener("click", async () => {
+      if (!sbClient) {
+        showToast("네트워크 연결을 확인해 주세요.");
+        return;
+      }
+      if (currentUser) {
+        openHlConfirm([{ title: "로그아웃", msg: "로그아웃할까요? (클라우드 기록은 안전하게 보관됩니다)", okLabel: "로그아웃" }], async () => {
+          if (cloudPushTimer) { clearTimeout(cloudPushTimer); cloudPushTimer = null; }
+          await sbClient.auth.signOut();
+          sessionStorage.removeItem(SESSION_ALIVE_KEY);
+          currentUser = null;
+          setAuthMode("login");
+          document.getElementById("authPasswordInput").value = "";
+          updateCloudUI();
+          showToast("로그아웃했어요.");
+        });
+      } else {
+        lockAppToLogin();
+      }
+    });
+
+    cloudSyncNowBtn.addEventListener("click", async () => {
+      if (!currentUser) return;
+      await pullFromCloud(false);
+      await pushToCloud(false);
+      showToast("클라우드 동기화를 완료했어요!");
+    });
+
+    document.getElementById("authForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sbClient) {
+        authMsgEl.textContent = "서버 연결 모듈을 불러오지 못했어요. 새로고침 후 다시 시도해 주세요.";
+        return;
+      }
+      const email = document.getElementById("authEmailInput").value.trim();
+      const password = document.getElementById("authPasswordInput").value;
+      authMsgEl.textContent = "";
+      authMsgEl.classList.remove("ok");
+      authSubmitBtn.disabled = true;
+
+      try {
+        if (authMode === "signup") {
+          const { data, error } = await sbClient.auth.signUp({
+            email,
+            password,
+            options: { emailRedirectTo: HEALTH_REDIRECT_URL }
+          });
+          if (error) throw error;
+          if (data.session && data.user) {
+            localStorage.setItem(REMEMBER_KEY, "true");
+            sessionStorage.setItem(SESSION_ALIVE_KEY, "1");
+            currentUser = data.user;
+            updateCloudUI();
+            await pullFromCloud(true);
+          } else {
+            authMsgEl.classList.add("ok");
+            authMsgEl.textContent = "가입 메일을 보냈어요! 메일함에서 인증 링크를 누른 뒤 로그인해 주세요.";
+          }
+        } else {
+          const keepLoggedIn = authRememberChk.checked;
+          const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          localStorage.setItem(REMEMBER_KEY, keepLoggedIn ? "true" : "false");
+          sessionStorage.setItem(SESSION_ALIVE_KEY, "1");
+          currentUser = data.user;
+          updateCloudUI();
+          await pullFromCloud(true);
+        }
+      } catch (err) {
+        const msg = (err && err.message) ? err.message : "처리 중 오류가 발생했어요.";
+        if (msg.includes("Invalid login credentials")) {
+          authMsgEl.textContent = "이메일 또는 비밀번호가 맞지 않아요.";
+        } else if (msg.includes("Email not confirmed")) {
+          authMsgEl.textContent = "이메일 인증이 아직 안 됐어요. 메일함의 인증 링크를 먼저 눌러 주세요.";
+        } else if (msg.includes("User already registered")) {
+          authMsgEl.textContent = "이미 가입된 이메일이에요. 로그인 탭에서 들어가 주세요.";
+        } else {
+          authMsgEl.textContent = msg;
+        }
+      } finally {
+        authSubmitBtn.disabled = false;
+      }
+    });
+
+    async function performAccountDeletion() {
+      const uid = currentUser.id;
+      try {
+        const { error: delErr } = await sbClient
+          .from(HEALTH_TABLE)
+          .delete()
+          .eq("user_id", uid);
+        if (delErr) throw delErr;
+
+        let fullDeleted = false;
+        try {
+          const { error: rpcErr } = await sbClient.rpc("delete_my_account");
+          if (!rpcErr) fullDeleted = true;
+        } catch (_e) {
+          fullDeleted = false;
+        }
+
+        try { stopRestTicker(); } catch (e) {}
+        restState.running = false;
+        restState.finished = false;
+        restState.endAt = 0;
+        localStorage.clear();
+        sessionStorage.clear();
+        try { await sbClient.auth.signOut(); } catch (e) {}
+        currentUser = null;
+        openCustomRoutineIds.clear();
+        updateCloudUI();
+        render();
+        renderRestTimerUI();
+        if (fullDeleted) {
+          showToast("계정과 모든 데이터가 영구 삭제됐어요.");
+        } else {
+          showToast("기록이 모두 삭제되고 로그아웃됐어요. (인증 계정 완전 삭제 문의: huney99@naver.com)");
+        }
+      } catch (err) {
+        showToast("삭제 중 오류: " + (err?.message || "다시 시도해 주세요."));
+      }
+    }
+
+    async function initCloudAuth() {
+      const savedRemember = localStorage.getItem(REMEMBER_KEY);
+      authRememberChk.checked = savedRemember !== "false";
+
+      if (!sbClient) {
+        lockAppToLogin();
+        authMsgEl.textContent = "서버에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 새로고침해 주세요.";
+        return;
+      }
+
+      const { data } = await sbClient.auth.getSession();
+      const autoLoginAllowed = localStorage.getItem(REMEMBER_KEY) !== "false";
+      const hasLiveTabSession = sessionStorage.getItem(SESSION_ALIVE_KEY) === "1";
+
+      if (data && data.session && data.session.user) {
+        if (!autoLoginAllowed && !hasLiveTabSession) {
+          await sbClient.auth.signOut();
+          currentUser = null;
+          updateCloudUI();
+        } else {
+          sessionStorage.setItem(SESSION_ALIVE_KEY, "1");
+          currentUser = data.session.user;
+          updateCloudUI();
+          await pullFromCloud(true);
+        }
+      } else {
+        currentUser = null;
+        updateCloudUI();
+      }
+
+      sbClient.auth.onAuthStateChange((event, session) => {
+        if (event === "PASSWORD_RECOVERY") {
+          document.getElementById("recoveryModalBackdrop")?.classList.remove("hidden");
+        }
+        if (session && session.user) {
+          currentUser = session.user;
+          sessionStorage.setItem(SESSION_ALIVE_KEY, "1");
+        } else {
+          currentUser = null;
+        }
+        updateCloudUI();
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && currentUser && !cloudPushTimer) {
+          pullFromCloud(false);
+        }
+      });
+
+      // 비밀번호 재설정 메일 발송
+      const forgotPwBtn = document.getElementById("forgotPwBtn");
+      if (forgotPwBtn) {
+        forgotPwBtn.addEventListener("click", async () => {
+          if (!sbClient) {
+            showToast("서버 연결을 확인한 뒤 다시 시도해 주세요.");
+            return;
+          }
+          const email = (document.getElementById("authEmailInput")?.value || "").trim();
+          if (!email) {
+            authMsgEl.style.color = "#b91c1c";
+            authMsgEl.textContent = "위 이메일 칸에 가입하신 이메일을 먼저 입력해 주세요.";
+            document.getElementById("authEmailInput")?.focus();
+            return;
+          }
+          forgotPwBtn.disabled = true;
+          try {
+            const { error } = await sbClient.auth.resetPasswordForEmail(email, { redirectTo: HEALTH_REDIRECT_URL });
+            if (error) throw error;
+            authMsgEl.style.color = "#059669";
+            authMsgEl.textContent = "비밀번호 재설정 메일을 보냈어요! 메일함(스팸함 포함)을 확인해 주세요.";
+          } catch (err) {
+            authMsgEl.style.color = "#b91c1c";
+            authMsgEl.textContent = "재설정 메일 발송 실패: " + (err?.message || "다시 시도해 주세요.");
+          } finally {
+            forgotPwBtn.disabled = false;
+          }
+        });
+      }
+
+      document.getElementById("recoveryCancelBtn")?.addEventListener("click", () => {
+        document.getElementById("recoveryModalBackdrop")?.classList.add("hidden");
+      });
+
+      document.getElementById("recoverySaveBtn")?.addEventListener("click", async () => {
+        const input = document.getElementById("newRecoveryPwInput");
+        const msg = document.getElementById("recoveryPwMsg");
+        const pw = (input?.value || "").trim();
+        if (pw.length < 6) {
+          if (msg) msg.textContent = "비밀번호는 6자 이상 입력해 주세요.";
+          return;
+        }
+        try {
+          const { error } = await sbClient.auth.updateUser({ password: pw });
+          if (error) throw error;
+          if (input) input.value = "";
+          document.getElementById("recoveryModalBackdrop")?.classList.add("hidden");
+          showToast("비밀번호가 성공적으로 변경됐어요! 🎉");
+        } catch (err) {
+          if (msg) msg.textContent = "변경 실패: " + (err?.message || "다시 시도해 주세요.");
+        }
+      });
+
+      // 회원 탈퇴 / 데이터 영구 삭제 (커스텀 더블 확인 모달)
+      const deleteAccountBtn = document.getElementById("deleteAccountBtn");
+      if (deleteAccountBtn) {
+        deleteAccountBtn.addEventListener("click", () => {
+          if (!currentUser || !sbClient) {
+            showToast("로그인된 상태에서만 계정을 삭제할 수 있어요.");
+            return;
+          }
+          openHlConfirm([
+            { title: "회원 탈퇴", msg: "정말 회원 탈퇴를 진행할까요? 내 운동·식단 기록이 모두 삭제됩니다.", okLabel: "다음" },
+            { title: "마지막 확인", msg: "클라우드와 이 기기의 모든 기록이 영구 삭제되며, 삭제한 기록은 복구할 수 없습니다.", okLabel: "영구 삭제" }
+          ], performAccountDeletion);
+        });
+      }
+    }
+
     initRestTimer();
     render();
+    initCloudAuth();
   </script>
 </body>
 </html>

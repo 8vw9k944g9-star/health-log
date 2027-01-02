@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Log · 개인정보처리방침 및 이용약관</title>
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: #f3f6f4;
+      color: #1f2937;
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+    header p {
+      margin: 6px 0 0;
+      font-size: 0.88rem;
+      opacity: 0.92;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 22px 16px 48px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      color: #059669;
+    }
+    h3 {
+      margin: 14px 0 6px;
+      font-size: 0.95rem;
+      color: #111827;
+    }
+    p, li {
+      font-size: 0.9rem;
+      color: #374151;
+    }
+    ul {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+    a {
+      color: #059669;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 10px 18px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    footer {
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.8rem;
+      padding-bottom: 28px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Health Log</h1>
+    <p>개인정보처리방침 및 서비스 이용약관</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>1. 개인정보처리방침</h2>
+      <p><strong>시행일자:</strong> 2027년 1월 2일 · <strong>운영자/개발자:</strong> 정운섭</p>
+
+      <h3>① 수집하는 개인정보 항목</h3>
+      <ul>
+        <li>회원가입 및 로그인 식별 정보: <strong>이메일 주소</strong> (비밀번호는 인증 서버에서 암호화되어 저장되며 운영자도 열람할 수 없습니다.)</li>
+        <li>서비스 이용 데이터: 사용자가 직접 입력한 <strong>운동 기록, 식단 기록, 나만의 루틴, 체중 및 각종 기록 데이터</strong>(날짜별 운동 세트·식단 메뉴·탄수화물/단백질/지방/칼로리, 달력 부위 체크, 휴식 타이머 설정 등)</li>
+      </ul>
+
+      <h3>② 수집 및 이용 목적</h3>
+      <ul>
+        <li>회원 식별, 로그인 및 비밀번호 재설정 안내</li>
+        <li>여러 기기(iPhone, iPad, Android, PC) 간 운동·식단 기록 자동 백업 및 동기화</li>
+      </ul>
+
+      <h3>③ 보관 위치 및 보안</h3>
+      <ul>
+        <li>데이터는 클라우드 데이터베이스 <strong>Supabase (AWS 서울 리전, ap-northeast-2)</strong>에 암호화 전송(HTTPS)으로 저장됩니다.</li>
+        <li>행 수준 보안 정책(RLS)이 적용되어 <strong>본인 계정 외 타인은 어떠한 기록도 조회·수정·삭제할 수 없습니다.</strong></li>
+      </ul>
+
+      <h3>④ 제3자 제공 및 광고</h3>
+      <p>Health Log는 사용자의 개인정보와 운동·식단 기록을 외부에 판매하거나 제3자에게 제공하지 않습니다.</p>
+
+      <h3>⑤ 보유 기간 및 회원 탈퇴(데이터 삭제)</h3>
+      <ul>
+        <li>회원 탈퇴 요청 시 저장된 운동·식단 기록은 즉시 영구 삭제되며, 복구할 수 없습니다.</li>
+        <li>앱 하단의 <strong>[회원 탈퇴 / 데이터 삭제]</strong> 버튼으로 직접 삭제하거나, 아래 이메일로 요청하시면 지체 없이 완전 삭제 처리합니다.</li>
+      </ul>
+
+      <h3>⑥ 개인정보 보호 문의처</h3>
+      <p>개발자 정운섭 · 이메일: <a href="mailto:huney99@naver.com">huney99@naver.com</a></p>
+    </div>
+
+    <div class="card">
+      <h2>2. 서비스 이용약관</h2>
+      <ul>
+        <li><strong>서비스 성격:</strong> Health Log는 개인의 운동·식단·체중 기록과 관리를 돕는 기록장 웹/모바일 앱입니다.</li>
+        <li><strong>계정 관리 책임:</strong> 사용자의 이메일 및 비밀번호 관리 책임은 사용자 본인에게 있습니다.</li>
+        <li><strong>데이터 백업 안내:</strong> 서비스는 안정적인 클라우드 동기화를 제공하지만, 천재지변이나 외부 인프라 장애로 인한 데이터 손실에 대비해 중요한 기록은 앱의 백업(JSON) 기능으로 별도 보관하실 수 있습니다.</li>
+        <li><strong>건강 정보 안내:</strong> 앱이 제공하는 칼로리·단백질 계산과 운동 가이드는 참고용이며, 의학적 진단이나 전문가의 치료를 대신하지 않습니다.</li>
+        <li><strong>금지 행위:</strong> 타인의 계정 무단 접속, 서비스 정상 운영을 방해하는 행위, 불법적 목적의 이용을 금지합니다.</li>
+        <li><strong>약관 변경:</strong> 법령 변경이나 기능 업데이트 시 본 페이지를 통해 사전 안내합니다.</li>
+      </ul>
+    </div>
+
+    <div style="text-align:center;">
+      <a class="back-link" href="./">← Health Log로 돌아가기</a>
+    </div>
+  </main>
+
+  <footer>
+    Health Log · 개발자 정운섭<br />
+    © 2027 정운섭. All rights reserved.
+  </footer>
+</body>
+</html>
