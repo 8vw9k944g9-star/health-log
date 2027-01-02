@@ -2150,6 +2150,8 @@
 
     /* ── 🤖 0원 코치 탭 ── */
     #tab-coach { padding-bottom: 92px; }
+    /* 탭 전환 페이드(transform)가 하단 고정 입력창 좌표를 흔들지 않도록 코치 탭은 전환 애니메이션을 끔 */
+    #tab-coach.tab-panel.active { animation: none; }
     .coach-quick-chips {
       display: flex;
       flex-wrap: wrap;
