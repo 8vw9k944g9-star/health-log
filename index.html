@@ -8665,7 +8665,10 @@
         });
         var sel = $("calSelectedParts");
         if (sel) {
-          var parts = sel.textContent.split(" · ").map(function (p) { return p.trim() === "휴식" ? rest : p; });
+          var restWords = ["휴식", t("calRest", "en"), t("calRest", "ja"), t("calRest", "zh")];
+          var parts = sel.textContent.split(" · ").map(function (p) {
+            return restWords.indexOf(p.trim()) >= 0 ? rest : p;
+          });
           setText(sel, parts.join(" · "));
         }
       }
