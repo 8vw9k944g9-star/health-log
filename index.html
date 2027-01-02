@@ -7917,7 +7917,10 @@
       }
       function applyRestFab(lang) {
         var fabLabel = $("restTimerFabLabel");
-        if (fabLabel && fabLabel.textContent.trim() === "⏱️ 휴식") {
+        if (!fabLabel) return;
+        var cur = fabLabel.textContent.trim();
+        var idleTexts = SUPPORTED.map(function (code) { return t("restIdle", code); });
+        if (idleTexts.indexOf(cur) >= 0 || cur === "⏱️ 휴식") {
           setText(fabLabel, t("restIdle", lang));
         }
       }
