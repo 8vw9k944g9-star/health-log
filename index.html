@@ -2096,6 +2096,401 @@
       margin-bottom: 10px;
     }
   </style>
+  <style id="coach-style">
+    /* ── 하단 탭바 9칸 (달력·운동·비교·루틴·식단·요약·단백질·가이드·🤖 코치) ── */
+    nav.tab-bar {
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      padding: 6px 2px;
+    }
+    .tab-btn {
+      min-width: 0;
+      padding: 5px 0;
+      gap: 2px;
+      font-size: 9.5px;
+      letter-spacing: -0.03em;
+    }
+    .tab-btn .icon { font-size: 16px; }
+    @media (max-width: 380px) {
+      nav.tab-bar { padding: 6px 1px; }
+      .tab-btn { font-size: 8.5px; }
+      .tab-btn .icon { font-size: 15px; }
+    }
+
+    /* ── 가이드 모달: ▶ 유튜브에서 자세 영상 검색 버튼 ── */
+    .guide-yt-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(220, 38, 38, 0.55);
+      background: linear-gradient(135deg, #fff5f5 0%, #fee2e2 100%);
+      color: #dc2626;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.08);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .guide-yt-btn:active { transform: scale(0.97); box-shadow: 0 1px 4px rgba(220, 38, 38, 0.14); }
+    .guide-yt-note {
+      margin: 5px 0 0;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+
+    /* ── 🤖 0원 코치 탭 ── */
+    #tab-coach { padding-bottom: 92px; }
+    .coach-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+    .coach-qchip {
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 100%);
+      color: #047857;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.08);
+      transition: transform 0.12s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .coach-qchip:active { transform: scale(0.95); }
+    .coach-messages { display: flex; flex-direction: column; gap: 10px; }
+    .coach-msg { display: flex; }
+    .coach-msg-user { justify-content: flex-end; }
+    .coach-msg-coach { justify-content: flex-start; align-items: flex-start; gap: 6px; }
+    .coach-avatar {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.16);
+    }
+    .coach-bubble { word-break: keep-all; }
+    .coach-bubble-user {
+      max-width: 82%;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      padding: 10px 13px;
+      border-radius: 16px 16px 4px 16px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.24);
+    }
+    .coach-bubble-coach { flex: 1 1 auto; min-width: 0; }
+    .coach-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-radius: 18px;
+      padding: 13px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .coach-welcome-text { font-size: 13.5px; font-weight: 700; color: #0f172a; line-height: 1.6; }
+    .coach-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .coach-card-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+    }
+    .coach-cat-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      border-radius: 999px;
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+    .coach-sub-text {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #64748b;
+      margin: -4px 0 8px;
+      word-break: keep-all;
+    }
+    .coach-visual .guide-visual-grid { gap: 6px; }
+    .coach-visual .guide-visual-card { padding: 5px; border-radius: 12px; }
+    .coach-visual .guide-visual-card img { height: 112px; }
+    .coach-visual .guide-visual-caption { font-size: 10.5px; margin-top: 2px; }
+    .coach-steps-label { margin-top: 10px; font-size: 12px; font-weight: 800; color: #047857; }
+    .coach-steps {
+      margin: 5px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .coach-steps li {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #334155;
+      word-break: keep-all;
+    }
+    .coach-yt-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px 10px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(220, 38, 38, 0.5);
+      background: linear-gradient(135deg, #fff5f5 0%, #fee2e2 100%);
+      color: #dc2626;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      word-break: keep-all;
+      letter-spacing: -0.01em;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.08);
+      transition: transform 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .coach-yt-link:active { transform: scale(0.97); }
+    .coach-yt-note {
+      margin-top: 5px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+    .coach-ex-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .coach-ex-actions.single { grid-template-columns: 1fr; }
+    .coach-action-btn {
+      border-radius: 12px;
+      padding: 11px 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: -0.01em;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease;
+      word-break: keep-all;
+    }
+    .coach-action-btn:active { transform: scale(0.96); }
+    .coach-action-btn.ghost {
+      border: 1.5px solid rgba(16, 185, 129, 0.35);
+      background: #f8fffb;
+      color: #047857;
+    }
+    .coach-action-btn.primary {
+      border: none;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.26);
+    }
+    .coach-alt-label { margin-top: 10px; font-size: 11px; font-weight: 800; color: #64748b; }
+    .coach-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .coach-chip {
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .coach-chip:active { transform: scale(0.96); border-color: #10b981; background: #ecfdf5; }
+    .coach-chip-list { display: flex; flex-direction: column; gap: 6px; }
+    .coach-ex-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 14px;
+      background: linear-gradient(145deg, #ffffff 0%, #f0fdf7 100%);
+      padding: 6px 10px 6px 6px;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .coach-ex-chip:active { transform: scale(0.98); border-color: #10b981; }
+    .coach-ex-chip img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      flex-shrink: 0;
+    }
+    .coach-chip-emoji { width: 46px; text-align: center; font-size: 20px; flex-shrink: 0; }
+    .coach-chip-text { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+    .coach-chip-name { font-size: 13px; font-weight: 800; color: #0f172a; word-break: keep-all; }
+    .coach-chip-sub { font-size: 10.5px; font-weight: 700; color: #059669; }
+    .coach-note {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: #64748b;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .coach-meal-query {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      margin: 4px 0 7px;
+      word-break: break-word;
+    }
+    .coach-macro-row { margin: 0 0 9px; justify-content: flex-start; }
+    .coach-meal-list { display: flex; flex-direction: column; gap: 5px; }
+    .coach-meal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 7px 9px;
+      border-radius: 11px;
+      background: #f8fafc;
+      border: 1px solid #eef2f7;
+    }
+    .coach-meal-name { font-size: 12.5px; font-weight: 800; color: #0f172a; }
+    .coach-meal-macros { font-size: 11px; font-weight: 700; color: #475569; white-space: nowrap; }
+    .coach-meal-macros.muted { color: #94a3b8; font-weight: 600; white-space: normal; }
+    .coach-routine-summary {
+      font-size: 12px;
+      color: #475569;
+      font-weight: 600;
+      margin: 4px 0 8px;
+    }
+    .coach-routine-row {
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #eef2f7;
+      margin-top: 6px;
+    }
+    .coach-routine-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .coach-routine-name { font-size: 13px; font-weight: 800; color: #0f172a; word-break: keep-all; }
+    .coach-routine-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #047857;
+      background: #ecfdf5;
+      border-radius: 999px;
+      padding: 2px 7px;
+      white-space: nowrap;
+    }
+    .coach-routine-memo { font-size: 11px; color: #64748b; margin-top: 3px; word-break: keep-all; }
+    .coach-routine-ex {
+      font-size: 11px;
+      color: #475569;
+      margin-top: 4px;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    .coach-routine-empty {
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.6;
+      margin-top: 4px;
+      word-break: keep-all;
+    }
+
+    /* 하단 고정 입력창 — 탭바 위에 띄우고, 휴식 타이머는 그 위로 올림 */
+    .coach-input-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(var(--tab-bar-height, 68px) + 10px);
+      width: min(580px, calc(100% - 20px));
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.94);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      backdrop-filter: blur(18px) saturate(170%);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+      z-index: 30;
+    }
+    .coach-input-bar input[type="text"] {
+      flex: 1 1 auto;
+      width: auto;
+      min-width: 0;
+      height: 42px;
+      padding: 0 12px !important;
+      font-size: 13.5px !important;
+      font-weight: 600;
+      border-radius: 14px !important;
+    }
+    .coach-send-btn {
+      flex-shrink: 0;
+      height: 42px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #34d399 0%, #10b981 45%, #059669 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease;
+    }
+    .coach-send-btn:active { transform: scale(0.95); }
+    body.coach-active #restTimerFab { bottom: calc(var(--tab-bar-height, 68px) + 84px); }
+    body.coach-active #restTimerPanel { bottom: calc(var(--tab-bar-height, 68px) + 84px); }
+  </style>
 </head>
 <body class="app-locked">
   <div id="authGateOverlay" class="auth-gate" role="dialog" aria-modal="true">
@@ -2450,6 +2845,25 @@
         <div class="report-box" id="calcMealBreakdown" style="font-size:13px;">식단을 입력하면 항목별 탄수화물·단백질·지방 계산이 표시됩니다.</div>
       </div>
     </section>
+
+    <section id="tab-coach" class="tab-panel">
+      <div class="part-year-banner">
+        <span class="year-text">🤖 0원 스마트 코치</span>
+        <span class="part-sub">81종 운동 가이드 · 탄단지 계산 · 유튜브 자세 검색</span>
+      </div>
+      <div class="coach-quick-chips" id="coachQuickChips">
+        <button type="button" class="coach-qchip" data-coach-ask="스쿼트 자세 알려줘">스쿼트 자세 알려줘</button>
+        <button type="button" class="coach-qchip" data-coach-ask="등 하부 운동 추천">등 하부 운동 추천</button>
+        <button type="button" class="coach-qchip" data-coach-ask="케이블 사레레 영상">케이블 사레레 영상</button>
+        <button type="button" class="coach-qchip" data-coach-ask="닭가슴살 200g 햇반 1공기">닭가슴살 200g 햇반 1공기</button>
+        <button type="button" class="coach-qchip" data-coach-ask="내 루틴 요약">내 루틴 요약</button>
+      </div>
+      <div class="coach-messages" id="coachMessages" aria-live="polite"></div>
+      <div class="coach-input-bar" id="coachInputBar">
+        <input type="text" id="coachInput" placeholder="예: 스쿼트 자세 알려줘 · 등 하부 운동 추천" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();coachSend();}" />
+        <button type="button" class="coach-send-btn" id="coachSendBtn" onclick="coachSend()">전송</button>
+      </div>
+    </section>
   </main>
 
   <footer class="hl-footer">
@@ -2497,7 +2911,9 @@
         <button type="button" class="close-btn" onclick="closeGuideModal()">✕</button>
       </div>
       <div class="anatomy-box" id="modalAnatomyBox"></div>
-      <div class="guide-text" id="modalGuideText"></div>
+      <a class="guide-yt-btn" id="guideYoutubeBtn" href="https://www.youtube.com/results?search_query=" target="_blank" rel="noopener noreferrer">▶ 유튜브에서 자세 영상 검색</a>
+      <div class="guide-yt-note">외부 YouTube 검색 결과로 이동합니다.</div>
+      <div class="guide-text" id="modalGuideText" style="margin-top:12px;"></div>
       <div class="guide-add-done" id="guideAddDone"></div>
       <button type="button" class="btn guide-add-btn" id="guideAddBtn" onclick="openGuideAddPanel()">+ 내 루틴에 담기</button>
       <div class="guide-add-panel" id="guideAddPanel" style="display:none;"></div>
@@ -2569,6 +2985,9 @@
     </button>
     <button type="button" class="tab-btn" data-tab="guide" onclick="switchTab('guide', this)">
       <span class="icon">🧭</span><span>가이드</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="coach" onclick="switchTab('coach', this)">
+      <span class="icon">🤖</span><span>코치</span>
     </button>
   </nav>
 
@@ -3298,10 +3717,14 @@
     function switchTab(tabName, btn) {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById("tab-" + tabName).classList.add("active");
+      const panel = document.getElementById("tab-" + tabName);
+      if (!panel) return;
+      panel.classList.add("active");
+      document.body.classList.toggle("coach-active", tabName === "coach");
       const targetBtn = btn || document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
       if (targetBtn) targetBtn.classList.add("active");
       updateYearBanners();
+      if (tabName === "coach" && typeof coachInit === "function") coachInit();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -3612,6 +4035,10 @@
 
       document.getElementById("modalTitle").textContent = `${name} (${catTitle})`;
       document.getElementById("modalAnatomyBox").innerHTML = buildAnatomyView(catTitle, name);
+      const ytBtn = document.getElementById("guideYoutubeBtn");
+      if (ytBtn) {
+        ytBtn.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(name + " 정확한 자세")}`;
+      }
       document.getElementById("modalGuideText").textContent = `[주요 자극 부위]\n${target}\n\n[하는 방법]\n${how}`;
       guideModalContext = { cat: catTitle, name };
       resetGuideAddUI();
@@ -5933,8 +6360,507 @@
       }
     }
 
+    /* ============================================================
+       🤖 0원 스마트 코치 탭 (서버·API 요금 0원)
+       - 앱 내장 데이터(81종 운동·해부도·자세·가이드·식단 DB·루틴)만으로 즉시 답변
+       ============================================================ */
+    const COACH_WELCOME = "안녕하세요! 81종 운동 가이드·탄단지 계산·유튜브 자세 검색을 도와드리는 0원 코치예요 💪";
+    const COACH_FALLBACK_HOW = "1. 시작 자세에서 코어에 힘을 주고 균형을 잡습니다.\n2. 목표 부위의 긴장을 유지하며 천천히 내리고 밀어 올립니다.\n3. 호흡을 멈추지 않고 정해진 횟수를 반복합니다.";
+    const COACH_STOP_TOKENS = new Set([
+      "자세", "알려줘", "알려", "주세요", "해줘", "해주세요", "영상", "찾아줘", "찾아", "보여줘", "보여",
+      "방법", "하는법", "어떻게", "뭐야", "뭔데", "뭐", "운동", "추천", "추천해줘", "근육", "자극", "부위",
+      "좋은", "좋아", "목록", "대한", "관한", "좀", "그", "이", "내", "나의", "가르쳐줘", "가르쳐", "어때"
+    ]);
+    const COACH_ALIAS_GROUPS = [
+      { keys: ["사레레", "사이드레터럴", "레터럴레이즈", "래터럴레이즈"], match: ["사레레", "레터럴 레이즈"] },
+      { keys: ["렛풀", "랫풀", "렛풀다운", "랫풀다운"], match: ["렛풀다운"] },
+      { keys: ["인클", "인클라인"], match: ["인클라인"] },
+      { keys: ["벤치"], match: ["벤치"] },
+      { keys: ["데드", "데드리프트"], match: ["데드리프트"] },
+      { keys: ["스쿼트", "스쿼"], match: ["스쿼트"] },
+      { keys: ["프레스"], match: ["프레스"] },
+      { keys: ["컬"], match: ["컬"] },
+      { keys: ["로우"], match: ["로우"] },
+      { keys: ["풀업", "턱걸이"], match: ["풀업", "턱걸이"] },
+      { keys: ["푸쉬업", "푸시업", "팔굽혀펴기"], match: ["푸쉬업"] },
+      { keys: ["딥스"], match: ["딥스"] },
+      { keys: ["플랭크"], match: ["플랭크"] },
+      { keys: ["크런치"], match: ["크런치"] },
+      { keys: ["레그레이즈"], match: ["레그 레이즈"] },
+      { keys: ["런지"], match: ["런지"] },
+      { keys: ["카프", "종아리"], match: ["카프"] },
+      { keys: ["힙쓰러스트"], match: ["힙쓰러스트"] },
+      { keys: ["레그프레스"], match: ["레그 프레스"] },
+      { keys: ["레그익스텐션", "레그익스"], match: ["레그 익스텐션"] },
+      { keys: ["레그컬"], match: ["레그 컬"] },
+      { keys: ["페이스풀"], match: ["페이스 풀"] },
+      { keys: ["리어델트"], match: ["리어 델트"] },
+      { keys: ["숄더프레스", "숄프"], match: ["숄더프레스"] },
+      { keys: ["밀리터리", "밀프"], match: ["밀리터리"] },
+      { keys: ["업라이트"], match: ["업라이트"] },
+      { keys: ["프론트레이즈"], match: ["프론트 레이즈"] },
+      { keys: ["푸쉬다운"], match: ["푸쉬다운", "트라이셉스"] },
+      { keys: ["트라이셉스", "삼두"], match: ["삼두근", "트라이셉스"] },
+      { keys: ["이두", "바이셉스"], match: ["이두근", "바이셉스"] },
+      { keys: ["러닝", "달리기", "조깅"], match: ["달리기", "러닝"] },
+      { keys: ["트레드밀", "러닝머신"], match: ["트레드밀"] },
+      { keys: ["인클라인걷기"], match: ["인클라인 걷기"] },
+      { keys: ["사이클", "바이크"], match: ["사이클"] },
+      { keys: ["천국의계단", "스텝밀"], match: ["천국의 계단"] },
+      { keys: ["로잉"], match: ["로잉 머신"] }
+    ];
+    const COACH_PART_RULES = [
+      { part: "하체", re: /하체|다리|하반신|허벅지|종아리|둔근|엉덩이|힙(?!쓰러스트)/ },
+      { part: "가슴", re: /가슴|흉근|체스트/ },
+      { part: "등", re: /(^|\s)등(\s|$|운동|하부|상부|중부)|등하부|등상부|등중부|광배|승모|능형|기립근|허리/ },
+      { part: "어깨", re: /어깨|삼각근|숄더/ },
+      { part: "팔", re: /(^|\s)팔(\s|$|운동)|팔운동|이두|삼두|바이셉스|트라이셉스/ },
+      { part: "복근", re: /복근|복부|코어|식스팩/ },
+      { part: "유산소", re: /유산소|카디오|심폐/ }
+    ];
+    const COACH_SUB_RULES = [
+      { sub: "등 하부", part: "등", re: /등\s*하부|등하부|하부\s*등|광배\s*하부|광배근\s*하부|허리|기립근/ },
+      { sub: "등 상부", part: "등", re: /등\s*상부|등상부|상부\s*등|승모|능형/ },
+      { sub: "가슴 상부", part: "가슴", re: /윗\s*가슴|가슴\s*상부|상부\s*가슴|쇄골/ },
+      { sub: "가슴 하부", part: "가슴", re: /아랫?\s*가슴|가슴\s*하부|하부\s*가슴/ },
+      { sub: "어깨 후면", part: "어깨", re: /후면\s*삼각|리어\s*델트|어깨\s*뒤|뒤쪽\s*어깨/ },
+      { sub: "어깨 측면", part: "어깨", re: /측면\s*삼각|어깨\s*옆|옆\s*어깨/ },
+      { sub: "어깨 전면", part: "어깨", re: /전면\s*삼각|앞쪽\s*어깨|어깨\s*앞/ },
+      { sub: "하체 앞", part: "하체", re: /대퇴사두|앞\s*허벅지|쿼드/ },
+      { sub: "하체 뒤", part: "하체", re: /햄스트링|뒤\s*허벅지|둔근|엉덩이|힙(?!쓰러스트)/ },
+      { sub: "종아리", part: "하체", re: /종아리|카프|비복근/ },
+      { sub: "이두", part: "팔", re: /이두|바이셉스/ },
+      { sub: "삼두", part: "팔", re: /삼두|트라이셉스/ }
+    ];
+    const COACH_PART_PICKS = {
+      "하체": ["스쿼트", "레그 프레스", "레그 익스텐션", "레그 컬", "힙쓰러스트", "런지"],
+      "가슴": ["벤치 프레스", "인클라인 벤치", "덤벨 프레스", "펙덱 플라이", "케이블 크로스오버 (다운)", "푸쉬업"],
+      "등": ["렛풀다운", "시티드 로우", "바벨 로우", "원암 덤벨 로우", "풀업(턱걸이)", "데드리프트"],
+      "어깨": ["덤벨 숄더프레스", "사이드 레터럴 레이즈", "케이블 사레레", "프론트 레이즈", "페이스 풀", "리어 델트 플라이"],
+      "팔": ["바벨 컬", "스탠딩 덤벨 컬", "해머 컬", "트라이셉스 푸쉬다운", "케이블 오버헤드 익스텐션", "딥스"],
+      "복근": ["크런치", "플랭크", "레그 레이즈 (행잉/라잉)", "케이블 크런치"],
+      "유산소": ["트레드밀(러닝/걷기)", "인클라인 걷기", "사이클", "천국의 계단", "로잉 머신", "실외 달리기"]
+    };
+    const COACH_SUB_DEFS = {
+      "등 하부": { cat: "등 운동", label: "광배근 하부·척추기립근", re: /광배근 하부|등 하부|척추기립근/ },
+      "등 상부": { cat: "등 운동", label: "등 상부·승모근·능형근", re: /등 상부|등 중부|등 중·상부|광배근 상부/ },
+      "가슴 상부": { cat: "가슴 운동", label: "대흉근 상부(윗가슴)", re: /상부|쇄골/ },
+      "가슴 하부": { cat: "가슴 운동", label: "대흉근 하부(아랫가슴)", re: /하부|아랫가슴/ },
+      "어깨 후면": { cat: "어깨 운동", label: "후면 삼각근", re: /후면/ },
+      "어깨 측면": { cat: "어깨 운동", label: "측면 삼각근", re: /측면/ },
+      "어깨 전면": { cat: "어깨 운동", label: "전면 삼각근", re: /전면/ },
+      "하체 앞": { cat: "하체 운동", label: "대퇴사두근(앞허벅지)", re: /대퇴사두근/ },
+      "하체 뒤": { cat: "하체 운동", label: "햄스트링·둔근(뒤허벅지)", re: /햄스트링|둔근|대둔근/ },
+      "종아리": { cat: "하체 운동", label: "종아리(비복근·가자미근)", re: /비복근|종아리|가자미근/ },
+      "이두": { cat: "팔 · 복근", label: "상완이두근", re: /이두/ },
+      "삼두": { cat: "팔 · 복근", label: "상완삼두근", re: /삼두/ }
+    };
+    const COACH_SUB_PICKS = {
+      "등 하부": ["원암 덤벨 로우", "암풀다운", "언더그립 렛풀다운", "클로즈그립 렛풀다운 (맥그립)", "로우 로우 (해머 머신)", "백 익스텐션 (하이퍼익스텐션)"],
+      "등 상부": ["시티드 로우", "바벨 로우", "티바 로우", "펜들레이 로우", "체스트 서포티드 로우 (머신)", "하이 로우 (해머 머신)"],
+      "가슴 상부": ["인클라인 벤치", "스미스 인클라인 벤치 프레스", "인클라인 덤벨 프레스", "가슴 플라이 (UP)"],
+      "가슴 하부": ["디클라인 벤치 프레스", "케이블 크로스오버 (다운)", "체스트 딥스"],
+      "어깨 후면": ["페이스 풀", "리어 델트 플라이", "벤트오버 레터럴 레이즈"],
+      "어깨 측면": ["사이드 레터럴 레이즈", "케이블 사레레", "업라이트 로우", "아놀드 프레스", "머신 숄더프레스"],
+      "어깨 전면": ["덤벨 숄더프레스", "밀리터리 프레스", "아놀드 프레스", "프론트 레이즈", "스미스 숄더프레스", "머신 숄더프레스"],
+      "하체 앞": ["스쿼트", "레그 프레스", "레그 익스텐션", "불가리안 스플릿 스쿼트(스미스)", "핵 스쿼트", "내로우 스쿼트(스미스)"],
+      "하체 뒤": ["힙쓰러스트", "루마니안 데드리프트", "레그 컬", "스티프 레그 데드리프트", "불가리안 스플릿 스쿼트(스미스)", "스쿼트"],
+      "종아리": ["카프 레이즈"],
+      "이두": ["바벨 컬", "스탠딩 덤벨 컬", "해머 컬", "인클라인 덤벨 컬", "원암 덤벨 프리처 컬", "케이블 바이셉스 컬"],
+      "삼두": ["트라이셉스 푸쉬다운", "케이블 오버헤드 익스텐션", "덤벨 오버헤드 익스텐션", "스컬 크러셔 (라잉 트라이셉스)", "덤벨 킥백", "딥스"]
+    };
+    let coachMessages = [];
+
+    function coachYoutubeUrl(label) {
+      return `https://www.youtube.com/results?search_query=${encodeURIComponent(label + " 정확한 자세")}`;
+    }
+
+    function coachNormalizeQuery(raw) {
+      return String(raw || "").toLowerCase().replace(/[?!.,~·'"`]/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function coachBaseName(name) {
+      return String(name || "").replace(/\([^)]*\)/g, "").trim();
+    }
+
+    function coachFindExercises(rawQuery) {
+      const q = coachNormalizeQuery(rawQuery);
+      const qCompact = q.replace(/\s+/g, "");
+      if (!qCompact) return [];
+      const tokens = q.split(" ").filter(t => t.length >= 2 && !COACH_STOP_TOKENS.has(t));
+      const catalog = getExerciseCatalog();
+      const aliasMatches = [];
+      COACH_ALIAS_GROUPS.forEach(g => {
+        if (g.keys.some(k => qCompact.includes(k.replace(/\s+/g, "")))) {
+          g.match.forEach(m => aliasMatches.push(m.replace(/\s+/g, "")));
+        }
+      });
+      const scored = [];
+      catalog.forEach(ex => {
+        const nameLower = ex.name.toLowerCase();
+        const nameCompact = nameLower.replace(/\s+/g, "");
+        const baseCompact = coachBaseName(ex.name).toLowerCase().replace(/\s+/g, "");
+        let score = 0;
+        if (qCompact === baseCompact || qCompact === nameCompact) score += 100;
+        if (baseCompact && qCompact.includes(baseCompact)) score += 60 + Math.min(baseCompact.length, 20);
+        else if (nameCompact && qCompact.includes(nameCompact)) score += 60 + Math.min(nameCompact.length, 20);
+        if (qCompact.length >= 2 && (baseCompact.includes(qCompact) || nameCompact.includes(qCompact))) score += 45;
+        tokens.forEach(t => {
+          if (baseCompact.includes(t) || nameLower.includes(t)) score += 12 + Math.min(t.length, 6);
+        });
+        aliasMatches.forEach(a => {
+          if (baseCompact.includes(a) || nameCompact.includes(a)) score += 30;
+        });
+        if (score > 0) scored.push({ ex, score });
+      });
+      scored.sort((a, b) => b.score - a.score || coachBaseName(a.ex.name).length - coachBaseName(b.ex.name).length);
+      return scored;
+    }
+
+    function coachDetectPart(q) {
+      let part = "";
+      for (const r of COACH_PART_RULES) {
+        if (r.re.test(q)) { part = r.part; break; }
+      }
+      if (!part) return null;
+      let sub = "";
+      for (const s of COACH_SUB_RULES) {
+        if (s.part === part && s.re.test(q)) { sub = s.sub; break; }
+      }
+      return { part, sub };
+    }
+
+    function coachPartRemainder(q, partInfo) {
+      let rest = ` ${q} `;
+      const stripWords = [
+        partInfo.part, partInfo.sub || "", "운동", "추천", "추천해줘", "알려줘", "알려", "보여줘", "보여",
+        "해줘", "해주세요", "주세요", "뭐가", "뭐", "어떤", "좋은", "좋아", "자세", "자극", "부위", "근육",
+        "목록", "정리", "요약", "있어", "있나", "뭐야", "뭔데", "가르쳐줘", "가르쳐", "방법", "하는법", "어때",
+        "좀", "운동법", "루틴"
+      ].filter(Boolean).sort((a, b) => b.length - a.length);
+      stripWords.forEach(w => {
+        try {
+          rest = rest.replace(new RegExp(w.replace(/\s+/g, "\\s*"), "gi"), " ");
+        } catch (e) {}
+      });
+      return rest.replace(/[?!.,~·'"`()\/]/g, " ").replace(/\s+/g, "");
+    }
+
+    function coachGetGuide(catTitle, name) {
+      const db = loadDB();
+      const customList = db.customGuides?.[catTitle] || [];
+      const customItem = customList.find(g => g.name === name);
+      const baseItem = GUIDE_DEFAULTS[name];
+      const target = customItem?.target || baseItem?.target || EXERCISE_ANATOMY[name]?.label || `${catTitle.replace(" 운동", "")} 중심`;
+      const how = customItem?.how || baseItem?.how || COACH_FALLBACK_HOW;
+      return { target, how };
+    }
+
+    function coachStepsFromHow(how) {
+      return String(how || "")
+        .split(/\n+/)
+        .map(s => s.replace(/^\s*\d+\s*[.)]\s*/, "").trim())
+        .filter(Boolean)
+        .slice(0, 3);
+    }
+
+    function coachMacroBadges(carbs, protein, fat, kcal) {
+      return `<div class="macro-row coach-macro-row">` +
+        `<span class="mb carbs">탄 ${round1(carbs)}g</span>` +
+        `<span class="mb protein">단 ${round1(protein)}g</span>` +
+        `<span class="mb fat">지 ${round1(fat)}g</span>` +
+        `<span class="mb kcal">${Math.round(Number(kcal) || 0)}kcal</span>` +
+        `</div>`;
+    }
+
+    function coachBuildExercise(ex, matches) {
+      const cat = ex.cat;
+      const guide = coachGetGuide(cat, ex.name);
+      const steps = coachStepsFromHow(guide.how);
+      const stepsHtml = steps.length
+        ? `<ol class="coach-steps">${steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>`
+        : `<div class="coach-note">${escapeHtml(guide.how)}</div>`;
+      const topScore = matches && matches.length ? matches[0].score : 0;
+      const alts = (matches || [])
+        .filter(m => m.ex.name !== ex.name && m.score >= Math.max(40, topScore - 5))
+        .slice(0, 4);
+      const altHtml = alts.length
+        ? `<div class="coach-alt-label">비슷한 운동</div>
+           <div class="coach-chip-row">${alts.map(m => `<button type="button" class="coach-chip" data-coach-guide-cat="${escapeHtml(m.ex.cat)}" data-coach-guide-name="${escapeHtml(m.ex.name)}">${escapeHtml(m.ex.name)}</button>`).join("")}</div>`
+        : "";
+      return `
+        <div class="coach-card coach-ex-card">
+          <div class="coach-card-head">
+            <span class="coach-card-title">🏋️ ${escapeHtml(ex.name)}</span>
+            <span class="coach-cat-badge">${escapeHtml(cat.replace(" 운동", ""))}</span>
+          </div>
+          <div class="coach-visual">${buildAnatomyView(cat, ex.name)}</div>
+          <div class="coach-steps-label">핵심 수행법 3단계</div>
+          ${stepsHtml}
+          <a class="coach-yt-link" href="${coachYoutubeUrl(ex.name)}" target="_blank" rel="noopener noreferrer">▶ 유튜브에서 자세 영상 검색</a>
+          <div class="coach-yt-note">외부 YouTube 검색 결과로 이동합니다.</div>
+          <div class="coach-ex-actions">
+            <button type="button" class="coach-action-btn ghost" data-coach-guide-cat="${escapeHtml(cat)}" data-coach-guide-name="${escapeHtml(ex.name)}">자세히 보기</button>
+            <button type="button" class="coach-action-btn primary" data-coach-guide-cat="${escapeHtml(cat)}" data-coach-guide-name="${escapeHtml(ex.name)}" data-coach-open-add="1">+ 내 루틴에 담기</button>
+          </div>
+          ${altHtml}
+        </div>`;
+    }
+
+    function coachPartNames(partInfo) {
+      const { part, sub } = partInfo;
+      const catTitle = part === "유산소" ? "유산소" : `${part} 운동`;
+      let names = [];
+      if (sub) {
+        const def = COACH_SUB_DEFS[sub];
+        if (def) {
+          names = getExerciseCatalog()
+            .filter(ex => ex.cat === def.cat && def.re.test(EXERCISE_ANATOMY[ex.name]?.label || ""))
+            .map(ex => ex.name);
+        }
+        const priority = COACH_SUB_PICKS[sub] || [];
+        if (names.length) {
+          const ordered = [];
+          priority.forEach(n => { if (names.includes(n) && !ordered.includes(n)) ordered.push(n); });
+          names.forEach(n => { if (!ordered.includes(n)) ordered.push(n); });
+          names = ordered;
+        } else if (priority.length) {
+          names = priority.slice();
+        }
+      }
+      if (!names.length) names = (COACH_PART_PICKS[part] || []).slice();
+      if (!names.length) names = getExerciseCatalog().filter(ex => ex.cat === catTitle).map(ex => ex.name);
+      const catalog = getExerciseCatalog();
+      const out = [];
+      names.forEach(n => {
+        const ex = catalog.find(e => e.name === n);
+        if (ex && !out.some(o => o.name === ex.name)) out.push(ex);
+      });
+      return out.slice(0, 6);
+    }
+
+    function coachBuildPart(partInfo) {
+      const { part, sub } = partInfo;
+      const catTitle = part === "유산소" ? "유산소" : `${part} 운동`;
+      const list = coachPartNames(partInfo);
+      const defLabel = sub ? (COACH_SUB_DEFS[sub]?.label || sub) : `${part} 전반`;
+      const chips = list.map(ex => {
+        const pose = EXERCISE_POSES[ex.name];
+        return `<button type="button" class="coach-ex-chip" data-coach-guide-cat="${escapeHtml(ex.cat || catTitle)}" data-coach-guide-name="${escapeHtml(ex.name)}">
+          ${pose ? `<img src="${escapeHtml(pose)}" alt="" loading="lazy" />` : `<span class="coach-chip-emoji">💪</span>`}
+          <span class="coach-chip-text"><span class="coach-chip-name">${escapeHtml(ex.name)}</span><span class="coach-chip-sub">자세 보기 ›</span></span>
+        </button>`;
+      }).join("");
+      return `
+        <div class="coach-card coach-part-card">
+          <div class="coach-card-head">
+            <span class="coach-card-title">🏋️ ${escapeHtml((sub || part) + " 추천 운동")}</span>
+            <span class="coach-cat-badge">${list.length}종</span>
+          </div>
+          <div class="coach-sub-text">${escapeHtml(defLabel)} 자극에 좋은 운동이에요.</div>
+          <div class="coach-chip-list">${chips}</div>
+          <div class="coach-note">운동을 누르면 자극 부위·자세 가이드가 바로 열려요.</div>
+        </div>`;
+    }
+
+    function coachBuildMeal(raw, parsed) {
+      const items = parsed.items || [];
+      const rows = items.map(it => {
+        if (!it.estimated) {
+          return `<div class="coach-meal-row"><span class="coach-meal-name">${escapeHtml(it.raw)}</span><span class="coach-meal-macros muted">미등록 (DB에 없는 음식)</span></div>`;
+        }
+        return `<div class="coach-meal-row"><span class="coach-meal-name">${escapeHtml(it.raw)}</span><span class="coach-meal-macros">탄 ${it.carbs}g · 단 ${it.protein}g · 지 ${it.fat}g · ${it.kcal}kcal</span></div>`;
+      }).join("");
+      const hasUnreg = items.some(it => !it.estimated);
+      return `
+        <div class="coach-card coach-meal-card">
+          <div class="coach-card-title">🍱 탄단지 계산 결과</div>
+          <div class="coach-meal-query">${escapeHtml(raw)}</div>
+          ${coachMacroBadges(parsed.totalCarbs, parsed.totalProtein, parsed.totalFat, parsed.totalKcal)}
+          <div class="coach-meal-list">${rows}</div>
+          <div class="coach-note">${hasUnreg ? "※ 미등록 음식은 0으로 계산했어요. 다른 이름으로 다시 물어보거나 식단 탭에서 직접 입력할 수 있어요." : "내장 FOOD_DB 기준 자동 계산이에요. 실제 조리법·브랜드에 따라 조금 다를 수 있어요."}</div>
+        </div>`;
+    }
+
+    function coachBuildMealHelp() {
+      const examples = ["닭가슴살 200g 햇반 1공기", "닭다리살 200g 현미밥 200g", "계란 2개 바나나 1개"];
+      return `
+        <div class="coach-card coach-meal-card">
+          <div class="coach-card-title">🍱 탄단지 계산은 이렇게 물어보세요</div>
+          <div class="coach-note">먹은 음식과 양을 함께 적으면 탄수화물·단백질·지방·칼로리를 바로 계산해 드려요.</div>
+          <div class="coach-chip-row">
+            ${examples.map(e => `<button type="button" class="coach-chip" data-coach-ask="${escapeHtml(e)}">${escapeHtml(e)}</button>`).join("")}
+          </div>
+        </div>`;
+    }
+
+    function coachBuildRoutine() {
+      const routines = loadCustomRoutines();
+      if (!routines.length) {
+        return `
+          <div class="coach-card coach-routine-card">
+            <div class="coach-card-title">📋 내 루틴</div>
+            <div class="coach-routine-empty">아직 저장된 커스텀 루틴이 없어요.<br/>📋 <b>루틴</b> 탭에서 <b>+ 새 루틴 만들기</b>를 누르거나, 🧭 <b>가이드</b>에서 운동을 골라 <b>+ 내 루틴에 담기</b>로 만들어 보세요!</div>
+            <div class="coach-ex-actions">
+              <button type="button" class="coach-action-btn primary" data-coach-goto-tab="routine">📋 루틴 탭으로 가기</button>
+              <button type="button" class="coach-action-btn ghost" data-coach-goto-tab="guide">🧭 가이드 탭으로 가기</button>
+            </div>
+          </div>`;
+      }
+      const rows = routines.map(r => {
+        const exs = r.exercises || [];
+        const setCount = countRoutineSets(r);
+        const exNames = exs.map(e => escapeHtml(e.name)).join(", ");
+        return `
+          <div class="coach-routine-row">
+            <div class="coach-routine-top">
+              <span class="coach-routine-name">⭐ ${escapeHtml(r.name)}</span>
+              <span class="coach-routine-badge">${exs.length}종목 · ${setCount}세트</span>
+            </div>
+            ${r.memo ? `<div class="coach-routine-memo">${escapeHtml(r.memo)}</div>` : ""}
+            <div class="coach-routine-ex">${exNames || "담긴 종목 없음"}</div>
+          </div>`;
+      }).join("");
+      const totalEx = routines.reduce((a, r) => a + (r.exercises || []).length, 0);
+      const totalSets = routines.reduce((a, r) => a + countRoutineSets(r), 0);
+      return `
+        <div class="coach-card coach-routine-card">
+          <div class="coach-card-title">📋 내 루틴 요약</div>
+          <div class="coach-routine-summary">저장된 루틴 <b>${routines.length}개</b> · 총 <b>${totalEx}종목</b> · 총 <b>${totalSets}세트</b></div>
+          ${rows}
+          <div class="coach-ex-actions single">
+            <button type="button" class="coach-action-btn ghost" data-coach-goto-tab="routine">📋 루틴 탭에서 자세히 보기</button>
+          </div>
+        </div>`;
+    }
+
+    function coachBuildFallback(raw) {
+      const examples = ["스쿼트 자세 알려줘", "등 하부 운동 추천", "닭가슴살 200g 햇반 1공기"];
+      const shown = raw.length > 40 ? raw.slice(0, 40) + "…" : raw;
+      return `
+        <div class="coach-card coach-fallback-card">
+          <div class="coach-card-title">🤔 이 질문은 아직 잘 모르겠어요</div>
+          <div class="coach-note">제가 바로 답할 수 있는 질문 예시예요. 눌러서 물어보세요!</div>
+          <div class="coach-chip-row">
+            ${examples.map(e => `<button type="button" class="coach-chip" data-coach-ask="${escapeHtml(e)}">${escapeHtml(e)}</button>`).join("")}
+          </div>
+          <a class="coach-yt-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(raw)}" target="_blank" rel="noopener noreferrer">▶ 유튜브에서 "${escapeHtml(shown)}" 검색</a>
+          <div class="coach-yt-note">외부 YouTube 검색 결과로 이동합니다.</div>
+        </div>`;
+    }
+
+    function coachAnswer(rawQuestion) {
+      const raw = String(rawQuestion || "").trim();
+      if (!raw) return coachBuildFallback("");
+      const q = coachNormalizeQuery(raw);
+
+      // 1) 식단·탄단지 계산
+      const parsed = parseMealText(raw);
+      if (parsed.items.some(it => it.estimated)) return coachBuildMeal(raw, parsed);
+      if (/탄단지|칼로리|탄수화물|영양|식단|단백질|지방/.test(q)) return coachBuildMealHelp();
+
+      // 2) 내 루틴 요약
+      if (/(내\s*루틴|내루틴|루틴\s*(요약|목록|정리|보여|알려|뭐|확인|있)|^루틴$|저장한\s*루틴|만든\s*루틴)/.test(q)) return coachBuildRoutine();
+
+      // 3) 운동(특정 종목 / 부위 추천)
+      const matches = coachFindExercises(raw);
+      const top = matches[0];
+      const partInfo = coachDetectPart(q);
+      if (partInfo) {
+        const rest = coachPartRemainder(q, partInfo);
+        if (rest.length >= 2 && top && top.score >= 40) {
+          return coachBuildExercise(top.ex, matches);
+        }
+        return coachBuildPart(partInfo);
+      }
+      if (top && top.score >= 40) return coachBuildExercise(top.ex, matches);
+
+      // 4) 기타 질문
+      return coachBuildFallback(raw);
+    }
+
+    function renderCoachMessages() {
+      const box = document.getElementById("coachMessages");
+      if (!box) return;
+      box.innerHTML = coachMessages.map(m => {
+        if (m.role === "user") {
+          return `<div class="coach-msg coach-msg-user"><div class="coach-bubble coach-bubble-user">${escapeHtml(m.text)}</div></div>`;
+        }
+        return `<div class="coach-msg coach-msg-coach"><div class="coach-avatar" aria-hidden="true">🤖</div><div class="coach-bubble coach-bubble-coach">${m.html}</div></div>`;
+      }).join("");
+    }
+
+    function coachInit() {
+      if (coachMessages.length) return;
+      coachMessages.push({
+        role: "coach",
+        html: `<div class="coach-card coach-welcome"><div class="coach-welcome-text">${escapeHtml(COACH_WELCOME)}</div><div class="coach-note">빠른 질문 칩을 누르거나 아래에 직접 입력해 보세요. 서버·API 없이 앱 안의 81종 운동·식단 DB로만 답해요.</div></div>`
+      });
+      renderCoachMessages();
+    }
+
+    function coachScrollToBottom() {
+      const box = document.getElementById("coachMessages");
+      if (!box) return;
+      const last = box.lastElementChild;
+      if (last && typeof last.scrollIntoView === "function") {
+        last.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function coachAsk(text) {
+      const q = String(text || "").trim();
+      if (!q) return;
+      coachInit();
+      coachMessages.push({ role: "user", text: q });
+      let html;
+      try {
+        html = coachAnswer(q);
+      } catch (err) {
+        html = `<div class="coach-card"><div class="coach-card-title">⚠️ 답변 중 문제가 생겼어요</div><div class="coach-note">잠시 후 다시 시도해 주세요.</div></div>`;
+      }
+      coachMessages.push({ role: "coach", html });
+      renderCoachMessages();
+      setTimeout(coachScrollToBottom, 60);
+    }
+
+    function coachSend() {
+      const input = document.getElementById("coachInput");
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) {
+        showToast("궁금한 내용을 입력해 주세요.");
+        return;
+      }
+      input.value = "";
+      coachAsk(text);
+      input.focus();
+    }
+
+    function bindCoachEvents() {
+      const panel = document.getElementById("tab-coach");
+      if (!panel || panel.dataset.bound) return;
+      panel.dataset.bound = "1";
+      panel.addEventListener("click", (e) => {
+        const askEl = e.target.closest("[data-coach-ask]");
+        if (askEl) { coachAsk(askEl.dataset.coachAsk); return; }
+        const guideEl = e.target.closest("[data-coach-guide-name]");
+        if (guideEl) {
+          const name = guideEl.dataset.coachGuideName;
+          const cat = guideEl.dataset.coachGuideCat || findExerciseCategory(name);
+          openGuideModal(cat, name);
+          if (guideEl.dataset.coachOpenAdd === "1") openGuideAddPanel();
+          return;
+        }
+        const tabEl = e.target.closest("[data-coach-goto-tab]");
+        if (tabEl) { switchTab(tabEl.dataset.coachGotoTab); return; }
+      });
+    }
+
     initRestTimer();
     render();
+    bindCoachEvents();
+    coachInit();
     initCloudAuth();
   </script>
 </body>
