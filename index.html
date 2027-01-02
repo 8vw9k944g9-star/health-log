@@ -5170,20 +5170,28 @@
     }
 
     function getDayParts(db, dateStr) {
-      const manual = Array.isArray(db.calendarParts?.[dateStr]) ? db.calendarParts[dateStr] : [];
-      const set = new Set(manual);
-      const day = db.days[dateStr];
-      if (day && day.workouts) {
-        Object.entries(day.workouts).forEach(([key, raw]) => {
-          if (!raw || !raw.checked) return;
-          const catTitle = key.split(":")[0] || "";
-          if (catTitle.includes("하체")) set.add("하체");
-          else if (catTitle.includes("가슴")) set.add("가슴");
-          else if (catTitle.includes("등")) set.add("등");
-          else if (catTitle.includes("어깨")) set.add("어깨");
-          else if (catTitle.includes("팔")) { set.add("팔"); set.add("복근"); }
-          else if (catTitle.includes("유산소")) set.add("유산소");
+      // 달력에서 한 번이라도 수동 조작한 날짜(빈 배열 [] 포함)는 저장된 목록만 그대로 사용
+      const hasManual = !!(db && db.calendarParts && Object.prototype.hasOwnProperty.call(db.calendarParts, dateStr) && Array.isArray(db.calendarParts[dateStr]));
+      const set = new Set();
+      if (hasManual) {
+        db.calendarParts[dateStr].forEach(p => {
+          if (typeof p === "string" && p.trim()) set.add(p);
         });
+      } else {
+        // 수동 조작 기록이 없는 날짜(기존 기록 호환): 운동 기록에서 부위 자동 추정
+        const day = db && db.days ? db.days[dateStr] : null;
+        if (day && day.workouts) {
+          Object.entries(day.workouts).forEach(([key, raw]) => {
+            if (!raw || !raw.checked) return;
+            const catTitle = key.split(":")[0] || "";
+            if (catTitle.includes("하체")) set.add("하체");
+            else if (catTitle.includes("가슴")) set.add("가슴");
+            else if (catTitle.includes("등")) set.add("등");
+            else if (catTitle.includes("어깨")) set.add("어깨");
+            else if (catTitle.includes("팔")) { set.add("팔"); set.add("복근"); }
+            else if (catTitle.includes("유산소")) set.add("유산소");
+          });
+        }
       }
       const order = getAllCalendarParts(db);
       [...set].forEach(p => { if (!order.includes(p)) order.push(p); });
@@ -5271,7 +5279,9 @@
     function toggleCalendarPart(part) {
       const db = loadDB();
       if (!db.calendarParts) db.calendarParts = {};
-      const current = new Set(getDayParts(db, selectedDate));
+      const hasManual = Object.prototype.hasOwnProperty.call(db.calendarParts, selectedDate) && Array.isArray(db.calendarParts[selectedDate]);
+      // 아직 수동 조작 기록이 없으면 화면에 보이던 목록을 초기값으로 복사한 뒤 토글
+      const current = new Set(hasManual ? db.calendarParts[selectedDate] : getDayParts(db, selectedDate));
       if (current.has(part)) current.delete(part);
       else current.add(part);
       const order = getAllCalendarParts(db);
