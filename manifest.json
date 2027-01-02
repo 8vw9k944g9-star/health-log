@@ -4,8 +4,8 @@
   "description": "Workout & Diet Log",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f6f2ea",
-  "theme_color": "#1b3328",
+  "background_color": "#050914",
+  "theme_color": "#050914",
   "icons": [
     {
       "src": "./icon-192.png",

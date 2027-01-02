@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="Health Log" />
-  <meta name="theme-color" content="#1b3328" />
+  <meta name="theme-color" content="#050914" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="manifest" href="manifest.json" />
@@ -2549,367 +2549,499 @@
     body.coach-active #restTimerFab { bottom: calc(var(--tab-bar-height, 68px) + 84px); }
     body.coach-active #restTimerPanel { bottom: calc(var(--tab-bar-height, 68px) + 84px); }
   </style>
-  <style id="deep-forest-sand-theme">
+  <style id="blue-neon-3d-theme">
     /* ============================================================
-       🌿 Deep Forest & Sand Cream Theme (Equinox × Aesop)
+       💙🖤 Electric Blue Neon Black × 3D Glass Theme
+       (옵시디언 #050914 + 일렉트릭 블루 #2563eb → 네온 시안 #00d4ff)
        CSS override layer only — every existing rule, feature, key
        and data structure above stays untouched.
        ============================================================ */
     :root {
-      --bg: #f6f2ea;
-      --card: #fdfbf7;
-      --primary: #244235;
-      --primary-dark: #1b3328;
-      --primary-light: #f0eadc;
-      --text: #1c2420;
-      --muted: #656d67;
-      --border: #e3dccd;
-      --shadow-sm: 0 1px 2px rgba(28, 36, 32, 0.04), 0 10px 24px rgba(28, 36, 32, 0.05);
-      --shadow-glow: 0 8px 18px rgba(27, 51, 40, 0.24);
-      --df-canvas: #f6f2ea;
-      --df-canvas-deep: #ede7da;
-      --df-card: #fdfbf7;
-      --df-border: #e3dccd;
-      --df-forest: #1b3328;
-      --df-forest-2: #244235;
-      --df-forest-3: #2f5544;
-      --df-gold: #b08d57;
-      --df-gold-light: #c5a26b;
-      --df-gold-deep: #8a6a38;
-      --df-ink: #1c2420;
-      --df-muted: #656d67;
-      --df-cream: #f6f2ea;
-      --df-ivory: #fdfbf7;
+      --bg: #050914;
+      --card: rgba(13, 21, 38, 0.78);
+      --primary: #2563eb;
+      --primary-dark: #38bdf8;
+      --primary-light: rgba(0, 212, 255, 0.12);
+      --text: #f0f6ff;
+      --muted: #8da4c8;
+      --border: rgba(56, 189, 248, 0.18);
+      --danger: #fb7185;
+      --shadow-sm: 0 14px 34px rgba(0, 0, 0, 0.58), 0 0 24px rgba(37, 99, 235, 0.10);
+      --shadow-glow: 0 0 18px rgba(0, 212, 255, 0.35), 0 10px 22px rgba(0, 0, 0, 0.45);
+      --nb-canvas: #050914;
+      --nb-canvas-deep: #03060f;
+      --nb-glass: rgba(13, 21, 38, 0.78);
+      --nb-line: rgba(56, 189, 248, 0.18);
+      --nb-cyan: #00d4ff;
+      --nb-blue: #2563eb;
+      --nb-indigo: #818cf8;
+      --nb-orange: #fb923c;
+      --nb-sky: #38bdf8;
+      --nb-ink: #f0f6ff;
+      --nb-muted: #8da4c8;
+      --nb-inset: rgba(4, 8, 18, 0.8);
     }
 
-    html { background: #f6f2ea; }
+    html { background: #050914; }
     body {
       background:
-        radial-gradient(circle at 12% 0%, rgba(197, 162, 107, 0.14) 0%, transparent 42%),
-        radial-gradient(circle at 100% 12%, rgba(27, 51, 40, 0.07) 0%, transparent 40%),
-        linear-gradient(180deg, #f6f2ea 0%, #f2ede3 52%, #ede7da 100%) !important;
+        radial-gradient(900px 520px at 6% -8%, rgba(37, 99, 235, 0.36) 0%, transparent 62%),
+        radial-gradient(760px 480px at 104% 8%, rgba(0, 212, 255, 0.20) 0%, transparent 60%),
+        radial-gradient(840px 620px at 50% 114%, rgba(129, 140, 248, 0.20) 0%, transparent 62%),
+        linear-gradient(180deg, #050914 0%, #040812 55%, #03060f 100%) !important;
       background-attachment: fixed !important;
-      color: #1c2420;
+      color: #f0f6ff;
     }
-    ::selection { background: rgba(176, 141, 87, 0.32); color: #1b3328; }
+    ::selection { background: rgba(0, 212, 255, 0.32); color: #ffffff; }
 
-    /* ── 헤더: 딥 포레스트 그린 ── */
+    /* ── 헤더: 옵시디언 글래스 + 블루 네온 타이틀 ── */
     header {
-      background: linear-gradient(155deg, #1b3328 0%, #244235 62%, #1e3a2d 100%) !important;
-      border-bottom: 1px solid rgba(197, 162, 107, 0.45) !important;
-      box-shadow: 0 10px 28px rgba(27, 51, 40, 0.22) !important;
+      background: linear-gradient(160deg, rgba(11, 20, 42, 0.96) 0%, rgba(5, 9, 20, 0.97) 58%, rgba(7, 14, 30, 0.97) 100%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      backdrop-filter: blur(20px) saturate(150%);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.28) !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.66), 0 1px 0 rgba(0, 212, 255, 0.12) !important;
     }
-    header h1 { color: #f6f2ea !important; letter-spacing: -0.02em; }
+    header h1 {
+      color: #7dd3fc !important;
+      background: linear-gradient(92deg, #93c5fd 0%, #38bdf8 48%, #00d4ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.35));
+      letter-spacing: -0.02em;
+    }
     header .mini-btn {
-      background: rgba(246, 242, 234, 0.1) !important;
-      border: 1px solid rgba(197, 162, 107, 0.6) !important;
-      color: #f1e8d4 !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      background: rgba(13, 25, 48, 0.82) !important;
+      border: 1px solid rgba(56, 189, 248, 0.42) !important;
+      color: #d2e8ff !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 10px rgba(0, 0, 0, 0.35) !important;
     }
     header .week-arrow {
-      background: rgba(246, 242, 234, 0.08) !important;
-      border: 1px solid rgba(246, 242, 234, 0.16) !important;
-      color: #efe6d0 !important;
+      background: rgba(13, 25, 48, 0.76) !important;
+      border: 1px solid rgba(56, 189, 248, 0.24) !important;
+      color: #7dd3fc !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 10px rgba(0, 0, 0, 0.35) !important;
     }
     header .day-pill {
-      background: rgba(246, 242, 234, 0.07) !important;
-      border: 1px solid rgba(246, 242, 234, 0.08) !important;
+      background: rgba(13, 21, 38, 0.62) !important;
+      border: 1px solid rgba(56, 189, 248, 0.10) !important;
     }
-    header .day-pill .dow { color: rgba(246, 242, 234, 0.62) !important; }
-    header .day-pill .num { color: #f4efe3 !important; }
-    header .day-pill.has-data .dot { background: #c5a26b !important; }
+    header .day-pill .dow { color: rgba(141, 164, 200, 0.88) !important; }
+    header .day-pill .num { color: #e8f2ff !important; }
+    header .day-pill.has-data .dot { background: #00d4ff !important; box-shadow: 0 0 8px rgba(0, 212, 255, 0.9) !important; }
     header .day-pill.active {
-      background: linear-gradient(145deg, #f6f2ea 0%, #e9e0cd 100%) !important;
-      border-color: #c5a26b !important;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28) !important;
+      background: linear-gradient(145deg, #2563eb 0%, #00d4ff 100%) !important;
+      border-color: rgba(0, 212, 255, 0.85) !important;
+      box-shadow: 0 6px 16px rgba(0, 212, 255, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
     }
-    header .day-pill.active .dow { color: #656d67 !important; }
-    header .day-pill.active .num { color: #1b3328 !important; }
-    header .day-pill.active.has-data .dot { background: #b08d57 !important; }
+    header .day-pill.active .dow { color: rgba(255, 255, 255, 0.88) !important; }
+    header .day-pill.active .num { color: #ffffff !important; }
+    header .day-pill.active.has-data .dot { background: #ffffff !important; box-shadow: 0 0 8px rgba(255, 255, 255, 0.9) !important; }
 
     .cloud-bar {
-      background: rgba(246, 242, 234, 0.08) !important;
-      border: 1px solid rgba(197, 162, 107, 0.38) !important;
-      color: #efe5cd !important;
+      background: rgba(6, 12, 26, 0.72) !important;
+      border: 1px solid rgba(56, 189, 248, 0.20) !important;
+      color: #9fc0e6 !important;
     }
     .cloud-btn {
-      background: rgba(246, 242, 234, 0.92) !important;
-      border: 1px solid rgba(197, 162, 107, 0.65) !important;
-      color: #1b3328 !important;
+      background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%) !important;
+      border: 1px solid rgba(0, 212, 255, 0.55) !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(2, 8, 23, 0.55);
+      box-shadow: 0 0 14px rgba(0, 212, 255, 0.30), inset 0 -1px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
     }
 
-    /* ── 섹션 배너(히어로 스트립) & 카드 ── */
+    /* ── 섹션 배너(히어로 스트립) & 3D 글래스 카드 ── */
     .part-year-banner {
-      background: linear-gradient(135deg, #1b3328 0%, #244235 100%) !important;
-      border: 1px solid #2c4d3d !important;
-      border-left: 4px solid #b08d57 !important;
-      box-shadow: 0 8px 20px rgba(27, 51, 40, 0.18) !important;
-      color: #f6f2ea !important;
+      background: linear-gradient(135deg, rgba(19, 34, 64, 0.88) 0%, rgba(8, 15, 30, 0.92) 100%) !important;
+      border: 1px solid rgba(56, 189, 248, 0.22) !important;
+      border-left: 4px solid #00d4ff !important;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.50), 0 0 18px rgba(0, 212, 255, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+      color: #e8f2ff !important;
     }
-    .part-year-banner .year-text { color: #f3ead6 !important; letter-spacing: 0.01em; }
-    .part-year-banner .part-sub { color: #c5a26b !important; }
+    .part-year-banner .year-text { color: #e8f2ff !important; letter-spacing: 0.01em; }
+    .part-year-banner .part-sub { color: #7dd3fc !important; }
     .card {
-      background: #fdfbf7 !important;
-      border: 1px solid #e3dccd !important;
-      box-shadow: 0 1px 2px rgba(28, 36, 32, 0.04), 0 10px 24px rgba(28, 36, 32, 0.05) !important;
+      background: linear-gradient(158deg, rgba(17, 29, 54, 0.82) 0%, rgba(9, 16, 32, 0.86) 100%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(56, 189, 248, 0.18) !important;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.58), 0 0 24px rgba(37, 99, 235, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+      color: #f0f6ff;
     }
-    .card-title { color: #1c2420 !important; }
-    .save-status { color: #8a6a38 !important; }
+    .card-title { color: #f0f6ff !important; }
+    .save-status { color: #38bdf8 !important; }
 
-    /* ── 요약 박스 & 매크로 배지 ── */
+    /* ── 요약 박스 & 매크로 배지 (고대비 4색) ── */
     .summary-box {
-      background: #f3eee2 !important;
-      border: 1px solid #e6dfd0 !important;
+      background: linear-gradient(150deg, rgba(16, 28, 54, 0.90) 0%, rgba(8, 14, 30, 0.92) 100%) !important;
+      border: 1px solid rgba(56, 189, 248, 0.16) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 6px 16px rgba(0, 0, 0, 0.35) !important;
     }
-    .summary-box .label { color: #656d67 !important; }
-    .summary-box .value { color: #244235 !important; }
-    .summary-box.warn { background: #f8ebe4 !important; border-color: #e4c4b4 !important; }
-    .summary-box.warn .value { color: #b85d2e !important; }
-    .summary-box.macro-carbs { background: #fbf0e7 !important; border-color: #ead0bd !important; }
-    .summary-box.macro-carbs .value { color: #b85d2e !important; }
-    .summary-box.macro-protein { background: #eaf2ed !important; border-color: #c6d9cd !important; }
-    .summary-box.macro-protein .value { color: #1f5c41 !important; }
-    .summary-box.macro-fat { background: #eaeff4 !important; border-color: #c7d3df !important; }
-    .summary-box.macro-fat .value { color: #3b5b76 !important; }
-    .summary-box.macro-kcal { background: #f3eee0 !important; border-color: #e0d5bd !important; }
-    .summary-box.macro-kcal .value { color: #7d6b3f !important; }
-    .mb.carbs { background: #f6e2d3 !important; color: #b85d2e !important; }
-    .mb.protein { background: #dcebe2 !important; color: #1f5c41 !important; }
-    .mb.fat { background: #dfe7ee !important; color: #3b5b76 !important; }
-    .mb.kcal { background: #efe7d3 !important; color: #7d6b3f !important; }
+    .summary-box .label { color: #8da4c8 !important; }
+    .summary-box .value { color: #f0f6ff !important; }
+    .summary-box.warn { background: linear-gradient(150deg, rgba(251, 146, 60, 0.16) 0%, rgba(30, 16, 10, 0.85) 100%) !important; border-color: rgba(251, 146, 60, 0.45) !important; }
+    .summary-box.warn .value { color: #fb923c !important; }
+    .summary-box.macro-carbs { background: linear-gradient(150deg, rgba(251, 146, 60, 0.15) 0%, rgba(20, 14, 24, 0.90) 100%) !important; border-color: rgba(251, 146, 60, 0.40) !important; }
+    .summary-box.macro-carbs .value { color: #fb923c !important; text-shadow: 0 0 14px rgba(251, 146, 60, 0.35); }
+    .summary-box.macro-protein { background: linear-gradient(150deg, rgba(0, 212, 255, 0.14) 0%, rgba(6, 16, 32, 0.90) 100%) !important; border-color: rgba(0, 212, 255, 0.42) !important; }
+    .summary-box.macro-protein .value { color: #00d4ff !important; text-shadow: 0 0 14px rgba(0, 212, 255, 0.40); }
+    .summary-box.macro-fat { background: linear-gradient(150deg, rgba(129, 140, 248, 0.16) 0%, rgba(10, 14, 34, 0.90) 100%) !important; border-color: rgba(129, 140, 248, 0.42) !important; }
+    .summary-box.macro-fat .value { color: #818cf8 !important; text-shadow: 0 0 14px rgba(129, 140, 248, 0.40); }
+    .summary-box.macro-kcal { background: linear-gradient(150deg, rgba(56, 189, 248, 0.14) 0%, rgba(6, 14, 30, 0.90) 100%) !important; border-color: rgba(56, 189, 248, 0.40) !important; }
+    .summary-box.macro-kcal .value { color: #38bdf8 !important; text-shadow: 0 0 14px rgba(56, 189, 248, 0.40); }
+    .mb.carbs { background: rgba(251, 146, 60, 0.18) !important; color: #fdba74 !important; border: 1px solid rgba(251, 146, 60, 0.35); }
+    .mb.protein { background: rgba(0, 212, 255, 0.16) !important; color: #22d3ee !important; border: 1px solid rgba(0, 212, 255, 0.38); }
+    .mb.fat { background: rgba(129, 140, 248, 0.18) !important; color: #a5b4fc !important; border: 1px solid rgba(129, 140, 248, 0.38); }
+    .mb.kcal { background: rgba(56, 189, 248, 0.16) !important; color: #7dd3fc !important; border: 1px solid rgba(56, 189, 248, 0.36); }
 
-    /* ── 인풋 · 버튼 · 칩 ── */
+    /* ── 인풋 · 버튼 · 칩 (깊은 인셋 + 네온 포커스) ── */
     input[type="text"], input[type="number"], input[type="email"], input[type="password"], input[type="search"], textarea, select {
-      background: #fbf8f1 !important;
-      border: 1.5px solid #e3dccd !important;
-      color: #1c2420 !important;
+      background: rgba(4, 8, 18, 0.80) !important;
+      border: 1.5px solid rgba(56, 189, 248, 0.22) !important;
+      color: #f0f6ff !important;
+      box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+      caret-color: #00d4ff;
     }
     input[type="text"]:focus, input[type="number"]:focus, input[type="email"]:focus, input[type="password"]:focus, input[type="search"]:focus, textarea:focus, select:focus {
-      background: #fffdf9 !important;
-      border-color: #b08d57 !important;
-      box-shadow: 0 0 0 4px rgba(176, 141, 87, 0.16) !important;
+      background: rgba(6, 13, 28, 0.94) !important;
+      border-color: #00d4ff !important;
+      box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.22), 0 0 16px rgba(0, 212, 255, 0.28), inset 0 2px 7px rgba(0, 0, 0, 0.55) !important;
+      outline: none !important;
     }
-    input::placeholder, textarea::placeholder { color: #9a9f99 !important; }
+    input::placeholder, textarea::placeholder { color: #5f7699 !important; }
+    select option { background: #0b1630; color: #f0f6ff; }
     .mini-btn {
-      background: #fdfbf7 !important;
-      border: 1px solid #e3dccd !important;
-      color: #244235 !important;
+      background: rgba(13, 25, 48, 0.80) !important;
+      border: 1px solid rgba(56, 189, 248, 0.26) !important;
+      color: #cfe6ff !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
     }
     .mini-btn.primary {
-      background: linear-gradient(135deg, #f0e7d5 0%, #e7dcc4 100%) !important;
-      border-color: #c5a26b !important;
-      color: #1b3328 !important;
+      background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%) !important;
+      border-color: rgba(0, 212, 255, 0.65) !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(2, 8, 23, 0.5);
+      box-shadow: 0 0 14px rgba(0, 212, 255, 0.32), inset 0 -1px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
     }
     .week-arrow {
-      background: #fdfbf7 !important;
-      border-color: #e3dccd !important;
-      color: #244235 !important;
+      background: rgba(13, 25, 48, 0.80) !important;
+      border-color: rgba(56, 189, 248, 0.24) !important;
+      color: #7dd3fc !important;
     }
-    .slot-btn { background: #f7f2e8 !important; border-color: #e3dccd !important; color: #1c2420 !important; }
+    .slot-btn {
+      background: rgba(4, 8, 18, 0.62) !important;
+      border-color: rgba(56, 189, 248, 0.20) !important;
+      color: #c2d6f0 !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    }
     .slot-btn.active {
-      background: linear-gradient(135deg, #244235 0%, #1b3328 100%) !important;
-      border-color: #1b3328 !important;
-      color: #f6f2ea !important;
-      box-shadow: 0 4px 12px rgba(27, 51, 40, 0.24) !important;
+      background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%) !important;
+      border-color: rgba(0, 212, 255, 0.75) !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(2, 8, 23, 0.5);
+      box-shadow: 0 0 18px rgba(0, 212, 255, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
     }
     .btn, .btn-complete {
-      background: linear-gradient(135deg, #244235 0%, #1b3328 100%) !important;
-      color: #f6f2ea !important;
-      box-shadow: 0 8px 18px rgba(27, 51, 40, 0.26) !important;
+      background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%) !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(2, 8, 23, 0.55);
+      box-shadow: 0 0 18px rgba(0, 212, 255, 0.35), 0 10px 22px rgba(0, 0, 0, 0.45), inset 0 -2px 0 rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
     }
     .btn-outline {
-      background: #faf6ee !important;
-      border: 1.5px solid rgba(176, 141, 87, 0.55) !important;
-      color: #244235 !important;
+      background: rgba(13, 25, 48, 0.78) !important;
+      border: 1.5px solid rgba(0, 212, 255, 0.45) !important;
+      color: #7dd3fc !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 4px 12px rgba(0, 0, 0, 0.35) !important;
     }
     .btn.danger {
-      background: linear-gradient(135deg, #c2603f 0%, #a84a2b 100%) !important;
-      color: #fdf8f2 !important;
-      box-shadow: 0 8px 18px rgba(184, 93, 46, 0.24) !important;
+      background: linear-gradient(135deg, #fb923c 0%, #ef4444 100%) !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(30, 8, 4, 0.55);
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.35), 0 10px 22px rgba(0, 0, 0, 0.45), inset 0 -2px 0 rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
     }
     .guide-chip {
-      background: linear-gradient(145deg, #f7f1e4 0%, #f1e9d8 100%) !important;
-      border: 1px solid rgba(176, 141, 87, 0.45) !important;
-      color: #244235 !important;
-      box-shadow: 0 2px 6px rgba(176, 141, 87, 0.12) !important;
+      background: linear-gradient(150deg, rgba(18, 33, 62, 0.90) 0%, rgba(8, 15, 30, 0.92) 100%) !important;
+      border: 1px solid rgba(56, 189, 248, 0.28) !important;
+      color: #d9eaff !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
     }
+    .guide-chip:active { border-color: #00d4ff !important; box-shadow: 0 0 14px rgba(0, 212, 255, 0.35) !important; }
+    .guide-chip .x-btn { color: #fb923c !important; }
 
     /* ── 배지 ── */
-    .badge { background: #f0ebe0 !important; color: #656d67 !important; }
-    .badge.done { background: #efe4cd !important; color: #6f5327 !important; }
-    .badge.up { background: #dfe7ee !important; color: #3b5b76 !important; }
-    .badge.down { background: #f6e2d3 !important; color: #b85d2e !important; }
+    .badge { background: rgba(56, 189, 248, 0.12) !important; color: #9fc0e6 !important; border: 1px solid rgba(56, 189, 248, 0.20); }
+    .badge.done { background: rgba(0, 212, 255, 0.14) !important; color: #67e8f9 !important; border-color: rgba(0, 212, 255, 0.36); }
+    .badge.up { background: rgba(129, 140, 248, 0.18) !important; color: #a5b4fc !important; border-color: rgba(129, 140, 248, 0.36); }
+    .badge.down { background: rgba(251, 146, 60, 0.16) !important; color: #fdba74 !important; border-color: rgba(251, 146, 60, 0.36); }
 
     /* ── 식단·운동·요약·비교 리스트 ── */
     .helper-note, .report-box {
-      background: #f7f2e8 !important;
-      border: 1px solid #e6dfd0 !important;
-      color: #4c544f;
+      background: rgba(6, 12, 26, 0.66) !important;
+      border: 1px solid rgba(56, 189, 248, 0.14) !important;
+      color: #a9bddc !important;
     }
-    .meal-section-head { background: #f1ecdf !important; color: #1c2420 !important; }
-    .meal-item { border-bottom-color: #e3dccd !important; }
-    .del-btn { background: #f7e1d6 !important; color: #b85d2e !important; }
-    .exercise-card { background: #fbf8f2 !important; border-color: #e3dccd !important; }
-    .exercise-card.checked { background: #eef3ef !important; border-color: #a9c2b3 !important; }
-    .exercise-head input { accent-color: #244235 !important; }
-    .add-set-btn { border: 1px dashed #b08d57 !important; background: #fdfbf7 !important; color: #244235 !important; }
-    .row-del-btn { border-color: #e4c4b4 !important; background: #f7e1d6 !important; color: #b85d2e !important; }
-    .compare-card { background: #fbf8f2 !important; border-color: #e3dccd !important; }
-    .compare-line { background: #fdfbf7 !important; border-color: #e3dccd !important; }
-    .delta-up { color: #3b5b76 !important; }
-    .delta-down { color: #b85d2e !important; }
-    .protein-bar-wrap { background: #e9e2d3 !important; }
-    .protein-bar-fill { background: linear-gradient(90deg, #c5a26b 0%, #b08d57 100%) !important; }
-    .protein-bar-fill.over { background: #b85d2e !important; }
+    .report-box { color: #c7d7ee !important; }
+    .meal-section-head {
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.30) 0%, rgba(0, 212, 255, 0.10) 100%) !important;
+      color: #f0f6ff !important;
+      border: 1px solid rgba(56, 189, 248, 0.20);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .meal-item { border-bottom-color: rgba(56, 189, 248, 0.12) !important; }
+    .meal-name { color: #f0f6ff; }
+    .meal-meta { color: #8da4c8 !important; }
+    .del-btn { background: rgba(251, 146, 60, 0.14) !important; color: #fdba74 !important; border: 1px solid rgba(251, 146, 60, 0.30); }
+    .exercise-card {
+      background: rgba(8, 15, 32, 0.72) !important;
+      border-color: rgba(56, 189, 248, 0.14) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    }
+    .exercise-card.checked {
+      background: linear-gradient(150deg, rgba(0, 212, 255, 0.13) 0%, rgba(37, 99, 235, 0.12) 100%) !important;
+      border-color: rgba(0, 212, 255, 0.48) !important;
+      box-shadow: 0 0 16px rgba(0, 212, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+    }
+    .exercise-head input { accent-color: #00d4ff !important; }
+    .add-set-btn { border: 1px dashed rgba(0, 212, 255, 0.45) !important; background: rgba(0, 212, 255, 0.06) !important; color: #7dd3fc !important; }
+    .row-del-btn { border-color: rgba(251, 146, 60, 0.35) !important; background: rgba(251, 146, 60, 0.12) !important; color: #fdba74 !important; }
+    .compare-card { background: rgba(8, 15, 32, 0.72) !important; border-color: rgba(56, 189, 248, 0.14) !important; }
+    .compare-line { background: rgba(13, 24, 46, 0.72) !important; border-color: rgba(56, 189, 248, 0.14) !important; color: #dbe9fb !important; }
+    .delta-up { color: #00d4ff !important; }
+    .delta-down { color: #fb923c !important; }
+    .delta-same { color: #8da4c8 !important; }
+    .protein-bar-wrap { background: rgba(4, 8, 18, 0.85) !important; box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.65) !important; }
+    .protein-bar-fill { background: linear-gradient(90deg, #2563eb 0%, #00d4ff 100%) !important; box-shadow: 0 0 14px rgba(0, 212, 255, 0.55) !important; }
+    .protein-bar-fill.over { background: linear-gradient(90deg, #fb923c, #f97316) !important; box-shadow: 0 0 14px rgba(251, 146, 60, 0.55) !important; }
 
     /* ── 달력 ── */
-    .cal-cell { background: #fdfbf7 !important; border-color: #e3dccd !important; }
-    .cal-cell.worked { background: #eaf1ec !important; border-color: #a9c2b3 !important; }
-    .cal-cell.selected { outline-color: #b08d57 !important; }
-    .cal-tag { background: #c5a26b !important; color: #1b3328 !important; }
-    .cal-part-btn { background: #f7f2e8 !important; border-color: #e3dccd !important; color: #1c2420 !important; }
-    .cal-part-btn.active {
-      background: linear-gradient(135deg, #244235 0%, #1b3328 100%) !important;
-      border-color: #1b3328 !important;
-      color: #f6f2ea !important;
+    .cal-cell { background: rgba(9, 17, 35, 0.82) !important; border-color: rgba(56, 189, 248, 0.14) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important; }
+    .cal-cell.worked {
+      background: linear-gradient(150deg, rgba(37, 99, 235, 0.34) 0%, rgba(0, 212, 255, 0.14) 100%) !important;
+      border-color: rgba(0, 212, 255, 0.48) !important;
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
     }
-    .cal-dow-grid .sun { color: #b85d2e !important; }
-    .cal-dow-grid .sat { color: #3b5b76 !important; }
+    .cal-cell.selected { outline-color: #00d4ff !important; box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.30), 0 0 18px rgba(0, 212, 255, 0.30) !important; }
+    .cal-day-num { color: #e8f2ff !important; }
+    .cal-tag { background: linear-gradient(135deg, #38bdf8 0%, #00d4ff 100%) !important; color: #031426 !important; }
+    .cal-part-btn { background: rgba(9, 17, 35, 0.82) !important; border-color: rgba(56, 189, 248, 0.18) !important; color: #cfe1f7 !important; }
+    .cal-part-btn.active {
+      background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%) !important;
+      border-color: rgba(0, 212, 255, 0.75) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 16px rgba(0, 212, 255, 0.32), inset 0 -1px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
+    }
+    .cal-dow-grid .sun { color: #fb923c !important; }
+    .cal-dow-grid .sat { color: #818cf8 !important; }
 
-    /* ── 모달 & 가이드 ── */
-    .modal-backdrop { background: rgba(16, 28, 22, 0.5) !important; }
-    .modal-card { background: #fdfbf7 !important; border: 1px solid #e3dccd !important; }
-    .modal-head h2 { color: #1c2420 !important; }
-    .close-btn { background: #f0ebe0 !important; color: #244235 !important; }
-    .anatomy-box { background: #f7f2e8 !important; border-color: #e6dfd0 !important; }
-    .guide-visual-card { background: #fffdf9 !important; border-color: #e3dccd !important; }
-    .guide-visual-caption { color: #656d67 !important; }
-    .guide-text { background: #f7f2e8 !important; border-color: #e6dfd0 !important; }
+    /* ── 모달 & 가이드 (흰 배경 해부도·자세 PNG는 소프트 아이스 카드 프레임 안에!) ── */
+    .modal-backdrop { background: rgba(2, 6, 16, 0.72) !important; }
+    .modal-card {
+      background: linear-gradient(165deg, rgba(16, 28, 54, 0.97) 0%, rgba(7, 13, 28, 0.98) 100%) !important;
+      border: 1px solid rgba(56, 189, 248, 0.30) !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 34px rgba(37, 99, 235, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+      color: #f0f6ff;
+    }
+    .modal-head h2 { color: #f0f6ff !important; }
+    .close-btn { background: rgba(56, 189, 248, 0.12) !important; color: #7dd3fc !important; border: 1px solid rgba(56, 189, 248, 0.28); }
+    .anatomy-box {
+      background: linear-gradient(160deg, rgba(4, 9, 20, 0.86) 0%, rgba(9, 18, 38, 0.86) 100%) !important;
+      border: 1px solid rgba(56, 189, 248, 0.22) !important;
+      border-radius: 18px !important;
+      padding: 10px !important;
+      box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.55), 0 0 18px rgba(37, 99, 235, 0.12) !important;
+    }
+    /* 흰 배경 PNG를 깨끗한 라운드 화이트/아이스 카드로 감싼다 */
+    .guide-visual-card {
+      background: #f4f7fb !important;
+      border: 1px solid rgba(255, 255, 255, 0.72) !important;
+      border-radius: 14px !important;
+      padding: 6px !important;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 212, 255, 0.18), inset 0 1px 0 #ffffff !important;
+      overflow: hidden;
+    }
+    .guide-visual-card img { border-radius: 10px; background: #f4f7fb; }
+    .guide-visual-caption { color: #33507a !important; }
+    .anatomy-box > img {
+      background: #f4f7fb !important;
+      border-radius: 14px !important;
+      padding: 6px !important;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 212, 255, 0.18) !important;
+    }
+    .guide-text {
+      background: rgba(6, 12, 26, 0.70) !important;
+      border-color: rgba(56, 189, 248, 0.16) !important;
+      color: #d7e6fa !important;
+    }
+    .guide-yt-btn, .coach-yt-link {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.24) 0%, rgba(220, 38, 38, 0.14) 100%) !important;
+      border-color: rgba(248, 113, 113, 0.60) !important;
+      color: #fecaca !important;
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+    }
+    .guide-yt-note, .coach-yt-note { color: #8da4c8 !important; }
     .guide-add-done {
-      background: linear-gradient(135deg, #eef3ef 0%, #e5ece7 100%) !important;
-      border-color: rgba(176, 141, 87, 0.35) !important;
-      color: #1b3328 !important;
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.16) 0%, rgba(37, 99, 235, 0.14) 100%) !important;
+      border-color: rgba(0, 212, 255, 0.40) !important;
+      color: #a5f3fc !important;
     }
     .guide-add-panel {
-      background: linear-gradient(160deg, #f7f2e8 0%, #fdfbf7 55%) !important;
-      border-color: rgba(176, 141, 87, 0.4) !important;
+      background: linear-gradient(160deg, rgba(11, 22, 44, 0.94) 0%, rgba(6, 12, 26, 0.96) 55%) !important;
+      border-color: rgba(56, 189, 248, 0.30) !important;
     }
-    .ga-title { color: #1b3328 !important; }
-    .ga-close { background: #ebe4d6 !important; color: #4c544f !important; }
-    .ga-chip { background: #fdfbf7 !important; border-color: #e3dccd !important; color: #33403a !important; }
+    .ga-title { color: #e8f2ff !important; }
+    .ga-close { background: rgba(56, 189, 248, 0.14) !important; color: #bcd4f0 !important; }
+    .ga-chip { background: rgba(9, 17, 35, 0.86) !important; border-color: rgba(56, 189, 248, 0.22) !important; color: #cfe1f7 !important; }
     .ga-chip.active {
-      background: linear-gradient(135deg, #244235 0%, #1b3328 100%) !important;
-      border-color: #1b3328 !important;
-      color: #f6f2ea !important;
+      background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%) !important;
+      border-color: rgba(0, 212, 255, 0.75) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 14px rgba(0, 212, 255, 0.32), inset 0 -1px 0 rgba(0, 0, 0, 0.25) !important;
     }
-    .ga-chip.active .ga-chip-count { color: #c5a26b !important; }
-    .ga-chip-new { border-color: rgba(176, 141, 87, 0.65) !important; color: #244235 !important; }
+    .ga-chip.active .ga-chip-count { color: #d9f7ff !important; }
+    .ga-chip-new { border-color: rgba(0, 212, 255, 0.60) !important; color: #7dd3fc !important; }
+    .ga-chip-count, .ga-section-label, .ga-field label { color: #8da4c8 !important; }
+    .rb-field label { color: #8da4c8 !important; }
 
-    /* ── 아코디언(가이드·루틴) ── */
-    .acc-tool-btn { border-color: rgba(176, 141, 87, 0.45) !important; background: rgba(176, 141, 87, 0.12) !important; color: #6f5327 !important; }
-    .acc-group { border-color: #e3dccd !important; background: #fdfbf7 !important; }
-    .acc-group.open { border-color: rgba(176, 141, 87, 0.6) !important; box-shadow: 0 6px 18px rgba(176, 141, 87, 0.14) !important; }
-    .acc-header { background: linear-gradient(135deg, #faf6ee 0%, #fdfbf7 100%) !important; }
-    .acc-group.open .acc-header {
-      background: linear-gradient(135deg, #eef3ef 0%, #f4efe4 100%) !important;
-      border-bottom: 1px solid rgba(176, 141, 87, 0.3) !important;
+    /* ── 아코디언(가이드·루틴·운동) ── */
+    .acc-tool-btn { border-color: rgba(0, 212, 255, 0.40) !important; background: rgba(0, 212, 255, 0.10) !important; color: #67e8f9 !important; }
+    .acc-group {
+      border-color: rgba(56, 189, 248, 0.16) !important;
+      background: linear-gradient(160deg, rgba(15, 27, 52, 0.80) 0%, rgba(8, 15, 30, 0.86) 100%) !important;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
     }
-    .acc-title-wrap { color: #1c2420 !important; }
-    .acc-chevron { color: #8a908b !important; }
-    .acc-group.open .acc-chevron { color: #8a6a38 !important; }
-    .acc-body { background: #fdfbf7 !important; }
+    .acc-group.open { border-color: rgba(0, 212, 255, 0.45) !important; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 20px rgba(0, 212, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important; }
+    .acc-header { background: linear-gradient(135deg, rgba(19, 34, 64, 0.70) 0%, rgba(10, 18, 36, 0.80) 100%) !important; }
+    .acc-group.open .acc-header {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.32) 0%, rgba(0, 212, 255, 0.10) 100%) !important;
+      border-bottom: 1px solid rgba(0, 212, 255, 0.24) !important;
+    }
+    .acc-title-wrap { color: #f0f6ff !important; }
+    .acc-chevron { color: #8da4c8 !important; }
+    .acc-group.open .acc-chevron { color: #00d4ff !important; }
+    .acc-body { background: transparent !important; }
 
     /* ── 나만의 루틴 ── */
-    .routine-note-box { background: #f7f2e8 !important; border-color: #e6dfd0 !important; color: #1c2420 !important; }
-    .routine-meta-badge { color: #6f5327 !important; background: rgba(176, 141, 87, 0.16) !important; }
-    .cr-empty { background: linear-gradient(145deg, #f7f1e4 0%, #fdfbf7 100%) !important; border-color: rgba(176, 141, 87, 0.4) !important; }
-    .cr-memo-line { background: #f7f2e8 !important; border-color: #e3dccd !important; color: #4c544f !important; }
-    .cr-ex-item { background: #fffdf9 !important; border-color: #e3dccd !important; }
-    .cr-ex-item:active { border-color: rgba(176, 141, 87, 0.55) !important; }
-    .cr-ex-idx { background: linear-gradient(135deg, #244235 0%, #1b3328 100%) !important; color: #f1e8d4 !important; }
-    .cr-ex-go { color: #6f5327 !important; }
-    .cr-ex-meta { color: #244235 !important; }
-    .cr-edit-btn { border-color: rgba(176, 141, 87, 0.5) !important; background: #f7f1e4 !important; color: #244235 !important; }
-    .rb-section-label { color: #6f5327 !important; }
-    .rb-count-badge { color: #6f5327 !important; background: rgba(176, 141, 87, 0.16) !important; }
-    .rb-item { background: linear-gradient(145deg, #f8f3e9 0%, #fffdf9 100%) !important; border-color: rgba(176, 141, 87, 0.35) !important; }
-    .rb-item-idx { background: linear-gradient(135deg, #244235 0%, #1b3328 100%) !important; color: #f1e8d4 !important; }
-    .rb-icon-btn { background: #fffdf9 !important; border-color: #e3dccd !important; color: #4c544f !important; }
-    .rb-tab { background: #f7f2e8 !important; border-color: #e3dccd !important; color: #4c544f !important; }
-    .rb-tab.active {
-      background: linear-gradient(135deg, #244235 0%, #1b3328 100%) !important;
-      border-color: #1b3328 !important;
-      color: #f6f2ea !important;
+    .r-sub-note { color: #8da4c8 !important; }
+    .routine-note-box { background: rgba(6, 12, 26, 0.70) !important; border-color: rgba(56, 189, 248, 0.16) !important; color: #c7d7ee !important; }
+    .routine-meta-badge { color: #67e8f9 !important; background: rgba(0, 212, 255, 0.14) !important; }
+    .cr-empty {
+      background: linear-gradient(150deg, rgba(16, 30, 58, 0.82) 0%, rgba(7, 13, 28, 0.88) 100%) !important;
+      border-color: rgba(0, 212, 255, 0.34) !important;
     }
-    .rb-search { background: #fbf8f1 !important; border-color: #e3dccd !important; }
-    .rb-ex-list { background: #f7f2e8 !important; border-color: #e3dccd !important; }
-    .rb-ex-row { background: #fffdf9 !important; }
-    .rb-ex-row:active { background: #f1ecdf !important; }
-    .rb-ex-row-added { background: #c5a26b !important; color: #1b3328 !important; }
-    .rb-ex-row-cat { background: #efe9dc !important; color: #656d67 !important; }
-    .rb-ex-row-add { color: #6f5327 !important; }
-    .rb-footer { background: linear-gradient(180deg, rgba(253, 251, 247, 0) 0%, #fdfbf7 28%) !important; }
-    .confirm-card h2 { color: #1c2420 !important; }
-    .confirm-message { color: #4c544f !important; }
+    .cr-empty-title { color: #f0f6ff !important; }
+    .cr-empty-sub { color: #8da4c8 !important; }
+    .cr-memo-line { background: rgba(6, 12, 26, 0.70) !important; border-color: rgba(56, 189, 248, 0.14) !important; color: #a9bddc !important; }
+    .cr-ex-item { background: rgba(9, 17, 35, 0.86) !important; border-color: rgba(56, 189, 248, 0.16) !important; }
+    .cr-ex-item:active { border-color: rgba(0, 212, 255, 0.55) !important; box-shadow: 0 0 14px rgba(0, 212, 255, 0.16) !important; }
+    .cr-ex-idx { background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%) !important; color: #ffffff !important; box-shadow: 0 0 10px rgba(0, 212, 255, 0.35) !important; }
+    .cr-ex-name { color: #f0f6ff !important; }
+    .cr-ex-go { color: #7dd3fc !important; }
+    .cr-ex-meta { color: #00d4ff !important; }
+    .cr-ex-meta.muted, .cr-ex-memo, .cr-no-ex { color: #8da4c8 !important; }
+    .cr-edit-btn { border-color: rgba(0, 212, 255, 0.42) !important; background: rgba(0, 212, 255, 0.08) !important; color: #9fe8ff !important; }
+    .cr-del-btn { border-color: rgba(251, 113, 133, 0.36) !important; background: rgba(251, 113, 133, 0.10) !important; color: #fda4af !important; }
+    .rb-section-label { color: #67e8f9 !important; }
+    .rb-count-badge { color: #67e8f9 !important; background: rgba(0, 212, 255, 0.14) !important; }
+    .rb-count-muted, .rb-items-empty, .rb-empty-search { color: #7d93b5 !important; }
+    .rb-items-empty { border-color: rgba(56, 189, 248, 0.24) !important; }
+    .rb-item { background: linear-gradient(150deg, rgba(16, 30, 58, 0.86) 0%, rgba(8, 15, 30, 0.90) 100%) !important; border-color: rgba(56, 189, 248, 0.22) !important; }
+    .rb-item-idx { background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%) !important; color: #ffffff !important; }
+    .rb-item-name { color: #f0f6ff !important; }
+    .rb-icon-btn { background: rgba(9, 17, 35, 0.86) !important; border-color: rgba(56, 189, 248, 0.20) !important; color: #bcd4f0 !important; }
+    .rb-icon-btn.del { background: rgba(251, 113, 133, 0.10) !important; border-color: rgba(251, 113, 133, 0.32) !important; color: #fda4af !important; }
+    .rb-tab { background: rgba(9, 17, 35, 0.82) !important; border-color: rgba(56, 189, 248, 0.20) !important; color: #a9bddc !important; }
+    .rb-tab.active {
+      background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%) !important;
+      border-color: rgba(0, 212, 255, 0.75) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 14px rgba(0, 212, 255, 0.32), inset 0 -1px 0 rgba(0, 0, 0, 0.25) !important;
+    }
+    .rb-search { background: rgba(4, 8, 18, 0.80) !important; border-color: rgba(56, 189, 248, 0.22) !important; color: #f0f6ff !important; }
+    .rb-ex-list { background: rgba(6, 12, 26, 0.72) !important; border-color: rgba(56, 189, 248, 0.16) !important; }
+    .rb-ex-row { background: rgba(13, 25, 48, 0.82) !important; }
+    .rb-ex-row:active { background: rgba(0, 212, 255, 0.12) !important; }
+    .rb-ex-row-name { color: #e8f2ff !important; }
+    .rb-ex-row-added { background: linear-gradient(135deg, #2563eb, #00d4ff) !important; color: #ffffff !important; }
+    .rb-ex-row-cat { background: rgba(56, 189, 248, 0.12) !important; color: #9fc0e6 !important; }
+    .rb-ex-row-add { color: #7dd3fc !important; }
+    .rb-footer { background: linear-gradient(180deg, rgba(6, 12, 26, 0) 0%, rgba(6, 12, 26, 0.96) 28%) !important; }
+    .confirm-card h2 { color: #f0f6ff !important; }
+    .confirm-message { color: #a9bddc !important; }
 
     /* ── 뚜비코치 ── */
     .coach-qchip {
-      border: 1px solid rgba(176, 141, 87, 0.45) !important;
-      background: linear-gradient(145deg, #fffdf9 0%, #f5efe2 100%) !important;
-      color: #244235 !important;
-      box-shadow: 0 2px 6px rgba(176, 141, 87, 0.12) !important;
+      border: 1px solid rgba(0, 212, 255, 0.36) !important;
+      background: linear-gradient(150deg, rgba(16, 30, 58, 0.88) 0%, rgba(7, 13, 28, 0.92) 100%) !important;
+      color: #c9ecff !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
     }
     .coach-avatar {
-      background: linear-gradient(135deg, #f3ead6 0%, #e8dcc2 100%) !important;
-      box-shadow: 0 2px 6px rgba(176, 141, 87, 0.2) !important;
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.30) 0%, rgba(37, 99, 235, 0.36) 100%) !important;
+      box-shadow: 0 0 14px rgba(0, 212, 255, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
     }
     .coach-bubble-user {
-      background: linear-gradient(135deg, #2f5544 0%, #1b3328 100%) !important;
-      color: #f6f2ea !important;
-      box-shadow: 0 4px 12px rgba(27, 51, 40, 0.24) !important;
+      background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%) !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(2, 8, 23, 0.45);
+      box-shadow: 0 0 16px rgba(0, 212, 255, 0.28), 0 6px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
     }
-    .coach-card { background: #fdfbf7 !important; border-color: #e3dccd !important; box-shadow: 0 2px 10px rgba(28, 36, 32, 0.05) !important; }
-    .coach-welcome-text, .coach-card-title, .coach-chip-name, .coach-meal-name, .coach-routine-name { color: #1c2420 !important; }
-    .coach-cat-badge { color: #6f5327 !important; background: #f1e6cf !important; border-color: rgba(176, 141, 87, 0.4) !important; }
-    .coach-steps-label { color: #244235 !important; }
-    .coach-steps li { color: #333c37 !important; }
-    .coach-action-btn.ghost { border-color: rgba(176, 141, 87, 0.5) !important; background: #faf6ee !important; color: #244235 !important; }
+    .coach-card {
+      background: linear-gradient(158deg, rgba(17, 29, 54, 0.86) 0%, rgba(8, 15, 30, 0.90) 100%) !important;
+      border-color: rgba(56, 189, 248, 0.20) !important;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+    }
+    .coach-welcome-text, .coach-card-title, .coach-chip-name, .coach-meal-name, .coach-routine-name { color: #f0f6ff !important; }
+    .coach-cat-badge { color: #67e8f9 !important; background: rgba(0, 212, 255, 0.14) !important; border-color: rgba(0, 212, 255, 0.36) !important; }
+    .coach-steps-label { color: #38bdf8 !important; }
+    .coach-steps li { color: #c7d7ee !important; }
+    .coach-sub-text, .coach-note, .coach-meal-query, .coach-meal-macros, .coach-routine-summary, .coach-routine-memo, .coach-routine-ex, .coach-routine-empty, .coach-alt-label { color: #8da4c8 !important; }
+    .coach-meal-macros.muted { color: #7d93b5 !important; }
+    .coach-action-btn.ghost { border-color: rgba(0, 212, 255, 0.42) !important; background: rgba(13, 25, 48, 0.80) !important; color: #7dd3fc !important; }
     .coach-action-btn.primary {
-      background: linear-gradient(135deg, #244235 0%, #1b3328 100%) !important;
-      color: #f6f2ea !important;
-      box-shadow: 0 4px 12px rgba(27, 51, 40, 0.26) !important;
+      background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 16px rgba(0, 212, 255, 0.32), inset 0 -2px 0 rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
     }
-    .coach-chip { border-color: #e3dccd !important; background: #fffdf9 !important; color: #33403a !important; }
-    .coach-chip:active { border-color: #b08d57 !important; background: #f4eee1 !important; }
+    .coach-chip { border-color: rgba(56, 189, 248, 0.24) !important; background: rgba(9, 17, 35, 0.86) !important; color: #cfe1f7 !important; }
+    .coach-chip:active { border-color: #00d4ff !important; background: rgba(0, 212, 255, 0.10) !important; }
     .coach-ex-chip {
-      border-color: rgba(176, 141, 87, 0.35) !important;
-      background: linear-gradient(145deg, #fffdf9 0%, #f5efe2 100%) !important;
+      border-color: rgba(56, 189, 248, 0.26) !important;
+      background: linear-gradient(150deg, rgba(16, 30, 58, 0.86) 0%, rgba(8, 15, 30, 0.90) 100%) !important;
     }
-    .coach-ex-chip:active { border-color: #b08d57 !important; }
-    .coach-chip-sub { color: #6f5327 !important; }
-    .coach-meal-row, .coach-routine-row { background: #f7f2e8 !important; border-color: #e6dfd0 !important; }
-    .coach-routine-badge { color: #6f5327 !important; background: #f1e6cf !important; }
+    .coach-ex-chip:active { border-color: #00d4ff !important; }
+    .coach-ex-chip img { background: #f4f7fb !important; border-color: rgba(255, 255, 255, 0.65) !important; }
+    .coach-chip-sub { color: #7dd3fc !important; }
+    .coach-meal-row, .coach-routine-row { background: rgba(6, 12, 26, 0.70) !important; border-color: rgba(56, 189, 248, 0.14) !important; }
+    .coach-routine-badge { color: #67e8f9 !important; background: rgba(0, 212, 255, 0.14) !important; }
     .coach-input-bar {
-      background: rgba(253, 251, 247, 0.92) !important;
-      border: 1px solid #e3dccd !important;
-      box-shadow: 0 10px 28px rgba(28, 36, 32, 0.16) !important;
+      background: rgba(8, 15, 30, 0.92) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid rgba(56, 189, 248, 0.30) !important;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.64), 0 0 22px rgba(37, 99, 235, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
     }
     .coach-send-btn {
-      background: linear-gradient(135deg, #2f5544 0%, #1b3328 100%) !important;
-      color: #f6f2ea !important;
-      box-shadow: 0 4px 12px rgba(27, 51, 40, 0.28) !important;
+      background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%) !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(2, 8, 23, 0.5);
+      box-shadow: 0 0 16px rgba(0, 212, 255, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
     }
 
-    /* ── 하단 9칸 탭바: 크림 유리 바 + 딥 포레스트 텍스트 + 골드 언더라인 ── */
+    /* ── 하단 9칸 탭바: 다크 프로스트 글래스 + 네온 시안 활성 글로우 ── */
     nav.tab-bar {
-      background: rgba(253, 251, 247, 0.9) !important;
-      border: 1px solid rgba(227, 220, 205, 0.95) !important;
-      box-shadow: 0 10px 30px rgba(28, 36, 32, 0.14) !important;
+      background: rgba(7, 13, 28, 0.88) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(56, 189, 248, 0.22) !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.70), 0 0 26px rgba(37, 99, 235, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
     }
-    .tab-btn { color: #7b827d !important; position: relative; }
+    .tab-btn { color: #7f97bb !important; position: relative; }
     .tab-btn.active {
-      color: #1b3328 !important;
-      background: linear-gradient(180deg, rgba(27, 51, 40, 0.07) 0%, rgba(27, 51, 40, 0.02) 100%) !important;
+      color: #00d4ff !important;
+      background: linear-gradient(180deg, rgba(0, 212, 255, 0.16) 0%, rgba(37, 99, 235, 0.08) 100%) !important;
+      text-shadow: 0 0 10px rgba(0, 212, 255, 0.65);
     }
     .tab-btn.active::after {
       content: "";
@@ -2920,142 +3052,160 @@
       height: 2px;
       transform: translateX(-50%);
       border-radius: 999px;
-      background: #b08d57;
+      background: #00d4ff;
+      box-shadow: 0 0 8px #00d4ff;
     }
     html[lang="en"] .tab-btn { font-size: 8.2px; letter-spacing: -0.04em; }
     html[lang="ja"] .tab-btn { font-size: 7.4px; letter-spacing: -0.05em; }
     html[lang="zh"] .tab-btn { font-size: 9px; letter-spacing: -0.02em; }
 
-    /* ── 휴식 타이머: 딥 포레스트 글래스 + 브라스 골드 진행 바 ── */
+    /* ── 휴식 타이머: 3D 옵시디언 글래스 + 네온 시안 진행 바 ── */
     #restTimerFab {
-      background: linear-gradient(135deg, #2f5544 0%, #244235 48%, #1b3328 100%) !important;
-      border: 1px solid rgba(197, 162, 107, 0.75) !important;
-      color: #f3ead6 !important;
-      box-shadow: 0 8px 22px rgba(27, 51, 40, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+      background: linear-gradient(135deg, #2563eb 0%, #1d8cf0 45%, #00d4ff 100%) !important;
+      border: 1px solid rgba(0, 212, 255, 0.75) !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(2, 8, 23, 0.55);
+      box-shadow: 0 0 22px rgba(0, 212, 255, 0.42), 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 -2px 0 rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.40) !important;
     }
     #restTimerFab.paused {
-      background: linear-gradient(135deg, #5d6b62 0%, #47554d 100%) !important;
-      border-color: rgba(197, 162, 107, 0.5) !important;
+      background: linear-gradient(135deg, #334155 0%, #1e293b 100%) !important;
+      border-color: rgba(141, 164, 200, 0.50) !important;
+      text-shadow: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
     }
-    #restTimerFab.finished { animation: dfRtFlash 0.72s ease-in-out 4 !important; }
-    @keyframes dfRtFlash {
-      0%, 100% { transform: scale(1); box-shadow: 0 8px 22px rgba(27, 51, 40, 0.42); }
-      25%, 75% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(197, 162, 107, 0.32), 0 8px 28px rgba(176, 141, 87, 0.65); background: linear-gradient(135deg, #c5a26b 0%, #b08d57 55%, #8a6a38 100%); }
+    #restTimerFab.finished { animation: nbRtFlash 0.72s ease-in-out 4 !important; }
+    @keyframes nbRtFlash {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 22px rgba(0, 212, 255, 0.42), 0 10px 24px rgba(0, 0, 0, 0.55); }
+      25%, 75% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(0, 212, 255, 0.30), 0 8px 28px rgba(0, 212, 255, 0.65); background: linear-gradient(135deg, #00d4ff 0%, #7df9ff 55%, #2563eb 100%); }
       50% { transform: scale(1); }
     }
-    #restTimerFab .rt-fab-dot { background: #e2c791 !important; }
+    #restTimerFab .rt-fab-dot { background: #ffffff !important; box-shadow: 0 0 10px #00d4ff; }
     #restTimerPanel {
-      background: linear-gradient(150deg, rgba(27, 51, 40, 0.95) 0%, rgba(36, 66, 53, 0.93) 58%, rgba(27, 51, 40, 0.95) 100%) !important;
-      border: 1px solid rgba(197, 162, 107, 0.5) !important;
-      box-shadow: 0 18px 46px rgba(15, 31, 24, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
-      color: #f3ead6 !important;
+      background: linear-gradient(150deg, rgba(15, 27, 52, 0.96) 0%, rgba(7, 13, 28, 0.97) 58%, rgba(4, 8, 18, 0.98) 100%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid rgba(56, 189, 248, 0.38) !important;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.70), 0 0 28px rgba(0, 212, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+      color: #f0f6ff !important;
     }
-    .rt-title { color: #f3ead6 !important; }
-    .rt-status { background: rgba(197, 162, 107, 0.18) !important; color: #e2c791 !important; }
-    .rt-status.running { background: linear-gradient(135deg, #c5a26b, #b08d57) !important; color: #1b3328 !important; }
-    .rt-status.done { background: rgba(197, 162, 107, 0.3) !important; color: #ffe9bf !important; }
-    .rt-collapse { background: rgba(246, 242, 234, 0.1) !important; border-color: rgba(197, 162, 107, 0.45) !important; color: #f3ead6 !important; }
-    .rt-time { color: #f0e2c2 !important; text-shadow: 0 2px 12px rgba(197, 162, 107, 0.25) !important; }
-    .rt-time.paused { color: #c4c9c2 !important; text-shadow: none !important; }
-    .rt-time.done { color: #e2c791 !important; }
-    .rt-sub { color: #c9c1ad !important; }
-    .rt-sub strong { color: #e2c791 !important; }
-    .rt-btn { background: rgba(246, 242, 234, 0.08) !important; border: 1px solid rgba(197, 162, 107, 0.4) !important; color: #f0e5cd !important; }
+    .rt-title { color: #e8f2ff !important; }
+    .rt-status { background: rgba(0, 212, 255, 0.14) !important; color: #67e8f9 !important; }
+    .rt-status.running { background: linear-gradient(135deg, #2563eb, #00d4ff) !important; color: #ffffff !important; }
+    .rt-status.done { background: rgba(251, 146, 60, 0.22) !important; color: #fdba74 !important; }
+    .rt-collapse { background: rgba(13, 25, 48, 0.80) !important; border-color: rgba(56, 189, 248, 0.35) !important; color: #cfe6ff !important; }
+    .rt-time { color: #e6f9ff !important; text-shadow: 0 0 18px rgba(0, 212, 255, 0.55) !important; }
+    .rt-time.paused { color: #8da4c8 !important; text-shadow: none !important; }
+    .rt-time.done { color: #fdba74 !important; }
+    .rt-sub { color: #9db4d6 !important; }
+    .rt-sub strong { color: #67e8f9 !important; }
+    .rt-btn { background: rgba(13, 25, 48, 0.80) !important; border: 1px solid rgba(56, 189, 248, 0.30) !important; color: #d7e9ff !important; }
     .rt-btn.primary {
-      background: linear-gradient(135deg, #c5a26b 0%, #b08d57 100%) !important;
-      color: #1b3328 !important;
+      background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%) !important;
+      color: #ffffff !important;
       border-color: transparent !important;
-      box-shadow: 0 6px 16px rgba(176, 141, 87, 0.35) !important;
+      text-shadow: 0 1px 2px rgba(2, 8, 23, 0.5);
+      box-shadow: 0 0 16px rgba(0, 212, 255, 0.40), inset 0 -2px 0 rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
     }
-    .rt-btn.primary.pause { background: linear-gradient(135deg, #d9b67a 0%, #c5a26b 100%) !important; color: #1b3328 !important; }
-    .rt-progress { background: rgba(246, 242, 234, 0.14) !important; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3) !important; }
-    .rt-progress-fill { background: linear-gradient(90deg, #8a6a38 0%, #b08d57 45%, #e2c791 100%) !important; box-shadow: 0 0 10px rgba(197, 162, 107, 0.5) !important; }
-    .rt-progress-fill.done { background: linear-gradient(90deg, #e2c791, #b08d57) !important; }
-    .rt-preset { background: rgba(246, 242, 234, 0.08) !important; border-color: rgba(197, 162, 107, 0.35) !important; color: #eadfc6 !important; }
-    .rt-preset.active { background: linear-gradient(135deg, #c5a26b, #b08d57) !important; color: #1b3328 !important; box-shadow: 0 4px 12px rgba(176, 141, 87, 0.35) !important; }
-    .rt-auto-chip { background: rgba(246, 242, 234, 0.06) !important; border-color: rgba(197, 162, 107, 0.45) !important; color: #c9c1ad !important; }
-    .rt-auto-chip.on { background: rgba(197, 162, 107, 0.16) !important; border-color: rgba(197, 162, 107, 0.6) !important; color: #f0e2c2 !important; }
-    .rt-auto-chip .rt-switch { background: #5c6a61 !important; }
-    .rt-auto-chip.on .rt-switch { background: linear-gradient(135deg, #c5a26b, #b08d57) !important; color: #1b3328 !important; }
+    .rt-btn.primary.pause { background: linear-gradient(135deg, #fb923c 0%, #f59e0b 100%) !important; color: #1b0f02 !important; text-shadow: none; }
+    .rt-progress { background: rgba(4, 8, 18, 0.85) !important; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.70) !important; }
+    .rt-progress-fill { background: linear-gradient(90deg, #2563eb 0%, #00d4ff 60%, #7df9ff 100%) !important; box-shadow: 0 0 14px rgba(0, 212, 255, 0.65) !important; }
+    .rt-progress-fill.done { background: linear-gradient(90deg, #fb923c, #f59e0b) !important; box-shadow: 0 0 14px rgba(251, 146, 60, 0.60) !important; }
+    .rt-preset { background: rgba(13, 25, 48, 0.72) !important; border-color: rgba(56, 189, 248, 0.25) !important; color: #cfe6ff !important; }
+    .rt-preset.active { background: linear-gradient(135deg, #2563eb, #00d4ff) !important; color: #ffffff !important; border-color: transparent !important; box-shadow: 0 0 14px rgba(0, 212, 255, 0.38), inset 0 -1px 0 rgba(0, 0, 0, 0.25) !important; }
+    .rt-auto-chip { background: rgba(13, 25, 48, 0.60) !important; border-color: rgba(56, 189, 248, 0.30) !important; color: #9db4d6 !important; }
+    .rt-auto-chip.on { background: rgba(0, 212, 255, 0.12) !important; border-color: rgba(0, 212, 255, 0.50) !important; color: #c9f3ff !important; }
+    .rt-auto-chip .rt-switch { background: #334155 !important; }
+    .rt-auto-chip.on .rt-switch { background: linear-gradient(135deg, #2563eb, #00d4ff) !important; color: #ffffff !important; }
 
-    /* ── 로그인 게이트: 딥 포레스트 배경 + 샌드 크림 카드 + 골드 헤어라인 ── */
+    /* ── 로그인 게이트: 옵시디언 앰비언트 글로우 + 3D 다크 글래스 카드 + 네온 시안 링 로고 ── */
     .auth-gate {
       background:
-        radial-gradient(circle at 18% 12%, rgba(197, 162, 107, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 88% 90%, rgba(197, 162, 107, 0.1) 0%, transparent 42%),
-        linear-gradient(160deg, #1b3328 0%, #244235 55%, #14261d 100%) !important;
+        radial-gradient(560px 420px at 14% 6%, rgba(37, 99, 235, 0.44) 0%, transparent 62%),
+        radial-gradient(520px 440px at 94% 90%, rgba(0, 212, 255, 0.26) 0%, transparent 62%),
+        radial-gradient(420px 340px at 82% 8%, rgba(129, 140, 248, 0.24) 0%, transparent 60%),
+        linear-gradient(165deg, #060c1c 0%, #050914 48%, #02050d 100%) !important;
     }
     .auth-gate-card {
       position: relative;
-      background: linear-gradient(180deg, #fdfbf7 0%, #f7f2e8 100%) !important;
-      border: 1px solid rgba(197, 162, 107, 0.65) !important;
-      border-radius: 22px !important;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+      background: linear-gradient(170deg, rgba(20, 34, 62, 0.92) 0%, rgba(8, 15, 30, 0.96) 58%, rgba(5, 10, 22, 0.97) 100%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(56, 189, 248, 0.30) !important;
+      border-radius: 24px !important;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.72), 0 0 42px rgba(37, 99, 235, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
       padding-top: 20px !important;
     }
     .auth-gate-card::before {
       content: "";
       position: absolute;
       inset: 6px;
-      border: 1px solid rgba(176, 141, 87, 0.35);
-      border-radius: 17px;
+      border: 1px solid rgba(0, 212, 255, 0.20);
+      border-radius: 19px;
       pointer-events: none;
     }
     .auth-gate-card > * { position: relative; z-index: 1; }
     .auth-gate-logo {
-      border: 2px solid #c5a26b;
-      padding: 2px;
-      background: #1b3328;
-      border-radius: 18px;
-      box-shadow: 0 10px 24px rgba(27, 51, 40, 0.32) !important;
+      border: 2px solid #00d4ff;
+      padding: 3px;
+      background: #050914;
+      border-radius: 24px;
+      box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.14), 0 0 30px rgba(0, 212, 255, 0.55), 0 12px 26px rgba(0, 0, 0, 0.55) !important;
     }
     .auth-gate-title {
-      font-family: Georgia, "Times New Roman", serif !important;
-      color: #1b3328 !important;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif !important;
+      color: #7dd3fc !important;
+      background: linear-gradient(92deg, #93c5fd 0%, #38bdf8 46%, #00d4ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 14px rgba(0, 212, 255, 0.45));
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      font-size: 1.42rem !important;
+      font-weight: 900 !important;
+      font-size: 1.5rem !important;
     }
-    .auth-gate-sub { color: #656d67 !important; }
-    .auth-tabs { background: #efe9dc !important; border: 1px solid #e3dccd; }
-    .auth-tab-btn { color: #656d67 !important; }
+    .auth-gate-sub { color: #8da4c8 !important; }
+    .auth-tabs { background: rgba(4, 8, 18, 0.82) !important; border: 1px solid rgba(56, 189, 248, 0.20) !important; }
+    .auth-tab-btn { color: #8da4c8 !important; }
     .auth-tab-btn.active {
-      background: linear-gradient(135deg, #244235 0%, #1b3328 100%) !important;
-      color: #f6f2ea !important;
-      box-shadow: 0 3px 10px rgba(27, 51, 40, 0.24) !important;
+      background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 14px rgba(0, 212, 255, 0.35), inset 0 -1px 0 rgba(0, 0, 0, 0.25) !important;
     }
-    .auth-field label { color: #4c544f !important; }
+    .auth-field label { color: #a8c0e2 !important; }
     .auth-field input {
-      background: #fbf8f1 !important;
-      border: 1.5px solid #e3dccd !important;
-      color: #1c2420 !important;
+      background: rgba(4, 8, 18, 0.80) !important;
+      border: 1.5px solid rgba(56, 189, 248, 0.22) !important;
+      color: #f0f6ff !important;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.50) !important;
     }
     .auth-field input:focus {
-      background: #fffdf9 !important;
-      border-color: #b08d57 !important;
-      box-shadow: 0 0 0 4px rgba(176, 141, 87, 0.16) !important;
+      background: rgba(6, 13, 28, 0.94) !important;
+      border-color: #00d4ff !important;
+      box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.22), 0 0 16px rgba(0, 212, 255, 0.28), inset 0 2px 8px rgba(0, 0, 0, 0.50) !important;
     }
-    .auth-remember-row { color: #4c544f !important; }
-    .auth-remember-row input, .consent-row input[type="checkbox"] { accent-color: #b08d57 !important; }
-    .signup-consent { background: #f7f2e8 !important; border: 1px solid #e3dccd !important; }
-    .signup-consent.invalid { border-color: #b85d2e !important; background: #fbf0e8 !important; }
-    .consent-row { color: #4c544f !important; }
-    .consent-row.all { color: #1c2420 !important; border-bottom: 1px solid #e3dccd !important; }
-    .consent-view-link { color: #8a6a38 !important; }
+    .auth-remember-row { color: #a8c0e2 !important; }
+    .auth-remember-row input, .consent-row input[type="checkbox"] { accent-color: #00d4ff !important; }
+    .signup-consent { background: rgba(4, 8, 18, 0.60) !important; border: 1px solid rgba(56, 189, 248, 0.16) !important; }
+    .signup-consent.invalid { border-color: #fb7185 !important; background: rgba(251, 113, 133, 0.08) !important; }
+    .consent-row { color: #a8c0e2 !important; }
+    .consent-row.all { color: #f0f6ff !important; border-bottom: 1px solid rgba(56, 189, 248, 0.16) !important; }
+    .consent-view-link { color: #38bdf8 !important; }
     .auth-gate-btn {
-      background: linear-gradient(135deg, #2f5544 0%, #1b3328 100%) !important;
-      color: #f6f2ea !important;
+      background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%) !important;
+      color: #ffffff !important;
       letter-spacing: 0.02em;
-      box-shadow: 0 8px 20px rgba(27, 51, 40, 0.32) !important;
+      text-shadow: 0 1px 2px rgba(2, 8, 23, 0.55);
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.35), 0 10px 22px rgba(0, 0, 0, 0.45), inset 0 -2px 0 rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
       transition: transform 0.12s ease;
     }
     .auth-gate-btn:active { transform: scale(0.98); }
-    .auth-links-row { color: #656d67 !important; }
-    .auth-text-link { color: #8a6a38 !important; }
-    .auth-note { color: #656d67 !important; }
-    .auth-msg { color: #b85d2e !important; }
-    .auth-msg.ok { color: #1f5c41 !important; }
-    .auth-loading-box { color: #f3ead6 !important; }
+    .auth-links-row { color: #8da4c8 !important; }
+    .auth-text-link { color: #38bdf8 !important; }
+    .auth-note { color: #8da4c8 !important; }
+    .auth-msg { color: #fb7185 !important; }
+    .auth-msg.ok { color: #34d399 !important; }
+    .auth-loading-box { color: #cfe6ff !important; }
 
     /* ── 로그인 화면 언어 선택기 (#langSelect) ── */
     .auth-lang-row {
@@ -3070,14 +3220,14 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: #f3ecdf !important;
-      border: 1px solid #d8c9a8;
+      background: rgba(6, 12, 26, 0.86) !important;
+      border: 1px solid rgba(56, 189, 248, 0.42) !important;
       border-radius: 999px;
       padding: 0 8px 0 9px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 12px rgba(0, 212, 255, 0.12);
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .lang-select-wrap:focus-within { border-color: #b08d57; box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.18); }
+    .lang-select-wrap:focus-within { border-color: #00d4ff; box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.20), 0 0 14px rgba(0, 212, 255, 0.30); }
     .lang-globe { font-size: 12px; line-height: 1; pointer-events: none; }
     select#langSelect {
       appearance: none !important;
@@ -3089,7 +3239,7 @@
       border-radius: 999px !important;
       background: transparent !important;
       box-shadow: none !important;
-      color: #1b3328 !important;
+      color: #dff4ff !important;
       font-family: inherit !important;
       font-size: 12px !important;
       font-weight: 800 !important;
@@ -3098,36 +3248,333 @@
       cursor: pointer;
     }
     select#langSelect:focus { outline: none !important; box-shadow: none !important; }
+    select#langSelect option { background: #0b1630 !important; color: #f0f6ff !important; }
     .lang-caret {
       position: absolute;
       right: 8px;
       top: 50%;
       transform: translateY(-52%);
       font-size: 9px;
-      color: #8a6a38;
+      color: #7dd3fc;
       pointer-events: none;
     }
 
     /* ── 모달·토스트·푸터 ── */
-    .hl-modal { background: #fdfbf7 !important; border: 1px solid #e3dccd !important; }
-    .hl-modal-title { color: #1c2420 !important; }
-    .hl-modal-msg { color: #4c544f !important; }
-    #recoveryModalBackdrop .hl-modal p { color: #4c544f !important; }
-    .hl-modal-cancel { background: #efe9dc !important; color: #244235 !important; }
-    .hl-modal-ok.emerald { background: linear-gradient(135deg, #244235 0%, #1b3328 100%) !important; color: #f6f2ea !important; }
-    .hl-modal input { background: #fbf8f1 !important; border-color: #e3dccd !important; }
-    .toast {
-      background: rgba(27, 51, 40, 0.95) !important;
-      color: #f6f2ea !important;
-      border: 1px solid rgba(197, 162, 107, 0.45);
+    .hl-modal {
+      background: linear-gradient(165deg, rgba(16, 28, 54, 0.97) 0%, rgba(7, 13, 28, 0.98) 100%) !important;
+      border: 1px solid rgba(56, 189, 248, 0.30) !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 30px rgba(37, 99, 235, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+      color: #f0f6ff;
     }
-    .hl-footer { color: #656d67 !important; }
-    .hl-footer strong { color: #1b3328 !important; }
-    .footer-link { color: #656d67 !important; }
-    .footer-link.danger { color: #b85d2e !important; }
+    .hl-modal-title { color: #f0f6ff !important; }
+    .hl-modal-msg { color: #a9bddc !important; }
+    #recoveryModalBackdrop .hl-modal p { color: #a9bddc !important; }
+    #recoveryPwMsg { color: #fb7185 !important; }
+    .hl-modal-cancel { background: rgba(13, 25, 48, 0.82) !important; color: #cfe6ff !important; border: 1px solid rgba(56, 189, 248, 0.26); }
+    .hl-modal-ok.emerald {
+      background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 16px rgba(0, 212, 255, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.28) !important;
+    }
+    .hl-modal input { background: rgba(4, 8, 18, 0.80) !important; border-color: rgba(56, 189, 248, 0.22) !important; color: #f0f6ff !important; }
+    .toast {
+      background: rgba(8, 16, 34, 0.96) !important;
+      color: #e6f7ff !important;
+      border: 1px solid rgba(0, 212, 255, 0.45);
+      box-shadow: 0 0 18px rgba(0, 212, 255, 0.25), 0 10px 24px rgba(0, 0, 0, 0.55) !important;
+    }
+    .hl-footer { color: #8da4c8 !important; }
+    .hl-footer strong { color: #7dd3fc !important; }
+    .footer-link { color: #8da4c8 !important; }
+    .footer-link.danger { color: #fb923c !important; }
+
+    /* ============================================================
+       💙🖤 실시간 3D 히어로 도넛 게이지 (달력 · 식단 · 요약 상단)
+       ============================================================ */
+    .neon-hero {
+      position: relative;
+      margin: 0 0 12px;
+      padding: 13px 14px 13px;
+      border-radius: 24px;
+      overflow: hidden;
+      background:
+        radial-gradient(120% 90% at 8% 0%, rgba(0, 212, 255, 0.20) 0%, transparent 52%),
+        radial-gradient(110% 100% at 100% 100%, rgba(37, 99, 235, 0.28) 0%, transparent 56%),
+        linear-gradient(158deg, rgba(17, 30, 58, 0.92) 0%, rgba(8, 15, 30, 0.95) 100%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(56, 189, 248, 0.30) !important;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.62),
+        0 0 28px rgba(37, 99, 235, 0.24),
+        0 0 14px rgba(0, 212, 255, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.55) !important;
+      color: #f0f6ff;
+    }
+    .neon-hero::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent 0%, rgba(0, 212, 255, 0.85) 50%, transparent 100%);
+      pointer-events: none;
+    }
+    .neon-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(125, 211, 252, 0.10) 1px, transparent 1.3px);
+      background-size: 15px 15px;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 62%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 62%);
+      pointer-events: none;
+    }
+    .neon-hero > * { position: relative; z-index: 1; }
+    .neon-hero-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .neon-hero-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+    .neon-hero-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #00d4ff;
+      box-shadow: 0 0 10px #00d4ff;
+      animation: neonPulse 2.2s ease-out infinite;
+    }
+    @keyframes neonPulse {
+      0% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.60), 0 0 10px #00d4ff; }
+      70% { box-shadow: 0 0 0 7px rgba(0, 212, 255, 0), 0 0 10px #00d4ff; }
+      100% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0), 0 0 10px #00d4ff; }
+    }
+    .neon-hero-date { color: #8da4c8; font-size: 10.5px; font-weight: 700; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; }
+    .neon-goal-btn {
+      flex-shrink: 0;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      background: rgba(6, 12, 26, 0.78);
+      color: #c9ecff;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 3px 8px rgba(0, 0, 0, 0.4);
+      transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .neon-goal-btn:active { transform: scale(0.95); border-color: #00d4ff; box-shadow: 0 0 12px rgba(0, 212, 255, 0.32); }
+
+    .neon-hero-body {
+      display: grid;
+      grid-template-columns: 128px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+    .neon-donut {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      margin: 0 auto;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.60));
+    }
+    .neon-donut svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .neon-ring-face { fill: url(#neonDonutFace); }
+    .neon-ring-track { fill: none; stroke: rgba(56, 189, 248, 0.14); stroke-width: 11; }
+    .neon-ring-val, .neon-ring-glow {
+      fill: none;
+      stroke: url(#neonGradKcal);
+      stroke-width: 11;
+      stroke-linecap: round;
+      stroke-dasharray: 289.03;
+      stroke-dashoffset: 289.03;
+      transition: stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .neon-ring-glow { opacity: 0.85; }
+    .neon-hero.is-over .neon-ring-val, .neon-hero.is-over .neon-ring-glow { stroke: url(#neonGradOver); }
+    .neon-donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .neon-donut-num {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: #f0f6ff;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 16px rgba(0, 212, 255, 0.55), 0 2px 4px rgba(0, 0, 0, 0.65);
+    }
+    .neon-donut-goal { font-size: 9.5px; font-weight: 700; color: #8da4c8; font-variant-numeric: tabular-nums; }
+    .neon-donut-pct {
+      margin-top: 2px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #67e8f9;
+      background: rgba(0, 212, 255, 0.14);
+      border: 1px solid rgba(0, 212, 255, 0.36);
+      font-variant-numeric: tabular-nums;
+    }
+    .neon-hero.is-over .neon-donut-pct { color: #fdba74; background: rgba(251, 146, 60, 0.16); border-color: rgba(251, 146, 60, 0.45); }
+
+    .neon-macros { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .neon-macro {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px 5px 6px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(18, 32, 60, 0.78) 0%, rgba(7, 13, 28, 0.84) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 5px 12px rgba(0, 0, 0, 0.38);
+    }
+    .neon-mini { position: relative; width: 34px; height: 34px; flex-shrink: 0; }
+    .neon-mini svg { display: block; width: 100%; height: 100%; }
+    .neon-mini-track { fill: rgba(4, 8, 18, 0.80); stroke: rgba(56, 189, 248, 0.16); stroke-width: 4; }
+    .neon-mini-val {
+      fill: none;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 94.25;
+      stroke-dashoffset: 94.25;
+      transition: stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .neon-mini-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .neon-macro[data-macro="carbs"] .neon-mini { filter: drop-shadow(0 0 6px rgba(251, 146, 60, 0.50)); }
+    .neon-macro[data-macro="carbs"] .neon-mini-label { color: #fdba74; }
+    .neon-macro[data-macro="protein"] .neon-mini { filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.55)); }
+    .neon-macro[data-macro="protein"] .neon-mini-label { color: #67e8f9; }
+    .neon-macro[data-macro="fat"] .neon-mini { filter: drop-shadow(0 0 6px rgba(129, 140, 248, 0.55)); }
+    .neon-macro[data-macro="fat"] .neon-mini-label { color: #a5b4fc; }
+    .neon-macro-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .neon-macro-value {
+      display: flex;
+      align-items: baseline;
+      gap: 1px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #8da4c8;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      line-height: 1.15;
+    }
+    .neon-macro-value b { font-size: 14px; font-weight: 900; color: #f0f6ff; letter-spacing: -0.02em; }
+    .neon-macro-sep { margin: 0 2px; color: #5f7699; }
+    .neon-macro-bar { height: 4px; border-radius: 999px; background: rgba(4, 8, 18, 0.88); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65); overflow: hidden; }
+    .neon-macro-fill { height: 100%; width: 0%; border-radius: 999px; transition: width 0.95s cubic-bezier(0.22, 1, 0.36, 1); }
+    .neon-macro[data-macro="carbs"] .neon-macro-fill { background: linear-gradient(90deg, #f97316 0%, #fb923c 100%); box-shadow: 0 0 10px rgba(251, 146, 60, 0.65); }
+    .neon-macro[data-macro="protein"] .neon-macro-fill { background: linear-gradient(90deg, #2563eb 0%, #00d4ff 100%); box-shadow: 0 0 10px rgba(0, 212, 255, 0.65); }
+    .neon-macro[data-macro="fat"] .neon-macro-fill { background: linear-gradient(90deg, #4f46e5 0%, #818cf8 100%); box-shadow: 0 0 10px rgba(129, 140, 248, 0.65); }
+    .neon-macro.is-macro-over .neon-macro-value b { color: #fdba74; }
+
+    .neon-hero-foot { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .neon-chip {
+      flex: 1 1 44%;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 5px;
+      border-radius: 12px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #a9bddc;
+      background: rgba(6, 12, 26, 0.74);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 4px 10px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .neon-chip b { color: #f0f6ff; font-weight: 900; }
+    .neon-chip-remain b { color: #00d4ff; text-shadow: 0 0 10px rgba(0, 212, 255, 0.45); }
+    .neon-hero.is-over .neon-chip-remain b { color: #fb923c; text-shadow: 0 0 10px rgba(251, 146, 60, 0.45); }
+    .neon-chip-work b { color: #a5b4fc; }
+    .neon-chip-ic { font-size: 11px; line-height: 1; }
+
+    /* 목표 설정 모달 */
+    .neon-goal-note { font-size: 12px; line-height: 1.55; color: #8da4c8; margin: 0 0 10px; word-break: keep-all; }
+    .neon-goal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+    .neon-goal-field { min-width: 0; }
+    .neon-goal-field label { display: block; font-size: 11px; font-weight: 700; color: #8da4c8; margin-bottom: 4px; }
+    .neon-goal-field input { margin-bottom: 0 !important; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .neon-goal-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; margin-top: 12px; }
   </style>
 </head>
 <body class="app-locked">
+  <!-- 💙🖤 네온 3D 도넛 게이지 공용 SVG 그라데이션/필터 정의 -->
+  <svg id="neonSvgDefs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;left:-9999px;top:-9999px;">
+    <defs>
+      <linearGradient id="neonGradKcal" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#00d4ff" />
+        <stop offset="52%" stop-color="#2563eb" />
+        <stop offset="100%" stop-color="#818cf8" />
+      </linearGradient>
+      <linearGradient id="neonGradOver" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fb923c" />
+        <stop offset="60%" stop-color="#f97316" />
+        <stop offset="100%" stop-color="#f59e0b" />
+      </linearGradient>
+      <linearGradient id="neonGradCarb" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f97316" />
+        <stop offset="100%" stop-color="#fb923c" />
+      </linearGradient>
+      <linearGradient id="neonGradProtein" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#2563eb" />
+        <stop offset="100%" stop-color="#00d4ff" />
+      </linearGradient>
+      <linearGradient id="neonGradFat" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#4f46e5" />
+        <stop offset="100%" stop-color="#818cf8" />
+      </linearGradient>
+      <radialGradient id="neonDonutFace" cx="35%" cy="26%" r="80%">
+        <stop offset="0%" stop-color="#1c3260" />
+        <stop offset="55%" stop-color="#0c1730" />
+        <stop offset="100%" stop-color="#050a16" />
+      </radialGradient>
+      <filter id="neonGlowBlur" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="3.6" />
+      </filter>
+    </defs>
+  </svg>
   <div id="authGateOverlay" class="auth-gate" role="dialog" aria-modal="true">
     <div id="authLoadingBox" class="auth-loading-box">
       <img src="apple-touch-icon.png" alt="Health Log" /><br />
@@ -3227,6 +3674,7 @@
 
   <main>
     <section id="tab-meal" class="tab-panel">
+      <div class="neon-hero" id="neonHeroMeal" aria-label="오늘 식단·운동 실시간 도넛 게이지"></div>
       <div class="part-year-banner">
         <span class="year-text">2026년 · 식단</span>
         <span class="part-sub">아침 · 점심 · 저녁 기록</span>
@@ -3296,6 +3744,7 @@
     </section>
 
     <section id="tab-summary" class="tab-panel">
+      <div class="neon-hero" id="neonHeroSummary" aria-label="오늘 식단·운동 실시간 도넛 게이지"></div>
       <div class="part-year-banner">
         <span class="year-text">2026년 · 요약</span>
         <span class="part-sub">일간 · 주간 통합 리포트</span>
@@ -3331,6 +3780,7 @@
     </section>
 
     <section id="tab-calendar" class="tab-panel active">
+      <div class="neon-hero" id="neonHeroCalendar" aria-label="오늘 식단·운동 실시간 도넛 게이지"></div>
       <div class="part-year-banner">
         <span class="year-text" id="calYearBanner">2026년 · 달력</span>
         <span class="part-sub">부위별 운동 캘린더</span>
@@ -3623,6 +4073,39 @@
       <div class="confirm-actions">
         <button type="button" class="btn-outline" id="confirmCancelBtn" onclick="closeConfirmModal()">취소</button>
         <button type="button" class="btn danger" id="confirmOkBtn" onclick="runConfirmAction()">삭제</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🎯 네온 도넛 게이지 목표 설정 모달 -->
+  <div class="modal-backdrop" id="neonGoalModal" onclick="closeNeonGoalModal(event)">
+    <div class="modal-card neon-goal-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h2>🎯 하루 목표 설정</h2>
+        <button type="button" class="close-btn" onclick="closeNeonGoalModal()">✕</button>
+      </div>
+      <div class="neon-goal-note">도넛 게이지가 이 목표를 기준으로 채워집니다. 내 기기에만 저장돼요.</div>
+      <div class="neon-goal-grid">
+        <div class="neon-goal-field">
+          <label for="neonGoalKcal">칼로리 (kcal)</label>
+          <input type="number" id="neonGoalKcal" inputmode="numeric" min="1" step="50" />
+        </div>
+        <div class="neon-goal-field">
+          <label for="neonGoalCarbs">탄수화물 (g)</label>
+          <input type="number" id="neonGoalCarbs" inputmode="numeric" min="1" step="5" />
+        </div>
+        <div class="neon-goal-field">
+          <label for="neonGoalProtein">단백질 (g)</label>
+          <input type="number" id="neonGoalProtein" inputmode="numeric" min="1" step="5" />
+        </div>
+        <div class="neon-goal-field">
+          <label for="neonGoalFat">지방 (g)</label>
+          <input type="number" id="neonGoalFat" inputmode="numeric" min="1" step="5" />
+        </div>
+      </div>
+      <div class="neon-goal-actions">
+        <button type="button" class="btn-outline" onclick="resetNeonGoals()">기본값</button>
+        <button type="button" class="btn" onclick="saveNeonGoalModal()">목표 저장</button>
       </div>
     </div>
   </div>
@@ -4726,7 +5209,7 @@
               <div class="guide-visual-caption">운동 자세</div>
             </div>
           </div>
-          <div style="margin-top:8px;font-size:13px;font-weight:800;color:#059669;">
+          <div style="margin-top:8px;font-size:13px;font-weight:800;color:#7dd3fc;">
             자극 부위: ${escapeHtml(item.label)}
           </div>
         `;
@@ -4734,10 +5217,10 @@
       return `
         <img src="${escapeHtml(item.src)}" alt="${escapeHtml(name || catTitle)} 자극 부위 해부도"
              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-        <div style="display:none;font-size:12px;color:#6b7280;padding:12px;">
+        <div style="display:none;font-size:12px;color:#8da4c8;padding:12px;">
           이미지(${escapeHtml(item.src)})를 HTML과 같은 폴더에 저장하면 표시됩니다.
         </div>
-        <div style="margin-top:8px;font-size:13px;font-weight:800;color:#059669;">
+        <div style="margin-top:8px;font-size:13px;font-weight:800;color:#7dd3fc;">
           자극 부위: ${escapeHtml(item.label)}
         </div>
       `;
@@ -5916,6 +6399,192 @@
       showToast(`${routineToastName(target.name)}에 담았어요!`);
     }
 
+    /* ============================================================
+       💙🖤 실시간 3D 히어로 도넛 게이지 (달력 · 식단 · 요약 상단)
+       - 선택일(기본 오늘) db 데이터와 연동되는 살아있는 SVG 원형 게이지
+       - 음식 추가/운동 체크 → render() → 링이 즉시 채워지며 빛난다
+       - 목표: localStorage "hl_neon_goals_v1" (기본 2,400kcal · 탄280 · 단160 · 지65)
+       ============================================================ */
+    const NEON_GOAL_KEY = "hl_neon_goals_v1";
+    const NEON_GOAL_DEFAULT = { kcal: 2400, carbs: 280, protein: 160, fat: 65 };
+    const NEON_HERO_IDS = ["neonHeroCalendar", "neonHeroMeal", "neonHeroSummary"];
+    const NEON_RING_R = 46;
+    const NEON_RING_C = 2 * Math.PI * NEON_RING_R;
+    const NEON_MINI_R = 15;
+    const NEON_MINI_C = 2 * Math.PI * NEON_MINI_R;
+    const NEON_MACRO_DEFS = [
+      { key: "carbs", label: "탄", grad: "neonGradCarb" },
+      { key: "protein", label: "단", grad: "neonGradProtein" },
+      { key: "fat", label: "지", grad: "neonGradFat" }
+    ];
+
+    function loadNeonGoals() {
+      const goals = { ...NEON_GOAL_DEFAULT };
+      try {
+        const raw = JSON.parse(localStorage.getItem(NEON_GOAL_KEY) || "{}");
+        ["kcal", "carbs", "protein", "fat"].forEach(k => {
+          const v = Number(raw && raw[k]);
+          if (Number.isFinite(v) && v > 0) goals[k] = v;
+        });
+      } catch (e) {}
+      return goals;
+    }
+
+    function saveNeonGoals(goals) {
+      try { localStorage.setItem(NEON_GOAL_KEY, JSON.stringify(goals)); } catch (e) {}
+    }
+
+    function buildNeonHero(el) {
+      const macHtml = NEON_MACRO_DEFS.map(m => `
+        <div class="neon-macro" data-macro="${m.key}">
+          <div class="neon-mini">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <circle class="neon-mini-track" cx="20" cy="20" r="${NEON_MINI_R}" />
+              <circle class="neon-mini-val" data-neon="mini-${m.key}" cx="20" cy="20" r="${NEON_MINI_R}" transform="rotate(-90 20 20)" stroke="url(#${m.grad})" />
+            </svg>
+            <span class="neon-mini-label">${m.label}</span>
+          </div>
+          <div class="neon-macro-info">
+            <div class="neon-macro-value"><b data-neon="${m.key}Val">0</b><span>g</span><span class="neon-macro-sep">/</span><span data-neon="${m.key}Goal">0</span><span>g</span></div>
+            <div class="neon-macro-bar"><div class="neon-macro-fill" data-neon="${m.key}Bar"></div></div>
+          </div>
+        </div>
+      `).join("");
+      el.innerHTML = `
+        <div class="neon-hero-head">
+          <div class="neon-hero-title">
+            <span class="neon-hero-pulse" aria-hidden="true"></span>
+            <span>오늘의 게이지</span>
+            <span class="neon-hero-date" data-neon="date"></span>
+          </div>
+          <button type="button" class="neon-goal-btn" onclick="openNeonGoalModal()">⚙ 목표</button>
+        </div>
+        <div class="neon-hero-body">
+          <div class="neon-donut">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="neon-ring-face" cx="60" cy="60" r="${NEON_RING_R}" />
+              <circle class="neon-ring-track" cx="60" cy="60" r="${NEON_RING_R}" />
+              <circle class="neon-ring-glow" data-neon="ringGlow" cx="60" cy="60" r="${NEON_RING_R}" transform="rotate(-90 60 60)" filter="url(#neonGlowBlur)" />
+              <circle class="neon-ring-val" data-neon="ringVal" cx="60" cy="60" r="${NEON_RING_R}" transform="rotate(-90 60 60)" />
+            </svg>
+            <div class="neon-donut-center">
+              <div class="neon-donut-num" data-neon="kcalNum">0</div>
+              <div class="neon-donut-goal">/ <span data-neon="kcalGoal">0</span> kcal</div>
+              <div class="neon-donut-pct" data-neon="kcalPct">0%</div>
+            </div>
+          </div>
+          <div class="neon-macros">${macHtml}</div>
+        </div>
+        <div class="neon-hero-foot">
+          <span class="neon-chip neon-chip-remain"><span class="neon-chip-ic" aria-hidden="true">🔥</span><span data-neon="remainLabel">남은 칼로리</span> <b data-neon="remain">0</b> kcal</span>
+          <span class="neon-chip neon-chip-work"><span class="neon-chip-ic" aria-hidden="true">🏋️</span>운동 <b data-neon="sets">0</b>세트 · <b data-neon="volume">0</b>kg</span>
+        </div>
+      `;
+      el.dataset.neonReady = "1";
+    }
+
+    function updateNeonHeroes(db) {
+      const goals = loadNeonGoals();
+      const s = computeDaySummary(db, selectedDate);
+      const sel = parseDateStr(selectedDate);
+      const todayStr = toDateStr(new Date());
+      const dateLabel = `${sel.getMonth() + 1}월 ${sel.getDate()}일 (${DOW_LABELS[sel.getDay()]})${selectedDate === todayStr ? " · 오늘" : ""}`;
+
+      let doneSets = 0;
+      const day = getDayData(db, selectedDate);
+      getCategories(db).forEach(cat => {
+        if (cat.type !== "strength") return;
+        cat.items.forEach(item => {
+          const raw = day.workouts[`${cat.title}:${item}`];
+          if (!raw || !raw.checked) return;
+          normalizeStrengthEntry(raw).records.forEach(r => { doneSets += Number(r.sets) || 0; });
+        });
+      });
+
+      const kcal = Math.round(s.mealKcal);
+      const kcalPct = goals.kcal > 0 ? kcal / goals.kcal : 0;
+      const isOver = kcalPct > 1;
+      const remain = Math.round(goals.kcal - kcal);
+      const ringOffset = NEON_RING_C * (1 - Math.max(0, Math.min(1, kcalPct)));
+      const macroVals = { carbs: s.mealCarb, protein: s.mealPro, fat: s.mealFat };
+
+      NEON_HERO_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.dataset.neonReady !== "1") buildNeonHero(el);
+        const q = (name) => el.querySelector(`[data-neon="${name}"]`);
+        const put = (name, text) => { const node = q(name); if (node) node.textContent = text; };
+
+        el.classList.toggle("is-over", isOver);
+        put("date", dateLabel);
+        put("kcalNum", kcal.toLocaleString("ko-KR"));
+        put("kcalGoal", Math.round(goals.kcal).toLocaleString("ko-KR"));
+        put("kcalPct", `${Math.round(kcalPct * 100)}%`);
+        put("remainLabel", isOver ? "초과 칼로리" : "남은 칼로리");
+        put("remain", Math.abs(remain).toLocaleString("ko-KR"));
+        put("sets", doneSets.toLocaleString("ko-KR"));
+        put("volume", Math.round(s.strengthVolume).toLocaleString("ko-KR"));
+
+        const ringVal = q("ringVal");
+        const ringGlow = q("ringGlow");
+        if (ringVal) ringVal.style.strokeDashoffset = ringOffset;
+        if (ringGlow) ringGlow.style.strokeDashoffset = ringOffset;
+
+        NEON_MACRO_DEFS.forEach(m => {
+          const val = Number(macroVals[m.key]) || 0;
+          const goal = Number(goals[m.key]) || 0;
+          const ratio = goal > 0 ? val / goal : 0;
+          put(`${m.key}Val`, round1(val));
+          put(`${m.key}Goal`, Math.round(goal));
+          const mini = q(`mini-${m.key}`);
+          if (mini) mini.style.strokeDashoffset = NEON_MINI_C * (1 - Math.max(0, Math.min(1, ratio)));
+          const bar = q(`${m.key}Bar`);
+          if (bar) bar.style.width = `${Math.max(0, Math.min(100, ratio * 100)).toFixed(1)}%`;
+          const row = el.querySelector(`.neon-macro[data-macro="${m.key}"]`);
+          if (row) row.classList.toggle("is-macro-over", ratio > 1);
+        });
+      });
+    }
+
+    function openNeonGoalModal() {
+      const goals = loadNeonGoals();
+      document.getElementById("neonGoalKcal").value = goals.kcal;
+      document.getElementById("neonGoalCarbs").value = goals.carbs;
+      document.getElementById("neonGoalProtein").value = goals.protein;
+      document.getElementById("neonGoalFat").value = goals.fat;
+      document.getElementById("neonGoalModal").classList.add("open");
+    }
+
+    function closeNeonGoalModal(ev) {
+      if (ev && ev.target !== ev.currentTarget) return;
+      const modal = document.getElementById("neonGoalModal");
+      if (modal) modal.classList.remove("open");
+    }
+
+    function saveNeonGoalModal() {
+      const fields = { kcal: "neonGoalKcal", carbs: "neonGoalCarbs", protein: "neonGoalProtein", fat: "neonGoalFat" };
+      const goals = {};
+      for (const k of Object.keys(fields)) {
+        const v = Number(document.getElementById(fields[k]).value);
+        if (!Number.isFinite(v) || v <= 0) {
+          showToast("목표값은 0보다 크게 입력해 주세요.");
+          return;
+        }
+        goals[k] = Math.round(v * 10) / 10;
+      }
+      saveNeonGoals(goals);
+      closeNeonGoalModal();
+      render();
+      showToast("🎯 하루 목표를 저장했어요");
+    }
+
+    function resetNeonGoals() {
+      saveNeonGoals({ ...NEON_GOAL_DEFAULT });
+      openNeonGoalModal();
+      render();
+      showToast("기본 목표로 되돌렸어요");
+    }
+
     function render() {
       const db = loadDB();
       const categories = getCategories(db);
@@ -6116,6 +6785,7 @@
       bindGuideEvents();
       renderRoutines();
       renderProteinCalculator();
+      updateNeonHeroes(db);
     }
 
     /* ============================================================
