@@ -5118,6 +5118,7 @@
       renderCalendar(db);
       renderCompare(db);
       renderRoutines();
+      if (typeof updateNeonHeroes === "function") updateNeonHeroes(db);
     }
 
     function updateCardioField(key, field, value) {
