@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Health Log" />
-  <meta name="theme-color" content="#10b981" />
+  <meta name="theme-color" content="#1b3328" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="manifest" href="manifest.json" />
@@ -2549,6 +2549,583 @@
     body.coach-active #restTimerFab { bottom: calc(var(--tab-bar-height, 68px) + 84px); }
     body.coach-active #restTimerPanel { bottom: calc(var(--tab-bar-height, 68px) + 84px); }
   </style>
+  <style id="deep-forest-sand-theme">
+    /* ============================================================
+       🌿 Deep Forest & Sand Cream Theme (Equinox × Aesop)
+       CSS override layer only — every existing rule, feature, key
+       and data structure above stays untouched.
+       ============================================================ */
+    :root {
+      --bg: #f6f2ea;
+      --card: #fdfbf7;
+      --primary: #244235;
+      --primary-dark: #1b3328;
+      --primary-light: #f0eadc;
+      --text: #1c2420;
+      --muted: #656d67;
+      --border: #e3dccd;
+      --shadow-sm: 0 1px 2px rgba(28, 36, 32, 0.04), 0 10px 24px rgba(28, 36, 32, 0.05);
+      --shadow-glow: 0 8px 18px rgba(27, 51, 40, 0.24);
+      --df-canvas: #f6f2ea;
+      --df-canvas-deep: #ede7da;
+      --df-card: #fdfbf7;
+      --df-border: #e3dccd;
+      --df-forest: #1b3328;
+      --df-forest-2: #244235;
+      --df-forest-3: #2f5544;
+      --df-gold: #b08d57;
+      --df-gold-light: #c5a26b;
+      --df-gold-deep: #8a6a38;
+      --df-ink: #1c2420;
+      --df-muted: #656d67;
+      --df-cream: #f6f2ea;
+      --df-ivory: #fdfbf7;
+    }
+
+    html { background: #f6f2ea; }
+    body {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(197, 162, 107, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 100% 12%, rgba(27, 51, 40, 0.07) 0%, transparent 40%),
+        linear-gradient(180deg, #f6f2ea 0%, #f2ede3 52%, #ede7da 100%) !important;
+      background-attachment: fixed !important;
+      color: #1c2420;
+    }
+    ::selection { background: rgba(176, 141, 87, 0.32); color: #1b3328; }
+
+    /* ── 헤더: 딥 포레스트 그린 ── */
+    header {
+      background: linear-gradient(155deg, #1b3328 0%, #244235 62%, #1e3a2d 100%) !important;
+      border-bottom: 1px solid rgba(197, 162, 107, 0.45) !important;
+      box-shadow: 0 10px 28px rgba(27, 51, 40, 0.22) !important;
+    }
+    header h1 { color: #f6f2ea !important; letter-spacing: -0.02em; }
+    header .mini-btn {
+      background: rgba(246, 242, 234, 0.1) !important;
+      border: 1px solid rgba(197, 162, 107, 0.6) !important;
+      color: #f1e8d4 !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    header .week-arrow {
+      background: rgba(246, 242, 234, 0.08) !important;
+      border: 1px solid rgba(246, 242, 234, 0.16) !important;
+      color: #efe6d0 !important;
+    }
+    header .day-pill {
+      background: rgba(246, 242, 234, 0.07) !important;
+      border: 1px solid rgba(246, 242, 234, 0.08) !important;
+    }
+    header .day-pill .dow { color: rgba(246, 242, 234, 0.62) !important; }
+    header .day-pill .num { color: #f4efe3 !important; }
+    header .day-pill.has-data .dot { background: #c5a26b !important; }
+    header .day-pill.active {
+      background: linear-gradient(145deg, #f6f2ea 0%, #e9e0cd 100%) !important;
+      border-color: #c5a26b !important;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28) !important;
+    }
+    header .day-pill.active .dow { color: #656d67 !important; }
+    header .day-pill.active .num { color: #1b3328 !important; }
+    header .day-pill.active.has-data .dot { background: #b08d57 !important; }
+
+    .cloud-bar {
+      background: rgba(246, 242, 234, 0.08) !important;
+      border: 1px solid rgba(197, 162, 107, 0.38) !important;
+      color: #efe5cd !important;
+    }
+    .cloud-btn {
+      background: rgba(246, 242, 234, 0.92) !important;
+      border: 1px solid rgba(197, 162, 107, 0.65) !important;
+      color: #1b3328 !important;
+    }
+
+    /* ── 섹션 배너(히어로 스트립) & 카드 ── */
+    .part-year-banner {
+      background: linear-gradient(135deg, #1b3328 0%, #244235 100%) !important;
+      border: 1px solid #2c4d3d !important;
+      border-left: 4px solid #b08d57 !important;
+      box-shadow: 0 8px 20px rgba(27, 51, 40, 0.18) !important;
+      color: #f6f2ea !important;
+    }
+    .part-year-banner .year-text { color: #f3ead6 !important; letter-spacing: 0.01em; }
+    .part-year-banner .part-sub { color: #c5a26b !important; }
+    .card {
+      background: #fdfbf7 !important;
+      border: 1px solid #e3dccd !important;
+      box-shadow: 0 1px 2px rgba(28, 36, 32, 0.04), 0 10px 24px rgba(28, 36, 32, 0.05) !important;
+    }
+    .card-title { color: #1c2420 !important; }
+    .save-status { color: #8a6a38 !important; }
+
+    /* ── 요약 박스 & 매크로 배지 ── */
+    .summary-box {
+      background: #f3eee2 !important;
+      border: 1px solid #e6dfd0 !important;
+    }
+    .summary-box .label { color: #656d67 !important; }
+    .summary-box .value { color: #244235 !important; }
+    .summary-box.warn { background: #f8ebe4 !important; border-color: #e4c4b4 !important; }
+    .summary-box.warn .value { color: #b85d2e !important; }
+    .summary-box.macro-carbs { background: #fbf0e7 !important; border-color: #ead0bd !important; }
+    .summary-box.macro-carbs .value { color: #b85d2e !important; }
+    .summary-box.macro-protein { background: #eaf2ed !important; border-color: #c6d9cd !important; }
+    .summary-box.macro-protein .value { color: #1f5c41 !important; }
+    .summary-box.macro-fat { background: #eaeff4 !important; border-color: #c7d3df !important; }
+    .summary-box.macro-fat .value { color: #3b5b76 !important; }
+    .summary-box.macro-kcal { background: #f3eee0 !important; border-color: #e0d5bd !important; }
+    .summary-box.macro-kcal .value { color: #7d6b3f !important; }
+    .mb.carbs { background: #f6e2d3 !important; color: #b85d2e !important; }
+    .mb.protein { background: #dcebe2 !important; color: #1f5c41 !important; }
+    .mb.fat { background: #dfe7ee !important; color: #3b5b76 !important; }
+    .mb.kcal { background: #efe7d3 !important; color: #7d6b3f !important; }
+
+    /* ── 인풋 · 버튼 · 칩 ── */
+    input[type="text"], input[type="number"], input[type="email"], input[type="password"], input[type="search"], textarea, select {
+      background: #fbf8f1 !important;
+      border: 1.5px solid #e3dccd !important;
+      color: #1c2420 !important;
+    }
+    input[type="text"]:focus, input[type="number"]:focus, input[type="email"]:focus, input[type="password"]:focus, input[type="search"]:focus, textarea:focus, select:focus {
+      background: #fffdf9 !important;
+      border-color: #b08d57 !important;
+      box-shadow: 0 0 0 4px rgba(176, 141, 87, 0.16) !important;
+    }
+    input::placeholder, textarea::placeholder { color: #9a9f99 !important; }
+    .mini-btn {
+      background: #fdfbf7 !important;
+      border: 1px solid #e3dccd !important;
+      color: #244235 !important;
+    }
+    .mini-btn.primary {
+      background: linear-gradient(135deg, #f0e7d5 0%, #e7dcc4 100%) !important;
+      border-color: #c5a26b !important;
+      color: #1b3328 !important;
+    }
+    .week-arrow {
+      background: #fdfbf7 !important;
+      border-color: #e3dccd !important;
+      color: #244235 !important;
+    }
+    .slot-btn { background: #f7f2e8 !important; border-color: #e3dccd !important; color: #1c2420 !important; }
+    .slot-btn.active {
+      background: linear-gradient(135deg, #244235 0%, #1b3328 100%) !important;
+      border-color: #1b3328 !important;
+      color: #f6f2ea !important;
+      box-shadow: 0 4px 12px rgba(27, 51, 40, 0.24) !important;
+    }
+    .btn, .btn-complete {
+      background: linear-gradient(135deg, #244235 0%, #1b3328 100%) !important;
+      color: #f6f2ea !important;
+      box-shadow: 0 8px 18px rgba(27, 51, 40, 0.26) !important;
+    }
+    .btn-outline {
+      background: #faf6ee !important;
+      border: 1.5px solid rgba(176, 141, 87, 0.55) !important;
+      color: #244235 !important;
+    }
+    .btn.danger {
+      background: linear-gradient(135deg, #c2603f 0%, #a84a2b 100%) !important;
+      color: #fdf8f2 !important;
+      box-shadow: 0 8px 18px rgba(184, 93, 46, 0.24) !important;
+    }
+    .guide-chip {
+      background: linear-gradient(145deg, #f7f1e4 0%, #f1e9d8 100%) !important;
+      border: 1px solid rgba(176, 141, 87, 0.45) !important;
+      color: #244235 !important;
+      box-shadow: 0 2px 6px rgba(176, 141, 87, 0.12) !important;
+    }
+
+    /* ── 배지 ── */
+    .badge { background: #f0ebe0 !important; color: #656d67 !important; }
+    .badge.done { background: #efe4cd !important; color: #6f5327 !important; }
+    .badge.up { background: #dfe7ee !important; color: #3b5b76 !important; }
+    .badge.down { background: #f6e2d3 !important; color: #b85d2e !important; }
+
+    /* ── 식단·운동·요약·비교 리스트 ── */
+    .helper-note, .report-box {
+      background: #f7f2e8 !important;
+      border: 1px solid #e6dfd0 !important;
+      color: #4c544f;
+    }
+    .meal-section-head { background: #f1ecdf !important; color: #1c2420 !important; }
+    .meal-item { border-bottom-color: #e3dccd !important; }
+    .del-btn { background: #f7e1d6 !important; color: #b85d2e !important; }
+    .exercise-card { background: #fbf8f2 !important; border-color: #e3dccd !important; }
+    .exercise-card.checked { background: #eef3ef !important; border-color: #a9c2b3 !important; }
+    .exercise-head input { accent-color: #244235 !important; }
+    .add-set-btn { border: 1px dashed #b08d57 !important; background: #fdfbf7 !important; color: #244235 !important; }
+    .row-del-btn { border-color: #e4c4b4 !important; background: #f7e1d6 !important; color: #b85d2e !important; }
+    .compare-card { background: #fbf8f2 !important; border-color: #e3dccd !important; }
+    .compare-line { background: #fdfbf7 !important; border-color: #e3dccd !important; }
+    .delta-up { color: #3b5b76 !important; }
+    .delta-down { color: #b85d2e !important; }
+    .protein-bar-wrap { background: #e9e2d3 !important; }
+    .protein-bar-fill { background: linear-gradient(90deg, #c5a26b 0%, #b08d57 100%) !important; }
+    .protein-bar-fill.over { background: #b85d2e !important; }
+
+    /* ── 달력 ── */
+    .cal-cell { background: #fdfbf7 !important; border-color: #e3dccd !important; }
+    .cal-cell.worked { background: #eaf1ec !important; border-color: #a9c2b3 !important; }
+    .cal-cell.selected { outline-color: #b08d57 !important; }
+    .cal-tag { background: #c5a26b !important; color: #1b3328 !important; }
+    .cal-part-btn { background: #f7f2e8 !important; border-color: #e3dccd !important; color: #1c2420 !important; }
+    .cal-part-btn.active {
+      background: linear-gradient(135deg, #244235 0%, #1b3328 100%) !important;
+      border-color: #1b3328 !important;
+      color: #f6f2ea !important;
+    }
+    .cal-dow-grid .sun { color: #b85d2e !important; }
+    .cal-dow-grid .sat { color: #3b5b76 !important; }
+
+    /* ── 모달 & 가이드 ── */
+    .modal-backdrop { background: rgba(16, 28, 22, 0.5) !important; }
+    .modal-card { background: #fdfbf7 !important; border: 1px solid #e3dccd !important; }
+    .modal-head h2 { color: #1c2420 !important; }
+    .close-btn { background: #f0ebe0 !important; color: #244235 !important; }
+    .anatomy-box { background: #f7f2e8 !important; border-color: #e6dfd0 !important; }
+    .guide-visual-card { background: #fffdf9 !important; border-color: #e3dccd !important; }
+    .guide-visual-caption { color: #656d67 !important; }
+    .guide-text { background: #f7f2e8 !important; border-color: #e6dfd0 !important; }
+    .guide-add-done {
+      background: linear-gradient(135deg, #eef3ef 0%, #e5ece7 100%) !important;
+      border-color: rgba(176, 141, 87, 0.35) !important;
+      color: #1b3328 !important;
+    }
+    .guide-add-panel {
+      background: linear-gradient(160deg, #f7f2e8 0%, #fdfbf7 55%) !important;
+      border-color: rgba(176, 141, 87, 0.4) !important;
+    }
+    .ga-title { color: #1b3328 !important; }
+    .ga-close { background: #ebe4d6 !important; color: #4c544f !important; }
+    .ga-chip { background: #fdfbf7 !important; border-color: #e3dccd !important; color: #33403a !important; }
+    .ga-chip.active {
+      background: linear-gradient(135deg, #244235 0%, #1b3328 100%) !important;
+      border-color: #1b3328 !important;
+      color: #f6f2ea !important;
+    }
+    .ga-chip.active .ga-chip-count { color: #c5a26b !important; }
+    .ga-chip-new { border-color: rgba(176, 141, 87, 0.65) !important; color: #244235 !important; }
+
+    /* ── 아코디언(가이드·루틴) ── */
+    .acc-tool-btn { border-color: rgba(176, 141, 87, 0.45) !important; background: rgba(176, 141, 87, 0.12) !important; color: #6f5327 !important; }
+    .acc-group { border-color: #e3dccd !important; background: #fdfbf7 !important; }
+    .acc-group.open { border-color: rgba(176, 141, 87, 0.6) !important; box-shadow: 0 6px 18px rgba(176, 141, 87, 0.14) !important; }
+    .acc-header { background: linear-gradient(135deg, #faf6ee 0%, #fdfbf7 100%) !important; }
+    .acc-group.open .acc-header {
+      background: linear-gradient(135deg, #eef3ef 0%, #f4efe4 100%) !important;
+      border-bottom: 1px solid rgba(176, 141, 87, 0.3) !important;
+    }
+    .acc-title-wrap { color: #1c2420 !important; }
+    .acc-chevron { color: #8a908b !important; }
+    .acc-group.open .acc-chevron { color: #8a6a38 !important; }
+    .acc-body { background: #fdfbf7 !important; }
+
+    /* ── 나만의 루틴 ── */
+    .routine-note-box { background: #f7f2e8 !important; border-color: #e6dfd0 !important; color: #1c2420 !important; }
+    .routine-meta-badge { color: #6f5327 !important; background: rgba(176, 141, 87, 0.16) !important; }
+    .cr-empty { background: linear-gradient(145deg, #f7f1e4 0%, #fdfbf7 100%) !important; border-color: rgba(176, 141, 87, 0.4) !important; }
+    .cr-memo-line { background: #f7f2e8 !important; border-color: #e3dccd !important; color: #4c544f !important; }
+    .cr-ex-item { background: #fffdf9 !important; border-color: #e3dccd !important; }
+    .cr-ex-item:active { border-color: rgba(176, 141, 87, 0.55) !important; }
+    .cr-ex-idx { background: linear-gradient(135deg, #244235 0%, #1b3328 100%) !important; color: #f1e8d4 !important; }
+    .cr-ex-go { color: #6f5327 !important; }
+    .cr-ex-meta { color: #244235 !important; }
+    .cr-edit-btn { border-color: rgba(176, 141, 87, 0.5) !important; background: #f7f1e4 !important; color: #244235 !important; }
+    .rb-section-label { color: #6f5327 !important; }
+    .rb-count-badge { color: #6f5327 !important; background: rgba(176, 141, 87, 0.16) !important; }
+    .rb-item { background: linear-gradient(145deg, #f8f3e9 0%, #fffdf9 100%) !important; border-color: rgba(176, 141, 87, 0.35) !important; }
+    .rb-item-idx { background: linear-gradient(135deg, #244235 0%, #1b3328 100%) !important; color: #f1e8d4 !important; }
+    .rb-icon-btn { background: #fffdf9 !important; border-color: #e3dccd !important; color: #4c544f !important; }
+    .rb-tab { background: #f7f2e8 !important; border-color: #e3dccd !important; color: #4c544f !important; }
+    .rb-tab.active {
+      background: linear-gradient(135deg, #244235 0%, #1b3328 100%) !important;
+      border-color: #1b3328 !important;
+      color: #f6f2ea !important;
+    }
+    .rb-search { background: #fbf8f1 !important; border-color: #e3dccd !important; }
+    .rb-ex-list { background: #f7f2e8 !important; border-color: #e3dccd !important; }
+    .rb-ex-row { background: #fffdf9 !important; }
+    .rb-ex-row:active { background: #f1ecdf !important; }
+    .rb-ex-row-added { background: #c5a26b !important; color: #1b3328 !important; }
+    .rb-ex-row-cat { background: #efe9dc !important; color: #656d67 !important; }
+    .rb-ex-row-add { color: #6f5327 !important; }
+    .rb-footer { background: linear-gradient(180deg, rgba(253, 251, 247, 0) 0%, #fdfbf7 28%) !important; }
+    .confirm-card h2 { color: #1c2420 !important; }
+    .confirm-message { color: #4c544f !important; }
+
+    /* ── 뚜비코치 ── */
+    .coach-qchip {
+      border: 1px solid rgba(176, 141, 87, 0.45) !important;
+      background: linear-gradient(145deg, #fffdf9 0%, #f5efe2 100%) !important;
+      color: #244235 !important;
+      box-shadow: 0 2px 6px rgba(176, 141, 87, 0.12) !important;
+    }
+    .coach-avatar {
+      background: linear-gradient(135deg, #f3ead6 0%, #e8dcc2 100%) !important;
+      box-shadow: 0 2px 6px rgba(176, 141, 87, 0.2) !important;
+    }
+    .coach-bubble-user {
+      background: linear-gradient(135deg, #2f5544 0%, #1b3328 100%) !important;
+      color: #f6f2ea !important;
+      box-shadow: 0 4px 12px rgba(27, 51, 40, 0.24) !important;
+    }
+    .coach-card { background: #fdfbf7 !important; border-color: #e3dccd !important; box-shadow: 0 2px 10px rgba(28, 36, 32, 0.05) !important; }
+    .coach-welcome-text, .coach-card-title, .coach-chip-name, .coach-meal-name, .coach-routine-name { color: #1c2420 !important; }
+    .coach-cat-badge { color: #6f5327 !important; background: #f1e6cf !important; border-color: rgba(176, 141, 87, 0.4) !important; }
+    .coach-steps-label { color: #244235 !important; }
+    .coach-steps li { color: #333c37 !important; }
+    .coach-action-btn.ghost { border-color: rgba(176, 141, 87, 0.5) !important; background: #faf6ee !important; color: #244235 !important; }
+    .coach-action-btn.primary {
+      background: linear-gradient(135deg, #244235 0%, #1b3328 100%) !important;
+      color: #f6f2ea !important;
+      box-shadow: 0 4px 12px rgba(27, 51, 40, 0.26) !important;
+    }
+    .coach-chip { border-color: #e3dccd !important; background: #fffdf9 !important; color: #33403a !important; }
+    .coach-chip:active { border-color: #b08d57 !important; background: #f4eee1 !important; }
+    .coach-ex-chip {
+      border-color: rgba(176, 141, 87, 0.35) !important;
+      background: linear-gradient(145deg, #fffdf9 0%, #f5efe2 100%) !important;
+    }
+    .coach-ex-chip:active { border-color: #b08d57 !important; }
+    .coach-chip-sub { color: #6f5327 !important; }
+    .coach-meal-row, .coach-routine-row { background: #f7f2e8 !important; border-color: #e6dfd0 !important; }
+    .coach-routine-badge { color: #6f5327 !important; background: #f1e6cf !important; }
+    .coach-input-bar {
+      background: rgba(253, 251, 247, 0.92) !important;
+      border: 1px solid #e3dccd !important;
+      box-shadow: 0 10px 28px rgba(28, 36, 32, 0.16) !important;
+    }
+    .coach-send-btn {
+      background: linear-gradient(135deg, #2f5544 0%, #1b3328 100%) !important;
+      color: #f6f2ea !important;
+      box-shadow: 0 4px 12px rgba(27, 51, 40, 0.28) !important;
+    }
+
+    /* ── 하단 9칸 탭바: 크림 유리 바 + 딥 포레스트 텍스트 + 골드 언더라인 ── */
+    nav.tab-bar {
+      background: rgba(253, 251, 247, 0.9) !important;
+      border: 1px solid rgba(227, 220, 205, 0.95) !important;
+      box-shadow: 0 10px 30px rgba(28, 36, 32, 0.14) !important;
+    }
+    .tab-btn { color: #7b827d !important; position: relative; }
+    .tab-btn.active {
+      color: #1b3328 !important;
+      background: linear-gradient(180deg, rgba(27, 51, 40, 0.07) 0%, rgba(27, 51, 40, 0.02) 100%) !important;
+    }
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 16px;
+      height: 2px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: #b08d57;
+    }
+    html[lang="en"] .tab-btn { font-size: 8.2px; letter-spacing: -0.04em; }
+    html[lang="ja"] .tab-btn { font-size: 7.4px; letter-spacing: -0.05em; }
+    html[lang="zh"] .tab-btn { font-size: 9px; letter-spacing: -0.02em; }
+
+    /* ── 휴식 타이머: 딥 포레스트 글래스 + 브라스 골드 진행 바 ── */
+    #restTimerFab {
+      background: linear-gradient(135deg, #2f5544 0%, #244235 48%, #1b3328 100%) !important;
+      border: 1px solid rgba(197, 162, 107, 0.75) !important;
+      color: #f3ead6 !important;
+      box-shadow: 0 8px 22px rgba(27, 51, 40, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    }
+    #restTimerFab.paused {
+      background: linear-gradient(135deg, #5d6b62 0%, #47554d 100%) !important;
+      border-color: rgba(197, 162, 107, 0.5) !important;
+    }
+    #restTimerFab.finished { animation: dfRtFlash 0.72s ease-in-out 4 !important; }
+    @keyframes dfRtFlash {
+      0%, 100% { transform: scale(1); box-shadow: 0 8px 22px rgba(27, 51, 40, 0.42); }
+      25%, 75% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(197, 162, 107, 0.32), 0 8px 28px rgba(176, 141, 87, 0.65); background: linear-gradient(135deg, #c5a26b 0%, #b08d57 55%, #8a6a38 100%); }
+      50% { transform: scale(1); }
+    }
+    #restTimerFab .rt-fab-dot { background: #e2c791 !important; }
+    #restTimerPanel {
+      background: linear-gradient(150deg, rgba(27, 51, 40, 0.95) 0%, rgba(36, 66, 53, 0.93) 58%, rgba(27, 51, 40, 0.95) 100%) !important;
+      border: 1px solid rgba(197, 162, 107, 0.5) !important;
+      box-shadow: 0 18px 46px rgba(15, 31, 24, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+      color: #f3ead6 !important;
+    }
+    .rt-title { color: #f3ead6 !important; }
+    .rt-status { background: rgba(197, 162, 107, 0.18) !important; color: #e2c791 !important; }
+    .rt-status.running { background: linear-gradient(135deg, #c5a26b, #b08d57) !important; color: #1b3328 !important; }
+    .rt-status.done { background: rgba(197, 162, 107, 0.3) !important; color: #ffe9bf !important; }
+    .rt-collapse { background: rgba(246, 242, 234, 0.1) !important; border-color: rgba(197, 162, 107, 0.45) !important; color: #f3ead6 !important; }
+    .rt-time { color: #f0e2c2 !important; text-shadow: 0 2px 12px rgba(197, 162, 107, 0.25) !important; }
+    .rt-time.paused { color: #c4c9c2 !important; text-shadow: none !important; }
+    .rt-time.done { color: #e2c791 !important; }
+    .rt-sub { color: #c9c1ad !important; }
+    .rt-sub strong { color: #e2c791 !important; }
+    .rt-btn { background: rgba(246, 242, 234, 0.08) !important; border: 1px solid rgba(197, 162, 107, 0.4) !important; color: #f0e5cd !important; }
+    .rt-btn.primary {
+      background: linear-gradient(135deg, #c5a26b 0%, #b08d57 100%) !important;
+      color: #1b3328 !important;
+      border-color: transparent !important;
+      box-shadow: 0 6px 16px rgba(176, 141, 87, 0.35) !important;
+    }
+    .rt-btn.primary.pause { background: linear-gradient(135deg, #d9b67a 0%, #c5a26b 100%) !important; color: #1b3328 !important; }
+    .rt-progress { background: rgba(246, 242, 234, 0.14) !important; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3) !important; }
+    .rt-progress-fill { background: linear-gradient(90deg, #8a6a38 0%, #b08d57 45%, #e2c791 100%) !important; box-shadow: 0 0 10px rgba(197, 162, 107, 0.5) !important; }
+    .rt-progress-fill.done { background: linear-gradient(90deg, #e2c791, #b08d57) !important; }
+    .rt-preset { background: rgba(246, 242, 234, 0.08) !important; border-color: rgba(197, 162, 107, 0.35) !important; color: #eadfc6 !important; }
+    .rt-preset.active { background: linear-gradient(135deg, #c5a26b, #b08d57) !important; color: #1b3328 !important; box-shadow: 0 4px 12px rgba(176, 141, 87, 0.35) !important; }
+    .rt-auto-chip { background: rgba(246, 242, 234, 0.06) !important; border-color: rgba(197, 162, 107, 0.45) !important; color: #c9c1ad !important; }
+    .rt-auto-chip.on { background: rgba(197, 162, 107, 0.16) !important; border-color: rgba(197, 162, 107, 0.6) !important; color: #f0e2c2 !important; }
+    .rt-auto-chip .rt-switch { background: #5c6a61 !important; }
+    .rt-auto-chip.on .rt-switch { background: linear-gradient(135deg, #c5a26b, #b08d57) !important; color: #1b3328 !important; }
+
+    /* ── 로그인 게이트: 딥 포레스트 배경 + 샌드 크림 카드 + 골드 헤어라인 ── */
+    .auth-gate {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(197, 162, 107, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 88% 90%, rgba(197, 162, 107, 0.1) 0%, transparent 42%),
+        linear-gradient(160deg, #1b3328 0%, #244235 55%, #14261d 100%) !important;
+    }
+    .auth-gate-card {
+      position: relative;
+      background: linear-gradient(180deg, #fdfbf7 0%, #f7f2e8 100%) !important;
+      border: 1px solid rgba(197, 162, 107, 0.65) !important;
+      border-radius: 22px !important;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+      padding-top: 20px !important;
+    }
+    .auth-gate-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(176, 141, 87, 0.35);
+      border-radius: 17px;
+      pointer-events: none;
+    }
+    .auth-gate-card > * { position: relative; z-index: 1; }
+    .auth-gate-logo {
+      border: 2px solid #c5a26b;
+      padding: 2px;
+      background: #1b3328;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(27, 51, 40, 0.32) !important;
+    }
+    .auth-gate-title {
+      font-family: Georgia, "Times New Roman", serif !important;
+      color: #1b3328 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 1.42rem !important;
+    }
+    .auth-gate-sub { color: #656d67 !important; }
+    .auth-tabs { background: #efe9dc !important; border: 1px solid #e3dccd; }
+    .auth-tab-btn { color: #656d67 !important; }
+    .auth-tab-btn.active {
+      background: linear-gradient(135deg, #244235 0%, #1b3328 100%) !important;
+      color: #f6f2ea !important;
+      box-shadow: 0 3px 10px rgba(27, 51, 40, 0.24) !important;
+    }
+    .auth-field label { color: #4c544f !important; }
+    .auth-field input {
+      background: #fbf8f1 !important;
+      border: 1.5px solid #e3dccd !important;
+      color: #1c2420 !important;
+    }
+    .auth-field input:focus {
+      background: #fffdf9 !important;
+      border-color: #b08d57 !important;
+      box-shadow: 0 0 0 4px rgba(176, 141, 87, 0.16) !important;
+    }
+    .auth-remember-row { color: #4c544f !important; }
+    .auth-remember-row input, .consent-row input[type="checkbox"] { accent-color: #b08d57 !important; }
+    .signup-consent { background: #f7f2e8 !important; border: 1px solid #e3dccd !important; }
+    .signup-consent.invalid { border-color: #b85d2e !important; background: #fbf0e8 !important; }
+    .consent-row { color: #4c544f !important; }
+    .consent-row.all { color: #1c2420 !important; border-bottom: 1px solid #e3dccd !important; }
+    .consent-view-link { color: #8a6a38 !important; }
+    .auth-gate-btn {
+      background: linear-gradient(135deg, #2f5544 0%, #1b3328 100%) !important;
+      color: #f6f2ea !important;
+      letter-spacing: 0.02em;
+      box-shadow: 0 8px 20px rgba(27, 51, 40, 0.32) !important;
+      transition: transform 0.12s ease;
+    }
+    .auth-gate-btn:active { transform: scale(0.98); }
+    .auth-links-row { color: #656d67 !important; }
+    .auth-text-link { color: #8a6a38 !important; }
+    .auth-note { color: #656d67 !important; }
+    .auth-msg { color: #b85d2e !important; }
+    .auth-msg.ok { color: #1f5c41 !important; }
+    .auth-loading-box { color: #f3ead6 !important; }
+
+    /* ── 로그인 화면 언어 선택기 (#langSelect) ── */
+    .auth-lang-row {
+      display: flex;
+      justify-content: flex-end;
+      margin: -8px -4px -6px 0;
+      position: relative;
+      z-index: 2;
+    }
+    .lang-select-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #f3ecdf !important;
+      border: 1px solid #d8c9a8;
+      border-radius: 999px;
+      padding: 0 8px 0 9px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .lang-select-wrap:focus-within { border-color: #b08d57; box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.18); }
+    .lang-globe { font-size: 12px; line-height: 1; pointer-events: none; }
+    select#langSelect {
+      appearance: none !important;
+      -webkit-appearance: none !important;
+      width: auto !important;
+      margin: 0 !important;
+      padding: 6px 14px 6px 2px !important;
+      border: 0 !important;
+      border-radius: 999px !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: #1b3328 !important;
+      font-family: inherit !important;
+      font-size: 12px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0 !important;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+    select#langSelect:focus { outline: none !important; box-shadow: none !important; }
+    .lang-caret {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-52%);
+      font-size: 9px;
+      color: #8a6a38;
+      pointer-events: none;
+    }
+
+    /* ── 모달·토스트·푸터 ── */
+    .hl-modal { background: #fdfbf7 !important; border: 1px solid #e3dccd !important; }
+    .hl-modal-title { color: #1c2420 !important; }
+    .hl-modal-msg { color: #4c544f !important; }
+    #recoveryModalBackdrop .hl-modal p { color: #4c544f !important; }
+    .hl-modal-cancel { background: #efe9dc !important; color: #244235 !important; }
+    .hl-modal-ok.emerald { background: linear-gradient(135deg, #244235 0%, #1b3328 100%) !important; color: #f6f2ea !important; }
+    .hl-modal input { background: #fbf8f1 !important; border-color: #e3dccd !important; }
+    .toast {
+      background: rgba(27, 51, 40, 0.95) !important;
+      color: #f6f2ea !important;
+      border: 1px solid rgba(197, 162, 107, 0.45);
+    }
+    .hl-footer { color: #656d67 !important; }
+    .hl-footer strong { color: #1b3328 !important; }
+    .footer-link { color: #656d67 !important; }
+    .footer-link.danger { color: #b85d2e !important; }
+  </style>
 </head>
 <body class="app-locked">
   <div id="authGateOverlay" class="auth-gate" role="dialog" aria-modal="true">
@@ -2557,6 +3134,18 @@
       Health Log 불러오는 중...
     </div>
     <div id="authGateCard" class="auth-gate-card" style="display:none;">
+      <div class="auth-lang-row">
+        <label class="lang-select-wrap" for="langSelect">
+          <span class="lang-globe" aria-hidden="true">🌐</span>
+          <select id="langSelect" aria-label="Language">
+            <option value="ko">한국어</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+          </select>
+          <span class="lang-caret" aria-hidden="true">▾</span>
+        </label>
+      </div>
       <div class="auth-gate-brand">
         <img src="apple-touch-icon.png" alt="Health Log" class="auth-gate-logo" />
         <h2 class="auth-gate-title">Health Log</h2>
@@ -2619,7 +3208,7 @@
     <div class="header-top">
       <h1 id="headerDateLabel">2026년 · 운동 · 식단 기록장</h1>
       <div class="header-actions">
-        <button type="button" class="mini-btn" onclick="goToday()">오늘</button>
+        <button type="button" class="mini-btn" id="headerTodayBtn" onclick="goToday()">오늘</button>
       </div>
     </div>
     <div class="cloud-bar">
@@ -7032,6 +7621,361 @@
     bindCoachEvents();
     coachInit();
     initCloudAuth();
+  </script>
+  <script id="hl-i18n-layer">
+    /* ============================================================
+       🌐 Safe multi-language layer (ko · en · ja · zh)
+       - Default: ko. Every original Korean string is kept intact.
+       - Saves choice to localStorage["hl_lang_v1"].
+       - Only translates the login gate, 9 tab labels, header Today
+         button, cloud bar, rest-timer FAB and coach welcome/input.
+       ============================================================ */
+    (function () {
+      "use strict";
+      var LANG_KEY = "hl_lang_v1";
+      var SUPPORTED = ["ko", "en", "ja", "zh"];
+
+      var I18N = {
+        authSub: {
+          ko: "클라우드 자동 백업 운동·식단 기록장 · 개발자 정운섭",
+          en: "Cloud auto-backup workout & meal journal · by Unseob Jung",
+          ja: "クラウド自動バックアップ 運動・食事記録帳 · 開発者 チョン・ウンソプ",
+          zh: "云端自动备份 运动·饮食记录本 · 开发者 郑云燮"
+        },
+        login: { ko: "로그인", en: "Log in", ja: "ログイン", zh: "登录" },
+        signup: { ko: "회원가입", en: "Sign up", ja: "新規登録", zh: "注册" },
+        email: { ko: "이메일", en: "Email", ja: "メール", zh: "邮箱" },
+        password: { ko: "비밀번호", en: "Password", ja: "パスワード", zh: "密码" },
+        pwPlaceholder: {
+          ko: "영문/숫자 6자 이상",
+          en: "6+ chars (letters & numbers)",
+          ja: "英数字6文字以上",
+          zh: "6位以上（字母/数字）"
+        },
+        remember: {
+          ko: "자동 로그인 유지",
+          en: "Keep me signed in",
+          ja: "ログイン状態を維持",
+          zh: "保持自动登录"
+        },
+        consentAll: { ko: "전체 동의", en: "Agree to all", ja: "すべてに同意", zh: "全部同意" },
+        consentTerms: {
+          ko: "[필수] 서비스 이용약관 동의",
+          en: "[Required] Agree to Terms of Service",
+          ja: "[必須] 利用規約に同意",
+          zh: "[必选] 同意服务使用条款"
+        },
+        consentPrivacy: {
+          ko: "[필수] 개인정보 수집·이용 동의",
+          en: "[Required] Agree to Privacy Collection & Use",
+          ja: "[必須] 個人情報の収集・利用に同意",
+          zh: "[必选] 同意个人信息收集·使用"
+        },
+        view: { ko: "[보기]", en: "[View]", ja: "[表示]", zh: "[查看]" },
+        forgotPw: {
+          ko: "비밀번호를 잊으셨나요?",
+          en: "Forgot your password?",
+          ja: "パスワードをお忘れですか？",
+          zh: "忘记密码？"
+        },
+        privacyTermsLink: {
+          ko: "개인정보처리방침 · 약관",
+          en: "Privacy Policy · Terms",
+          ja: "プライバシーポリシー · 規約",
+          zh: "隐私政策 · 条款"
+        },
+        authNote: {
+          ko: "로그인해야 운동·식단 기록장을 사용할 수 있으며,<br />내 기록만 클라우드에 자동으로 백업·동기화돼요.",
+          en: "Please log in to use your workout & meal journal.<br />Only your records are automatically backed up and synced to the cloud.",
+          ja: "ログインすると運動・食事記録帳を利用できます。<br />あなたの記録だけがクラウドに自動でバックアップ・同期されます。",
+          zh: "登录后即可使用运动·饮食记录本，<br />只有您的记录会自动备份并同步到云端。"
+        },
+        authLoading: {
+          ko: "Health Log 불러오는 중...",
+          en: "Loading Health Log...",
+          ja: "Health Log を読み込み中...",
+          zh: "正在加载 Health Log..."
+        },
+        recoveryTitle: {
+          ko: "새 비밀번호 설정",
+          en: "Set a new password",
+          ja: "新しいパスワードを設定",
+          zh: "设置新密码"
+        },
+        recoveryDesc: {
+          ko: "재설정 링크로 접속하셨어요. 새 비밀번호(6자 이상)를 입력해 주세요.",
+          en: "You've arrived via the reset link. Please enter a new password (6+ characters).",
+          ja: "リセットリンクからアクセスしました。新しいパスワード（6文字以上）を入力してください。",
+          zh: "您已通过重置链接进入。请输入新密码（6位以上）。"
+        },
+        recoveryPlaceholder: {
+          ko: "새 비밀번호 (6자 이상)",
+          en: "New password (6+ characters)",
+          ja: "新しいパスワード（6文字以上）",
+          zh: "新密码（6位以上）"
+        },
+        close: { ko: "닫기", en: "Close", ja: "閉じる", zh: "关闭" },
+        change: { ko: "변경하기", en: "Update", ja: "変更する", zh: "修改" },
+        today: { ko: "오늘", en: "Today", ja: "今日", zh: "今天" },
+        sync: { ko: "동기화", en: "Sync", ja: "同期", zh: "同步" },
+        logout: { ko: "로그아웃", en: "Log out", ja: "ログアウト", zh: "退出登录" },
+        tabCalendar: { ko: "달력", en: "Calendar", ja: "カレンダー", zh: "日历" },
+        tabWorkout: { ko: "운동", en: "Workout", ja: "トレ", zh: "训练" },
+        tabCompare: { ko: "비교", en: "Compare", ja: "比較", zh: "对比" },
+        tabRoutine: { ko: "루틴", en: "Routine", ja: "ルーチン", zh: "计划" },
+        tabMeal: { ko: "식단", en: "Meals", ja: "食事", zh: "饮食" },
+        tabSummary: { ko: "요약", en: "Summary", ja: "要約", zh: "汇总" },
+        tabProtein: { ko: "단백질", en: "Protein", ja: "蛋白", zh: "蛋白" },
+        tabGuide: { ko: "가이드", en: "Guide", ja: "ガイド", zh: "指南" },
+        tabCoach: { ko: "뚜비코치", en: "Coach", ja: "コーチ", zh: "教练" },
+        restIdle: { ko: "⏱️ 휴식", en: "⏱️ Rest", ja: "⏱️ 休憩", zh: "⏱️ 休息" },
+        coachWelcome: {
+          ko: "안녕하세요! 81종 운동 가이드·탄단지 계산·유튜브 자세 검색을 도와드리는 뚜비코치예요 💪",
+          en: "Hi! I'm Dubi Coach — here to help with 81 exercise guides, macro calculations, and YouTube form search 💪",
+          ja: "こんにちは！81種の運動ガイド・PFC計算・YouTubeフォーム検索をサポートするトゥビコーチです 💪",
+          zh: "您好！我是图比教练，帮您查看81种运动指南、三大营养素计算和YouTube动作搜索 💪"
+        },
+        coachWelcomeNote: {
+          ko: "빠른 질문 칩을 누르거나 아래에 직접 입력해 보세요. 뚜비코치는 서버·API 없이 앱 안의 81종 운동·식단 DB로만 답해요.",
+          en: "Tap a quick question chip or type below. Dubi Coach answers only from the in-app 81-exercise & meal database — no server or API.",
+          ja: "クイック質問チップを押すか下に入力してください。トゥビコーチはサーバー・APIなしでアプリ内の81種運動・食事DBだけで回答します。",
+          zh: "点击快捷问题或直接在下方输入。图比教练无需服务器或API，仅使用应用内的81种运动·饮食数据库回答。"
+        },
+        coachPlaceholder: {
+          ko: "예: 스쿼트 자세 알려줘 · 등 하부 운동 추천",
+          en: "e.g. Squat form · lower-back workout tips",
+          ja: "例：スクワットのフォーム · 背中下部のおすすめ種目",
+          zh: "例：深蹲姿势 · 下背部训练推荐"
+        },
+        coachSend: { ko: "전송", en: "Send", ja: "送信", zh: "发送" },
+        cloudLoginNeeded: {
+          ko: "☁️ 로그인 필요",
+          en: "☁️ Log in required",
+          ja: "☁️ ログインが必要",
+          zh: "☁️ 需要登录"
+        },
+        cloudAutoBackup: {
+          ko: "☁️ {name} · 자동 백업 중",
+          en: "☁️ {name} · Auto-backing up",
+          ja: "☁️ {name} · 自動バックアップ中",
+          zh: "☁️ {name} · 自动备份中"
+        },
+        cloudBackedUp: {
+          ko: "☁️ {name} · 백업됨 {time}",
+          en: "☁️ {name} · Backed up {time}",
+          ja: "☁️ {name} · バックアップ済み {time}",
+          zh: "☁️ {name} · 已备份 {time}"
+        },
+        cloudBackingUp: {
+          ko: "☁️ 백업 중...",
+          en: "☁️ Backing up...",
+          ja: "☁️ バックアップ中...",
+          zh: "☁️ 备份中..."
+        },
+        cloudOffline: {
+          ko: "⚠️ 오프라인 · 기기에 임시 저장됨",
+          en: "⚠️ Offline · saved on this device",
+          ja: "⚠️ オフライン · 端末に一時保存",
+          zh: "⚠️ 离线 · 已临时保存到设备"
+        },
+        cloudChecking: {
+          ko: "☁️ 동기화 확인 중...",
+          en: "☁️ Checking sync...",
+          ja: "☁️ 同期を確認中...",
+          zh: "☁️ 正在检查同步..."
+        },
+        cloudSynced: {
+          ko: "☁️ {name} · 동기화됨 {time}",
+          en: "☁️ {name} · Synced {time}",
+          ja: "☁️ {name} · 同期済み {time}",
+          zh: "☁️ {name} · 已同步 {time}"
+        },
+        cloudSyncFailed: {
+          ko: "⚠️ 동기화 실패 · 기기 저장 사용 중",
+          en: "⚠️ Sync failed · using device data",
+          ja: "⚠️ 同期失敗 · 端末データを使用中",
+          zh: "⚠️ 同步失败 · 正在使用设备数据"
+        }
+      };
+
+      var currentLang = "ko";
+
+      function t(key, lang) {
+        var entry = I18N[key];
+        if (!entry) return "";
+        return entry[lang] != null ? entry[lang] : entry.ko;
+      }
+      function $(id) { return document.getElementById(id); }
+      function setText(el, text) {
+        if (el && el.textContent !== text) el.textContent = text;
+      }
+      function setHTML(el, html) {
+        if (el && el.innerHTML !== html) el.innerHTML = html;
+      }
+      function normalizeLang(v) {
+        return SUPPORTED.indexOf(v) >= 0 ? v : "ko";
+      }
+
+      /* ---------- 로그인 게이트 / 회원가입 / 비밀번호 재설정 ---------- */
+      function applyAuthTexts(lang) {
+        var card = $("authGateCard");
+        if (!card) return;
+        setText(card.querySelector(".auth-gate-sub"), t("authSub", lang));
+        setText($("authTabLogin"), t("login", lang));
+        setText($("authTabSignup"), t("signup", lang));
+        setText(card.querySelector('label[for="authEmailInput"]'), t("email", lang));
+        setText(card.querySelector('label[for="authPasswordInput"]'), t("password", lang));
+        var pwInput = $("authPasswordInput");
+        if (pwInput) pwInput.placeholder = t("pwPlaceholder", lang);
+        setText(card.querySelector("#authRememberRow span"), t("remember", lang));
+        setText(card.querySelector("#signupConsentBox .consent-row.all span"), t("consentAll", lang));
+        var termsChk = $("consentTermsChk");
+        var privacyChk = $("consentPrivacyChk");
+        if (termsChk) setText(termsChk.closest("label").querySelector("span"), t("consentTerms", lang));
+        if (privacyChk) setText(privacyChk.closest("label").querySelector("span"), t("consentPrivacy", lang));
+        card.querySelectorAll(".consent-view-link").forEach(function (a) { setText(a, t("view", lang)); });
+        var signupActive = $("authTabSignup") && $("authTabSignup").classList.contains("active");
+        setText($("authSubmitBtn"), t(signupActive ? "signup" : "login", lang));
+        setText($("forgotPwBtn"), t("forgotPw", lang));
+        setText(card.querySelector(".auth-links-row a.auth-text-link"), t("privacyTermsLink", lang));
+        setHTML(card.querySelector(".auth-note"), t("authNote", lang));
+
+        var loading = $("authLoadingBox");
+        if (loading && loading.lastChild && loading.lastChild.nodeType === 3) {
+          loading.lastChild.nodeValue = "\n      " + t("authLoading", lang);
+        }
+
+        var rec = $("recoveryModalBackdrop");
+        if (rec) {
+          setText(rec.querySelector(".hl-modal-title"), t("recoveryTitle", lang));
+          setText(rec.querySelector(".hl-modal p"), t("recoveryDesc", lang));
+          var recInput = $("newRecoveryPwInput");
+          if (recInput) recInput.placeholder = t("recoveryPlaceholder", lang);
+          setText($("recoveryCancelBtn"), t("close", lang));
+          setText($("recoverySaveBtn"), t("change", lang));
+        }
+      }
+
+      /* ---------- 하단 9개 탭 라벨 ---------- */
+      function applyTabTexts(lang) {
+        var map = {
+          calendar: "tabCalendar", workout: "tabWorkout", compare: "tabCompare",
+          routine: "tabRoutine", meal: "tabMeal", summary: "tabSummary",
+          protein: "tabProtein", guide: "tabGuide", coach: "tabCoach"
+        };
+        document.querySelectorAll("nav.tab-bar .tab-btn").forEach(function (btn) {
+          var key = map[btn.getAttribute("data-tab")];
+          if (!key) return;
+          var spans = btn.querySelectorAll("span");
+          if (!spans.length) return;
+          setText(spans[spans.length - 1], t(key, lang));
+        });
+      }
+
+      /* ---------- 헤더 / 클라우드 바 ---------- */
+      function translateCloudStatus(koText, lang) {
+        if (lang === "ko" || !koText) return koText;
+        var s = String(koText).trim();
+        if (s === "☁️ 로그인 필요") return t("cloudLoginNeeded", lang);
+        if (s === "☁️ 백업 중...") return t("cloudBackingUp", lang);
+        if (s === "⚠️ 오프라인 · 기기에 임시 저장됨") return t("cloudOffline", lang);
+        if (s === "☁️ 동기화 확인 중...") return t("cloudChecking", lang);
+        if (s === "⚠️ 동기화 실패 · 기기 저장 사용 중") return t("cloudSyncFailed", lang);
+        var m = s.match(/^☁️ (.+) · 자동 백업 중$/);
+        if (m) return t("cloudAutoBackup", lang).replace("{name}", m[1]);
+        m = s.match(/^☁️ (.+) · 백업됨 (.+)$/);
+        if (m) return t("cloudBackedUp", lang).replace("{name}", m[1]).replace("{time}", m[2]);
+        m = s.match(/^☁️ (.+) · 동기화됨 (.+)$/);
+        if (m) return t("cloudSynced", lang).replace("{name}", m[1]).replace("{time}", m[2]);
+        return koText;
+      }
+
+      function applyChromeTexts(lang) {
+        setText($("headerTodayBtn"), t("today", lang));
+        setText($("cloudSyncNowBtn"), t("sync", lang));
+
+        var statusEl = $("cloudStatusText");
+        if (statusEl) {
+          if (!statusEl.dataset.i18nKo) statusEl.dataset.i18nKo = statusEl.textContent.trim();
+          statusEl.textContent = translateCloudStatus(statusEl.dataset.i18nKo, lang);
+        }
+        var authBtn = $("cloudAuthBtn");
+        if (authBtn) {
+          if (!authBtn.dataset.i18nKo) authBtn.dataset.i18nKo = authBtn.textContent.trim();
+          if (authBtn.dataset.i18nKo === "로그아웃") setText(authBtn, t("logout", lang));
+          else if (authBtn.dataset.i18nKo === "로그인") setText(authBtn, t("login", lang));
+        }
+      }
+
+      /* ---------- 뚜비코치 환영 메시지 · 입력창 · 휴식 FAB ---------- */
+      function applyCoachTexts(lang) {
+        setText(document.querySelector("#coachMessages .coach-welcome-text"), t("coachWelcome", lang));
+        setText(document.querySelector("#coachMessages .coach-welcome .coach-note"), t("coachWelcomeNote", lang));
+        var inp = $("coachInput");
+        if (inp) inp.placeholder = t("coachPlaceholder", lang);
+        setText($("coachSendBtn"), t("coachSend", lang));
+      }
+      function applyRestFab(lang) {
+        var fabLabel = $("restTimerFabLabel");
+        if (fabLabel && fabLabel.textContent.trim() === "⏱️ 휴식") {
+          setText(fabLabel, t("restIdle", lang));
+        }
+      }
+
+      function applyLanguage(lang) {
+        currentLang = normalizeLang(lang);
+        document.documentElement.lang = currentLang;
+        document.documentElement.setAttribute("data-hl-lang", currentLang);
+        var sel = $("langSelect");
+        if (sel && sel.value !== currentLang) sel.value = currentLang;
+        try {
+          applyAuthTexts(currentLang);
+          applyTabTexts(currentLang);
+          applyChromeTexts(currentLang);
+          applyCoachTexts(currentLang);
+          applyRestFab(currentLang);
+        } catch (e) {}
+      }
+
+      /* ---------- 동적 갱신 함수에 안전하게 연결 ---------- */
+      function wrapGlobal(name, after) {
+        var orig = window[name];
+        if (typeof orig !== "function" || orig.__hlI18nWrapped) return;
+        var wrapped = function () {
+          var result = orig.apply(this, arguments);
+          try { after(result, arguments); } catch (e) {}
+          return result;
+        };
+        wrapped.__hlI18nWrapped = true;
+        try { window[name] = wrapped; } catch (e) {}
+      }
+
+      wrapGlobal("setAuthMode", function () { applyAuthTexts(currentLang); });
+      wrapGlobal("setCloudStatus", function () {
+        var el = $("cloudStatusText");
+        if (!el) return;
+        el.dataset.i18nKo = el.textContent.trim();
+        el.textContent = translateCloudStatus(el.dataset.i18nKo, currentLang);
+      });
+      wrapGlobal("updateCloudUI", function () { applyChromeTexts(currentLang); });
+      wrapGlobal("renderRestTimerUI", function () { applyRestFab(currentLang); });
+      wrapGlobal("renderCoachMessages", function () { applyCoachTexts(currentLang); });
+      wrapGlobal("coachInit", function () { applyCoachTexts(currentLang); });
+
+      /* ---------- 언어 선택기 이벤트 ---------- */
+      var langSelect = $("langSelect");
+      if (langSelect) {
+        langSelect.addEventListener("change", function () {
+          var lang = normalizeLang(this.value);
+          try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+          applyLanguage(lang);
+        });
+      }
+
+      var savedLang = "ko";
+      try { savedLang = localStorage.getItem(LANG_KEY) || "ko"; } catch (e) {}
+      applyLanguage(savedLang);
+    })();
   </script>
 </body>
 </html>
